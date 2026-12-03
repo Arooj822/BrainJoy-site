@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>Teacher classes (staging test) | BrainJoy</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:#17142B;line-height:1.5}header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:#3D0BA6}main{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:0 0 8px;color:#3D0BA6}h2{font-size:20px;margin:0 0 8px}.stg{background:#FFF1B8;border:1px solid #E5C95A;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}.card{background:#fff;border:1px solid #E4D9FF;border-radius:16px;padding:16px;margin:12px 0}label{display:block;font-weight:600;margin:10px 0 4px}input,select{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cfc5ee;border-radius:10px;background:#fff}button{font:inherit;font-weight:700;background:#3D0BA6;color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#fff;color:#3D0BA6;border:2px solid #3D0BA6}table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}td,th{border:1px solid #F0E3CF;padding:8px;text-align:left}th{background:#F5F0FF}.code{font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:800;color:#3D0BA6;word-break:break-all}.note{color:#4a4670;font-size:14px}.err{color:#a1122b;font-weight:600}.ok{color:#0b6b3a;font-weight:600}[hidden]{display:none!important}.q{border:1px dashed #cfc5ee;border-radius:12px;padding:10px;margin:10px 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3D0BA6;outline-offset:2px}</style></head><body>
+<header>BrainJoy &middot; Teacher classes</header><main>
+<h1>Teacher classes</h1>
+<p class="stg"><b>Staging test.</b> This page talks to a BrainJoy test database with made-up data only. It is not connected to the live site's accounts and is not linked from the site.</p>
+<p class="note" id="status" role="status" aria-live="polite"></p>
+<section id="authBox" class="card"><h2>Teacher sign in</h2>
+<label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+<button id="inBtn" type="button">Sign in</button></section>
+<section id="app" hidden>
+<div class="card"><h2>New class</h2><label for="ct">Class name</label><input id="ct" maxlength="80"><button id="mk" type="button">Create class</button></div>
+<div id="classes"></div>
+</section>
+<script src="class-common-staging.js"></script>
+<script>
+var CLASSES=[],DASH=null;
+$("inBtn").onclick=async function(){try{var j=await http("/auth/v1/token?grant_type=password",{email:$("em").value.trim(),password:$("pw").value});TOK=j.access_token;$("authBox").hidden=true;$("app").hidden=false;say("Signed in.");load()}catch(e){say(e.message,1)}};
+$("mk").onclick=async function(){var t=$("ct").value.trim();if(!t){say("Give the class a name.",1);return}try{await rpc("bj_create_class",{p_title:t});$("ct").value="";say("Class created.");load()}catch(e){say(e.message,1)}};
+async function load(){try{DASH=await rpc("bj_dashboard");render()}catch(e){say(e.message,1)}}
+function render(){var h="";DASH.classes.filter(function(c){return c.owner}).forEach(function(c){var as=DASH.assignments.filter(function(a){return a.class_id==c.id});
+h+='<div class="card"><h2>'+esc(c.title)+'</h2><p class="note">Class code for students (share it in class, never with a name list):</p><p class="code">'+esc(c.join_code)+'</p>'+
+'<button class="alt" data-act="rot" data-id="'+c.id+'" type="button">New code</button><button class="alt" data-act="roster" data-id="'+c.id+'" type="button">Students</button><div id="r_'+c.id+'"></div>'+
+'<h3>Quizzes</h3>'+(as.length?'<ul>'+as.map(function(a){return'<li>'+esc(a.title)+(a.closed?' (closed)':'')+' <button class="alt" data-act="res" data-id="'+a.id+'" type="button">Results</button> <button class="alt" data-act="close" data-id="'+a.id+'" data-closed="'+(a.closed?0:1)+'" type="button">'+(a.closed?'Reopen':'Close')+'</button><div id="a_'+a.id+'"></div></li>'}).join("")+'</ul>':'<p class="note">No quizzes yet.</p>')+
+'<h3>Add a quiz</h3><label>Quiz title</label><input id="qt_'+c.id+'" maxlength="100"><div id="qs_'+c.id+'"></div><button class="alt" data-act="addq" data-id="'+c.id+'" type="button">Add question</button><button data-act="pub" data-id="'+c.id+'" type="button">Publish quiz</button></div>'});
+$("classes").innerHTML=h||'<p class="note">No classes yet. Create one above.</p>';DASH.classes.forEach(function(c){if(c.owner&&$("qs_"+c.id))addq(c.id)})}
+function addq(id){var d=document.createElement("div");d.className="q";d.innerHTML='<label>Question</label><input class="qq" maxlength="300"><label>Choices (the first one is correct)</label><input class="o" placeholder="Correct answer" maxlength="100"><input class="o" placeholder="Wrong answer" maxlength="100"><input class="o" placeholder="Wrong answer (optional)" maxlength="100"><input class="o" placeholder="Wrong answer (optional)" maxlength="100">';$("qs_"+id).appendChild(d)}
+document.addEventListener("click",async function(ev){var b=ev.target.closest("button[data-act]");if(!b)return;var id=b.dataset.id,a=b.dataset.act;try{
+if(a=="addq")addq(id);
+else if(a=="rot"){await rpc("bj_rotate_class_code",{p_id:id});say("New code made. The old one no longer works.");load()}
+else if(a=="roster"){var r=await rpc("bj_class_roster",{p_class:id});$("r_"+id).innerHTML=r.members.length?'<table><tr><th>Nickname</th><th>Quizzes done</th></tr>'+r.members.map(function(m){return'<tr><td>'+esc(m.nickname||"(no nickname)")+'</td><td>'+m.submitted_assignments.length+'</td></tr>'}).join("")+'</table>':'<p class="note">No students yet.</p>'}
+else if(a=="res"){var rs=DASH.results.filter(function(x){return x.assignment_id==id});$("a_"+id).innerHTML=rs.length?'<table><tr><th>Nickname</th><th>Score</th></tr>'+rs.map(function(x){return'<tr><td>'+esc(x.nickname||"(none)")+'</td><td>'+x.score+' / '+x.total+'</td></tr>'}).join("")+'</table>':'<p class="note">No answers yet.</p>'}
+else if(a=="close"){await rpc("bj_close_assignment",{p_id:id,p_closed:b.dataset.closed=="1"});load()}
+else if(a=="pub"){var qs=[];document.querySelectorAll("#qs_"+id+" .q").forEach(function(q){var t=q.querySelector(".qq").value.trim(),o=[].map.call(q.querySelectorAll(".o"),function(i){return i.value.trim()}).filter(Boolean);if(t&&o.length>=2)qs.push({type:"mcq",text:t,options:o,correct:0})});
+var title=$("qt_"+id).value.trim();if(!title||!qs.length){say("Add a title and at least one question with two choices.",1);return}
+await rpc("bj_publish",{p_class:id,p_title:title,p_questions:qs});say("Quiz published.");load()}}catch(e){say(e.message,1)}});
+</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>Join a class (staging test) | BrainJoy</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:#17142B;line-height:1.5}header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:#3D0BA6}main{max-width:620px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:0 0 8px;color:#3D0BA6}h2{font-size:20px;margin:0 0 8px}.stg{background:#FFF1B8;border:1px solid #E5C95A;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}.card{background:#fff;border:1px solid #E4D9FF;border-radius:16px;padding:16px;margin:12px 0}label{display:block;font-weight:600;margin:10px 0 4px}input,select{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cfc5ee;border-radius:10px;background:#fff}button{font:inherit;font-weight:700;background:#3D0BA6;color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#fff;color:#3D0BA6;border:2px solid #3D0BA6}.note{color:#4a4670;font-size:14px}.err{color:#a1122b;font-weight:600}.ok{color:#0b6b3a;font-weight:600}[hidden]{display:none!important}label.opt{font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0;padding:8px;border:1px solid #E4D9FF;border-radius:10px}label.opt input{width:auto}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3D0BA6;outline-offset:2px}</style></head><body>
+<header>BrainJoy &middot; Join a class</header><main>
+<h1>Join your class</h1>
+<p class="stg"><b>Staging test.</b> Made-up data only. Not linked from the site.</p>
+<p class="note" id="status" role="status" aria-live="polite"></p>
+<section id="joinBox" class="card"><h2>Class code and nickname</h2>
+<label for="code">Class code from your teacher</label><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="nick">Nickname (not your real name)</label><input id="nick" maxlength="24" autocomplete="off">
+<fieldset style="border:0;padding:0;margin:10px 0 0"><legend style="font-weight:600">Your age</legend><label class="opt"><input type="radio" name="age" value="13plus" checked> 13 or older</label><label class="opt"><input type="radio" name="age" value="under13"> Under 13</label></fieldset>
+<p class="note">No email and no real name. Your teacher sees only your nickname.</p>
+<button id="go" type="button">Join class</button></section>
+<section id="quizBox" hidden></section>
+<script src="class-common-staging.js"></script>
+<script>
+var LAST=0;
+$("go").onclick=async function(){var code=$("code").value.trim(),nick=$("nick").value.trim();if(!code||!nick){say("Enter the class code and a nickname.",1);return}
+if(Date.now()-LAST<3000){say("Please wait a moment.",1);return}LAST=Date.now();
+try{if(!TOK){var j=await http("/auth/v1/signup",{});TOK=j.access_token}
+var band=document.querySelector("input[name=age]:checked").value;try{await rpc("bj_set_age_band",{p_band:band})}catch(e){}
+var c=await rpc("bj_join_class",{p_code:code,p_nick:nick});$("joinBox").hidden=true;say("You joined "+c.title+".");list()}catch(e){say(e.message,1)}};
+async function list(){var d=await rpc("bj_dashboard"),done={};d.results.forEach(function(r){done[r.assignment_id]=r});var h='<div class="card"><h2>Your quizzes</h2>';
+d.assignments.forEach(function(a){var r=done[a.id];h+='<p>'+esc(a.title)+' '+(r?'<b class="ok">Done: '+r.score+' / '+r.total+'</b>':a.closed?'<span class="note">(closed)</span>':'<button type="button" data-id="'+a.id+'">Start</button>')+'</p>'});
+if(!d.assignments.length)h+='<p class="note">No quizzes yet. Your teacher will add one.</p>';$("quizBox").innerHTML=h+'</div>';$("quizBox").hidden=false}
+$("quizBox").addEventListener("click",async function(ev){var b=ev.target.closest("button[data-id]");if(!b)return;try{var a=await rpc("bj_get_assignment",{p_id:b.dataset.id});
+var h='<div class="card"><h2>'+esc(a.title)+'</h2><form id="qf">'+a.questions.map(function(q,i){return'<fieldset style="border:0;padding:0"><legend style="font-weight:600;margin-top:12px">'+(i+1)+'. '+esc(q.text)+'</legend>'+(q.options||[]).map(function(o,k){return'<label class="opt"><input type="radio" name="q'+i+'" value="'+k+'"> '+esc(o)+'</label>'}).join("")+'</fieldset>'}).join("")+'<button type="submit">Submit answers</button></form></div>';$("quizBox").innerHTML=h;
+$("qf").onsubmit=async function(e){e.preventDefault();var ans=[];for(var i=0;i<a.questions.length;i++){var s=document.querySelector("input[name=q"+i+"]:checked");if(!s){say("Answer every question.",1);return}ans.push(Number(s.value))}
+try{var r=await rpc("bj_submit",{p_id:a.id,p_answers:ans});say("Score: "+r.score+" / "+r.total+".");list()}catch(x){say(x.message,1)}}}catch(e){say(e.message,1)}});
+</script></body></html>
