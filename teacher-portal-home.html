@@ -30,6 +30,17 @@
 @media(max-width:960px){.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.mobilebar{display:flex;position:sticky;top:0;z-index:5;overflow-x:auto;gap:7px;padding:9px 12px;background:rgba(250,249,253,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.mobilebar a{white-space:nowrap;padding:8px 11px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:10px;font-weight:750;color:#625d76}.toolgrid{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}.preview-callout{align-items:flex-start;flex-direction:column}.preview-callout .primary{width:100%}}
 
+
+/* Guided start and tool finder */
+.startgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.startcard{display:flex;gap:12px;align-items:flex-start;padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.startnum{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--lav);color:var(--purple);font-weight:850}
+.startcard b{display:block;font-size:12px;margin:1px 0 5px}.startcard p{font-size:10px;line-height:1.5;color:var(--muted);margin:0 0 8px}.startcard a{font-size:10px;color:var(--purple);font-weight:800}
+.toolfind{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.toolfind span{font-size:17px}.toolfind input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:12px;min-width:0}.toolfind input:focus-visible{outline:0}.toolfind:focus-within{outline:3px solid #9a83f0;outline-offset:2px}
+#toolSearchStatus{font-size:10px;color:var(--muted);margin:0 0 12px;min-height:14px}
+.quick[hidden],.toolcard[hidden]{display:none!important}
+@media(max-width:800px){.startgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -62,6 +73,7 @@
 <section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart" aria-hidden="true">🪄</div></section>
 <div class="preview-callout" id="previewCallout"><div><b>Your BrainJoy Teacher Portal</b><span>Explore the workspace and launch your existing tools. Sign in to load your own classes, assignments and submissions.</span></div><button class="primary" type="button" id="showLogin">Sign in to view my data</button></div>
 <p id="notice" class="banner" role="status" aria-live="polite">Preview mode · Sign in to load your authorised teacher data.</p>
+<section aria-label="Quick start"><div class="section" style="margin-top:0"><div><h2>Start teaching in 3 simple steps</h2><p>A clear route from setting up your class to reviewing learning</p></div></div><div class="startgrid"><article class="startcard"><span class="startnum">1</span><div><b>Set up your classroom</b><p>Create or open a class and organise your learners using the existing classroom tools.</p><a href="class-create.html">Create or manage a class →</a></div></article><article class="startcard"><span class="startnum">2</span><div><b>Make something engaging</b><p>Build a quiz, lesson, slide activity or interactive resource for your students.</p><a href="teacher-studio.html">Open Teaching Studio →</a></div></article><article class="startcard"><span class="startnum">3</span><div><b>Share and review</b><p>Publish through the existing classroom workflow, then review submitted attempts.</p><a href="platform/app/classroom.html?view=teacher">Open classroom workspace →</a></div></article></div></section>
 <section class="stats" aria-label="Teacher overview">
 <article class="stat"><div class="stathead">My classes <span class="staticon" style="background:#f0ecff">🏫</span></div><div id="classCount" class="number">—</div><div class="hint">Classes you own</div></article>
 <article class="stat"><div class="stathead">Assignments <span class="staticon" style="background:#e8f8ef">📝</span></div><div id="assignmentCount" class="number">—</div><div class="hint">Published to your classes</div></article>
@@ -76,6 +88,7 @@
 <div class="section"><div><h2>Recent submissions</h2><p>Submitted quiz attempts visible to your account</p></div><a class="link" href="assignments.html">Review assignments ↗</a></div>
 <section class="panel"><div id="recent" class="recent"><p class="empty">Sign in to load recent submissions.</p></div></section>
 <div class="section" id="create"><div><h2>Create, teach and inspire</h2><p>Keep using the BrainJoy tools you already know</p></div><a class="link" href="teacher-studio.html">Open Teaching Studio ↗</a></div>
+<div class="toolfind" role="search"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Find a BrainJoy tool… try quiz, lesson, video or class" aria-label="Find a BrainJoy teaching tool"><span aria-hidden="true">↵</span></div><p id="toolSearchStatus" aria-live="polite"></p>
 <section class="quickgrid">
 <a class="quick" href="lesson-planner.html"><span class="itemicon" style="background:#f0ecff">🗓️</span><b>Plan a lesson</b><small>Build and save lesson plans</small></a>
 <a class="quick" href="quiz-builder.html"><span class="itemicon" style="background:#fff0f5">✏️</span><b>Build a quiz</b><small>Create quizzes and export for class publishing</small></a>
@@ -171,6 +184,7 @@ $('refresh').addEventListener('click',()=>refresh());
 $('showLogin').addEventListener('click',()=>{$('auth').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus({preventScroll:true});});
 $('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)refresh();});
+const toolSearch=$('toolSearch');if(toolSearch){const searchable=Array.from(document.querySelectorAll('.quick,.toolcard'));toolSearch.addEventListener('input',()=>{const q=toolSearch.value.trim().toLowerCase();let shown=0;searchable.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});$('toolSearchStatus').textContent=q?(shown+' matching tool'+(shown===1?'':'s')+' found'):'Search across your existing BrainJoy tools';});}
 loadSavedWork();
 init().catch(e=>say(e.message||'The teacher portal could not start.',true));
 })();
