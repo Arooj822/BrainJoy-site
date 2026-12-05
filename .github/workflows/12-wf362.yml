@@ -1,8 +1,6 @@
 name: BrainJoy release bx (client-local tools)
 on:
-  push:
-    branches:
-      - main
+
   workflow_dispatch:
 permissions:
   contents: read
