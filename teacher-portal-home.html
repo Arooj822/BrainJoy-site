@@ -13,9 +13,27 @@
 @media(max-width:960px){.shell{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
 @media(max-width:650px){.shell{display:block}aside{display:none}.main{padding:17px 14px 35px}.top{margin-bottom:20px}.heroart{width:66px;height:64px;font-size:33px}.hero{align-items:flex-start}.stats{gap:8px}.stat{padding:12px}.number{font-size:23px}.section{margin-top:23px}.quickgrid{gap:8px}.panel{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Teacher portal visual foundation: expanded tool groups and visible preview */
+.preview-callout{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;margin:0 0 20px;border:1px solid #e7defd;border-radius:16px;background:linear-gradient(110deg,#f4f0ff,#fff0f5);color:#59478f}
+.preview-callout b{display:block;font-size:13px;margin-bottom:3px}.preview-callout span{font-size:11px;line-height:1.5;color:#756b91}
+.preview-callout .primary{white-space:nowrap}
+.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.toolcard{display:flex;gap:12px;align-items:flex-start;padding:15px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:transform .16s,border-color .16s}
+.toolcard:hover{transform:translateY(-2px);border-color:#d8cef7}
+.toolcard .itemicon{width:42px;height:42px;border-radius:14px;flex:none}
+.toolcard b{display:block;font-size:12px;margin:2px 0 4px}.toolcard small{display:block;font-size:10px;color:var(--muted);line-height:1.5}
+.roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.roadmap article{padding:14px;border:1px dashed #dcd5ea;border-radius:15px;background:#fff}
+.roadmap b{display:block;font-size:12px;margin-bottom:5px}.roadmap p{font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 8px}.status{display:inline-flex;padding:4px 8px;border-radius:20px;background:#f2eff8;color:#756b8b;font-size:9px;font-weight:800;letter-spacing:.03em}
+.mobilebar{display:none}
+@media(max-width:960px){.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.mobilebar{display:flex;position:sticky;top:0;z-index:5;overflow-x:auto;gap:7px;padding:9px 12px;background:rgba(250,249,253,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.mobilebar a{white-space:nowrap;padding:8px 11px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:10px;font-weight:750;color:#625d76}.toolgrid{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}.preview-callout{align-items:flex-start;flex-direction:column}.preview-callout .primary{width:100%}}
+
 </style>
 </head>
 <body>
+<nav class="mobilebar" aria-label="Teacher portal navigation"><a href="#overview">Home</a><a href="#manage">My classes</a><a href="#create">Create</a><a href="#review">Review</a><a href="#roadmap">Portal roadmap</a></nav>
 <div class="shell">
 <aside>
 <a class="brand" href="index.html"><span class="logo">✦</span> BrainJoy</a>
@@ -40,23 +58,24 @@
 <form id="login"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in to BrainJoy</button></form>
 <div class="authlinks"><a href="signup.html">Create an account</a><a href="platform/app/classroom.html?view=teacher">Open existing classroom workspace</a></div>
 </section>
-<div id="home" class="hidden">
-<section class="hero"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart" aria-hidden="true">🪄</div></section>
-<p id="notice" class="banner" role="status" aria-live="polite">Loading your authorised teacher data…</p>
+<div id="home">
+<section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart" aria-hidden="true">🪄</div></section>
+<div class="preview-callout" id="previewCallout"><div><b>Your BrainJoy Teacher Portal</b><span>Explore the workspace and launch your existing tools. Sign in to load your own classes, assignments and submissions.</span></div><button class="primary" type="button" id="showLogin">Sign in to view my data</button></div>
+<p id="notice" class="banner" role="status" aria-live="polite">Preview mode · Sign in to load your authorised teacher data.</p>
 <section class="stats" aria-label="Teacher overview">
 <article class="stat"><div class="stathead">My classes <span class="staticon" style="background:#f0ecff">🏫</span></div><div id="classCount" class="number">—</div><div class="hint">Classes you own</div></article>
 <article class="stat"><div class="stathead">Assignments <span class="staticon" style="background:#e8f8ef">📝</span></div><div id="assignmentCount" class="number">—</div><div class="hint">Published to your classes</div></article>
 <article class="stat"><div class="stathead">Open assignments <span class="staticon" style="background:#eaf3ff">📬</span></div><div id="openCount" class="number">—</div><div class="hint">Not marked closed</div></article>
 <article class="stat"><div class="stathead">Submitted attempts <span class="staticon" style="background:#fff0f5">✓</span></div><div id="submissionCount" class="number">—</div><div class="hint">Visible results for your assignments</div></article>
 </section>
-<div class="section"><div><h2>My teaching</h2><p>Open your current classes and assignment workflows</p></div><a class="link" href="platform/app/classroom.html?view=teacher">Full classroom workspace ↗</a></div>
+<div class="section" id="manage"><div><h2>Manage your classroom</h2><p>Open your current classes and assignment workflows</p></div><a class="link" href="platform/app/classroom.html?view=teacher">Full classroom workspace ↗</a></div>
 <div class="columns">
 <section class="panel"><h3>My classes</h3><p class="sub">Only classes returned for your signed-in account</p><div id="classes" class="list"><p class="empty">Loading classes…</p></div></section>
 <section class="panel"><h3>Assignment overview</h3><p class="sub">Assignments linked to classes you own</p><div id="assignments" class="list"><p class="empty">Loading assignments…</p></div></section>
 </div>
 <div class="section"><div><h2>Recent submissions</h2><p>Submitted quiz attempts visible to your account</p></div><a class="link" href="assignments.html">Review assignments ↗</a></div>
 <section class="panel"><div id="recent" class="recent"><p class="empty">Loading recent submissions…</p></div></section>
-<div class="section"><div><h2>Create and discover</h2><p>Keep using the BrainJoy tools you already know</p></div><a class="link" href="teacher-studio.html">Open Teaching Studio ↗</a></div>
+<div class="section" id="create"><div><h2>Create, teach and inspire</h2><p>Keep using the BrainJoy tools you already know</p></div><a class="link" href="teacher-studio.html">Open Teaching Studio ↗</a></div>
 <section class="quickgrid">
 <a class="quick" href="lesson-planner.html"><span class="itemicon" style="background:#f0ecff">🗓️</span><b>Plan a lesson</b><small>Build and save lesson plans</small></a>
 <a class="quick" href="quiz-builder.html"><span class="itemicon" style="background:#fff0f5">✏️</span><b>Build a quiz</b><small>Create quizzes and export for class publishing</small></a>
@@ -67,7 +86,27 @@
 <a class="quick" href="drawing-studio.html"><span class="itemicon" style="background:#fff0f5">🎨</span><b>Drawing Studio</b><small>Create drawing and labelling activities</small></a>
 <a class="quick" href="simulations.html"><span class="itemicon" style="background:#eaf3ff">🧪</span><b>Simulations</b><small>Explore interactive science tools</small></a>
 </section>
-<div class="section"><div><h2>My saved teaching work</h2><p>Saved in this browser by the existing BrainJoy creation tools</p></div><a class="link" href="teacher-studio.html#my-work">Manage saved work ↗</a></div>
+
+<div class="section"><div><h2>Your teaching toolkit</h2><p>One clear starting point for the work you do every day</p></div></div>
+<section class="toolgrid" aria-label="Teacher toolkit">
+<a class="toolcard" href="platform/app/classroom.html?view=teacher"><span class="itemicon" style="background:#f0ecff">🏫</span><span><b>Classroom workspace</b><small>Open your existing authorised classroom, class and publishing workspace</small></span></a>
+<a class="toolcard" href="assignments.html"><span class="itemicon" style="background:#e8f8ef">📬</span><span><b>Assignment centre</b><small>Review published assignments, dates, submissions and available results</small></span></a>
+<a class="toolcard" href="bjreports.html"><span class="itemicon" style="background:#eaf3ff">📊</span><span><b>Reports & insights</b><small>Open existing BrainJoy practice and learning reports</small></span></a>
+<a class="toolcard" href="teacher-studio.html"><span class="itemicon" style="background:#fff0f5">✨</span><span><b>Teaching Studio</b><small>Find your saved creative work and launch teaching tools</small></span></a>
+<a class="toolcard" href="shared-library.html"><span class="itemicon" style="background:#fff3e7">📚</span><span><b>Shared resource library</b><small>Explore the existing shared collection and teaching materials</small></span></a>
+<a class="toolcard" href="game-modes.html"><span class="itemicon" style="background:#f0ecff">🎮</span><span><b>Games & activities</b><small>Explore existing BrainJoy game modes and classroom activities</small></span></a>
+</section>
+<div class="section" id="roadmap"><div><h2>What we're building next</h2><p>Planned enhancements are shown honestly—not presented as working features before they are ready</p></div></div>
+<section class="roadmap" aria-label="Teacher portal development roadmap">
+<article><b>Teacher profile & preferences</b><p>Subjects, year groups, curricula, profile details and teaching preferences.</p><span class="status">IN DEVELOPMENT</span></article>
+<article><b>Smarter assignment workflow</b><p>One guided flow for assigning native activities, worksheets, projects and external links.</p><span class="status">IN DEVELOPMENT</span></article>
+<article><b>Assessment & feedback</b><p>Submission review, marking, rubrics, feedback and revision recommendations where supported.</p><span class="status">IN DEVELOPMENT</span></article>
+<article><b>Student progress insights</b><p>Clear individual and class reports based on real, authorised data.</p><span class="status">IN DEVELOPMENT</span></article>
+<article><b>Teacher communication</b><p>Announcements, reminders and parent communication through supported permissions.</p><span class="status">IN DEVELOPMENT</span></article>
+<article><b>Professional portfolio</b><p>Organise teaching resources, classroom projects, achievements and professional learning.</p><span class="status">IN DEVELOPMENT</span></article>
+</section>
+
+<div class="section" id="review"><div><h2>My saved teaching work</h2><p>Saved in this browser by the existing BrainJoy creation tools</p></div><a class="link" href="teacher-studio.html#my-work">Manage saved work ↗</a></div>
 <section class="stats" aria-label="Saved work stored in this browser">
 <article class="stat"><div class="stathead">Quizzes <span class="staticon" style="background:#fff0f5">✏️</span></div><div id="savedQuizzes" class="number">…</div><div class="hint">Saved quiz library</div></article>
 <article class="stat"><div class="stathead">Slide lessons <span class="staticon" style="background:#eaf3ff">🎞️</span></div><div id="savedSlides" class="number">…</div><div class="hint">Saved slide lessons</div></article>
@@ -87,8 +126,8 @@ const $=id=>document.getElementById(id);let client=null,session=null,epoch=0;
 const say=(message,bad=false)=>{$('notice').textContent=message;$('notice').classList.toggle('error',bad);};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'Date not set':d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
-function clear(){epoch++;session=null;$('home').classList.add('hidden');$('auth').classList.remove('hidden');$('signout').classList.add('hidden');$('refresh').classList.add('hidden');$('accountLabel').textContent='Sign in to load your workspace';$('password').value='';}
-function adopt(next){if(session?.user?.id!==next?.user?.id){epoch++;$('home').classList.add('hidden');}session=next;if(next){$('auth').classList.add('hidden');$('home').classList.remove('hidden');$('signout').classList.remove('hidden');$('refresh').classList.remove('hidden');$('accountLabel').textContent='Signed in · '+(next.user.email||'BrainJoy teacher');}else clear();}
+function clear(){epoch++;session=null;$('home').classList.remove('hidden');$('auth').classList.remove('hidden');$('signout').classList.add('hidden');$('refresh').classList.add('hidden');$('accountLabel').textContent='Sign in to load your workspace';$('password').value='';}
+function adopt(next){if(session?.user?.id!==next?.user?.id){epoch++;}session=next;if(next){$('auth').classList.add('hidden');$('previewCallout').classList.add('hidden');$('home').classList.remove('hidden');$('signout').classList.remove('hidden');$('refresh').classList.remove('hidden');$('accountLabel').textContent='Signed in · '+(next.user.email||'BrainJoy teacher');}else { $('previewCallout').classList.remove('hidden'); clear(); }}
 function cardRow(icon,title,meta,href,bg){return '<a class="item" href="'+href+'"><span class="itemicon" style="background:'+bg+'">'+icon+'</span><span class="itemtext"><b>'+esc(title)+'</b><small>'+esc(meta)+'</small></span><span class="arrow">›</span></a>';}
 async function loadSavedWork(){
 const libraries=[['savedQuizzes',()=>window.bjQuizStore.listQuizzes()],['savedSlides',()=>window.bjSlideStore.list()],['savedPlans',()=>window.bjLessonStore.list()],['savedVideos',()=>window.bjVideoStore.list()],['savedDrawings',()=>window.bjDrawingStore.list()]];
@@ -102,12 +141,13 @@ $('classes').innerHTML=owned.length?owned.map(c=>cardRow('🏫',c.title,'Open cl
 $('assignments').innerHTML=assignments.length?assignments.slice().sort((a,b)=>String(a.due_at||'').localeCompare(String(b.due_at||''))).slice(0,6).map(a=>{const c=owned.find(x=>x.id===a.class_id);return cardRow('📝',a.title,(c?.title||'Your class')+' · '+(a.closed?'Closed':'Open')+' · Due '+date(a.due_at),'assignments.html','#e8f8ef');}).join(''):'<p class="empty">No assignments have been published to your classes yet. Build a quiz, then publish it from the classroom workspace.</p>';
 const recent=results.slice().sort((a,b)=>String(b.submitted_at||'').localeCompare(String(a.submitted_at||''))).slice(0,6);
 $('recent').innerHTML=recent.length?recent.map(r=>{const a=assignments.find(x=>x.id===r.assignment_id);return '<div class="recentrow"><span><b>'+esc(a?.title||'Quiz submission')+'</b><small>'+esc(date(r.submitted_at))+' · Submitted attempt</small></span><span class="score">'+esc(r.score)+' / '+esc(r.total)+'</span></div>';}).join(''):'<p class="empty">No submitted attempts are visible for your classes yet. New results will appear here after students submit an assignment.</p>';
-say('Your overview is refreshed from the authorised classroom dashboard. Submitted attempts are not a measure of curriculum mastery.');
+$('previewCallout').classList.add('hidden');say('Your overview is refreshed from the authorised classroom dashboard. Submitted attempts are not a measure of curriculum mastery.');
 }
 async function refresh(){if(!session)return;const requestEpoch=epoch,ownerId=session.user.id;say('Refreshing your teacher overview…');try{const {data,error}=await client.rpc('bj_dashboard');if(error)throw error;if(requestEpoch!==epoch||session?.user?.id!==ownerId)return;render(data||{},ownerId,requestEpoch);}catch(e){if(requestEpoch===epoch)say(e.message||'Could not load your teacher overview. Open the classroom workspace to check your account.',true);}}
 async function init(){const config=window.BRAINJOY_CONFIG||{};if(!config.enabled){say('Classroom sign-in is currently unavailable. You can still open your existing teaching tools below.',true);return;}if(!window.supabase){say('Sign-in could not load. Check your connection and reload.',true);return;}client=window.supabase.createClient(config.url,config.anonKey);client.auth.onAuthStateChange((event,next)=>{const prior=session?.user?.id;adopt(next);if(next&&prior!==next.user.id){const token=epoch;setTimeout(()=>{if(token===epoch&&session?.user?.id===next.user.id)refresh();},0);}});const {data,error}=await client.auth.getSession();if(error)throw error;adopt(data.session);if(session)await refresh();}
 $('login').addEventListener('submit',async e=>{e.preventDefault();const button=$('login').querySelector('button');button.disabled=true;try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error)throw error;adopt(data.session);await refresh();}catch(err){$('auth').insertAdjacentHTML('beforeend','<p class="banner error" role="alert">'+esc(err.message||'Sign in failed')+'</p>');}finally{button.disabled=false;}});
-$('refresh').addEventListener('click',()=>refresh());\n$('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
+$('refresh').addEventListener('click',()=>refresh());
+$('showLogin').addEventListener('click',()=>{$('auth').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus({preventScroll:true});});\n$('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)refresh();});
 loadSavedWork();\ninit().catch(e=>say(e.message||'The teacher portal could not start.',true));
 })();
