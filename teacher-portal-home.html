@@ -70,11 +70,11 @@
 </section>
 <div class="section" id="manage"><div><h2>Manage your classroom</h2><p>Open your current classes and assignment workflows</p></div><a class="link" href="platform/app/classroom.html?view=teacher">Full classroom workspace ↗</a></div>
 <div class="columns">
-<section class="panel"><h3>My classes</h3><p class="sub">Only classes returned for your signed-in account</p><div id="classes" class="list"><p class="empty">Loading classes…</p></div></section>
-<section class="panel"><h3>Assignment overview</h3><p class="sub">Assignments linked to classes you own</p><div id="assignments" class="list"><p class="empty">Loading assignments…</p></div></section>
+<section class="panel"><h3>My classes</h3><p class="sub">Only classes returned for your signed-in account</p><div id="classes" class="list"><p class="empty">Sign in to load your classes.</p></div></section>
+<section class="panel"><h3>Assignment overview</h3><p class="sub">Assignments linked to classes you own</p><div id="assignments" class="list"><p class="empty">Sign in to load your assignments.</p></div></section>
 </div>
 <div class="section"><div><h2>Recent submissions</h2><p>Submitted quiz attempts visible to your account</p></div><a class="link" href="assignments.html">Review assignments ↗</a></div>
-<section class="panel"><div id="recent" class="recent"><p class="empty">Loading recent submissions…</p></div></section>
+<section class="panel"><div id="recent" class="recent"><p class="empty">Sign in to load recent submissions.</p></div></section>
 <div class="section" id="create"><div><h2>Create, teach and inspire</h2><p>Keep using the BrainJoy tools you already know</p></div><a class="link" href="teacher-studio.html">Open Teaching Studio ↗</a></div>
 <section class="quickgrid">
 <a class="quick" href="lesson-planner.html"><span class="itemicon" style="background:#f0ecff">🗓️</span><b>Plan a lesson</b><small>Build and save lesson plans</small></a>
@@ -132,8 +132,14 @@ const $=id=>document.getElementById(id);let client=null,session=null,epoch=0;
 const say=(message,bad=false)=>{$('notice').textContent=message;$('notice').classList.toggle('error',bad);};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'Date not set':d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
-function clear(){epoch++;session=null;$('home').classList.remove('hidden');$('auth').classList.remove('hidden');$('previewCallout').classList.remove('hidden');$('signout').classList.add('hidden');$('refresh').classList.add('hidden');$('accountLabel').textContent='Sign in to load your workspace';$('password').value='';}
-function adopt(next){if(session?.user?.id!==next?.user?.id){epoch++;}session=next;if(next){$('auth').classList.add('hidden');$('previewCallout').classList.add('hidden');$('home').classList.remove('hidden');$('signout').classList.remove('hidden');$('refresh').classList.remove('hidden');$('accountLabel').textContent='Signed in · '+(next.user.email||'BrainJoy teacher');}else { $('previewCallout').classList.remove('hidden'); clear(); }}
+function resetPrivateView(){
+['classCount','assignmentCount','openCount','submissionCount'].forEach(id=>$(id).textContent='—');
+$('classes').innerHTML='<p class="empty">Sign in to load your classes.</p>';
+$('assignments').innerHTML='<p class="empty">Sign in to load your assignments.</p>';
+$('recent').innerHTML='<p class="empty">Sign in to load recent submissions.</p>';
+}
+function clear(){epoch++;session=null;$('home').classList.remove('hidden');$('auth').classList.remove('hidden');$('previewCallout').classList.remove('hidden');$('signout').classList.add('hidden');$('refresh').classList.add('hidden');$('accountLabel').textContent='Sign in to load your workspace';$('password').value='';resetPrivateView();say('Preview mode · Sign in to load your authorised teacher data.');}
+function adopt(next){if(session?.user?.id!==next?.user?.id){epoch++;resetPrivateView();}session=next;if(next){$('auth').classList.add('hidden');$('previewCallout').classList.add('hidden');$('home').classList.remove('hidden');$('signout').classList.remove('hidden');$('refresh').classList.remove('hidden');$('accountLabel').textContent='Signed in · '+(next.user.email||'BrainJoy teacher');}else { $('previewCallout').classList.remove('hidden'); clear(); }}
 function cardRow(icon,title,meta,href,bg){return '<a class="item" href="'+href+'"><span class="itemicon" style="background:'+bg+'">'+icon+'</span><span class="itemtext"><b>'+esc(title)+'</b><small>'+esc(meta)+'</small></span><span class="arrow">›</span></a>';}
 async function loadSavedWork(){
 const libraries=[['savedQuizzes',()=>window.bjQuizStore.listQuizzes()],['savedSlides',()=>window.bjSlideStore.list()],['savedPlans',()=>window.bjLessonStore.list()],['savedVideos',()=>window.bjVideoStore.list()],['savedDrawings',()=>window.bjDrawingStore.list()]];
