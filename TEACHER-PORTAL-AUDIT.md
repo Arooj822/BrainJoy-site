@@ -128,6 +128,22 @@ The separate assignments page supports:
 - [x] Teacher-facing pages inventoried
 - [x] Existing teacher functionality and limits documented
 - [ ] Inspect SQL/RPC definitions and database policies before touching data workflows
-- [ ] Inspect all shared page dependencies and the feature-flag configuration
-- [ ] Prepare a no-removal navigation and dashboard proposal
-- [ ] Implement first owner-reviewable UI slice
+- [x] Inspect the published feature-flag configuration; broader shared dependency review remains open
+- [x] Prepare a no-removal navigation and dashboard proposal
+- [x] Implement first owner-reviewable UI slice (branch-only, read-only dashboard)
+
+
+## Verified implementation update — 2026-12-06
+
+The 2026-12-05 Pages artifact has now been extracted and inspected directly. The published `teacher-dashboard.html` is a small launcher, while the main authenticated workspace is `platform/app/classroom.html?view=teacher`. The published unified workspace uses the existing Supabase client/config and `bj_dashboard` RPC; teacher-side class, assignment and result views are filtered from the returned account-authorised state. The legacy `class-teacher.html` and `assignments.html` pages remain separate established routes and must not be removed.
+
+A first additive implementation is committed on this development branch:
+- `teacher-portal-home.html`: authenticated, read-only teacher overview using the existing Supabase browser session and only the existing `bj_dashboard` read RPC.
+- The summary filters to classes the signed-in account owns, assignments attached to those classes, and visible submitted results for those assignments.
+- It performs no class, roster, assignment, student or result mutations. It does not call roster RPCs or expose student account identifiers in the overview.
+- `teacher-portal-preview.html`: visual layout preview, clearly labelled as placeholder-only.
+- `TEACHER-PORTAL-BUILD-PLAN.md`: verified architecture, safeguards and additive delivery roadmap.
+
+Basic source checks confirmed all fixed local destinations referenced by the new page exist in the extracted published artifact, and the new page calls only `bj_dashboard`. This is static/source validation, not a full browser or live-account integration test. The new page is not yet included in the production Pages release workflow. No production file, feature flag, database object, secret or live data was changed.
+
+Still outstanding: inspect SQL/RPC definitions and database policies, test the new page in a browser with test accounts, review account-switch and error states, and determine the safe release-workflow integration path.
