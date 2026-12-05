@@ -118,7 +118,13 @@
 <p class="foot">BrainJoy Teacher Home · Classroom overview is read-only. Student roster details are not shown here.</p>
 </div>
 </main></div>
-<script src="quiz-store.js?v=220"></script>\n<script src="slide-store.js?v=188"></script>\n<script src="lesson-resources.js"></script>\n<script src="lesson-store.js?v=183"></script>\n<script src="video-store.js?v=193"></script>\n<script src="drawing-store.js?v=194"></script>\n<script src="assets/vendor/supabase-2.45.4.min.js"></script>
+<script src="quiz-store.js?v=220"></script>
+<script src="slide-store.js?v=188"></script>
+<script src="lesson-resources.js"></script>
+<script src="lesson-store.js?v=183"></script>
+<script src="video-store.js?v=193"></script>
+<script src="drawing-store.js?v=194"></script>
+<script src="assets/vendor/supabase-2.45.4.min.js"></script>
 <script src="platform/app/config.js"></script>
 <script>
 (()=>{'use strict';
@@ -147,9 +153,11 @@ async function refresh(){if(!session)return;const requestEpoch=epoch,ownerId=ses
 async function init(){const config=window.BRAINJOY_CONFIG||{};if(!config.enabled){say('Classroom sign-in is currently unavailable. You can still open your existing teaching tools below.',true);return;}if(!window.supabase){say('Sign-in could not load. Check your connection and reload.',true);return;}client=window.supabase.createClient(config.url,config.anonKey);client.auth.onAuthStateChange((event,next)=>{const prior=session?.user?.id;adopt(next);if(next&&prior!==next.user.id){const token=epoch;setTimeout(()=>{if(token===epoch&&session?.user?.id===next.user.id)refresh();},0);}});const {data,error}=await client.auth.getSession();if(error)throw error;adopt(data.session);if(session)await refresh();}
 $('login').addEventListener('submit',async e=>{e.preventDefault();const button=$('login').querySelector('button');button.disabled=true;try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error)throw error;adopt(data.session);await refresh();}catch(err){$('auth').insertAdjacentHTML('beforeend','<p class="banner error" role="alert">'+esc(err.message||'Sign in failed')+'</p>');}finally{button.disabled=false;}});
 $('refresh').addEventListener('click',()=>refresh());
-$('showLogin').addEventListener('click',()=>{$('auth').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus({preventScroll:true});});\n$('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
+$('showLogin').addEventListener('click',()=>{$('auth').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus({preventScroll:true});});
+$('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)refresh();});
-loadSavedWork();\ninit().catch(e=>say(e.message||'The teacher portal could not start.',true));
+loadSavedWork();
+init().catch(e=>say(e.message||'The teacher portal could not start.',true));
 })();
 </script>
 </body></html>
