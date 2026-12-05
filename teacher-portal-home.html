@@ -144,6 +144,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 <div class="authlinks"><a href="signup.html">Create an account</a><a href="platform/app/classroom.html?view=teacher">Open existing classroom workspace</a></div>
 </section>
 <div id="home">
+<nav class="teacher-main-nav" aria-label="Teacher Portal navigation">
+<a href="#overview">Overview</a><a href="#manage">My Classrooms</a><a href="#create">Teaching Studio</a><a href="#roadmap">More features</a><a href="#review">My Work</a><a href="#profile">Profile</a>
+</nav>
+<style>
+.teacher-main-nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:20;padding:12px 0;margin:0 0 18px;background:rgba(250,248,255,.96);backdrop-filter:blur(12px)}
+.teacher-main-nav a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #e8deff;border-radius:24px;background:#fff;color:#4a148c;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 3px 12px rgba(74,20,140,.05)}
+.teacher-main-nav a:hover,.teacher-main-nav a:focus{background:#6a0dad;color:#fff;outline-offset:2px}
+#home section[id],#home .section[id]{scroll-margin-top:76px}
+@media(max-width:600px){.teacher-main-nav{gap:6px}.teacher-main-nav a{font-size:11px;padding:8px 10px}}
+</style>
 <section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart" aria-hidden="true">🪄</div></section>
 <div class="preview-callout" id="previewCallout"><div><b>Your BrainJoy Teacher Portal</b><span>Explore the workspace and launch your existing tools. Sign in to load your own classes, assignments and submissions.</span></div><button class="primary" type="button" id="showLogin">Sign in to view my data</button></div>
 <p id="notice" class="banner" role="status" aria-live="polite">Preview mode · Sign in to load your authorised teacher data.</p>
@@ -308,5 +318,5 @@ loadSavedWork();
 init().catch(e=>say(e.message||'The teacher portal could not start.',true));
 })();
 </script>
-<script src="teacher-portal-workspace.js?v=2"></script>
+
 </body></html>
