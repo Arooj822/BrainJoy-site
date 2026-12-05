@@ -120,7 +120,7 @@ The artifact contains the following destinations: Quiz Builder, Quiz Library, Sh
 
 ## Current development assets
 
-- `teacher-portal-preview.html`: visual concept of the teacher home. It is a design preview only and uses placeholder metrics; it does not access live classroom data.
+- `teacher-portal-preview.html`: visual concept of the teacher home. It is a design preview only and uses placeholder metrics; it does not access live classroom data.\n- `teacher-portal-home.html`: first authenticated, read-only Teacher Home implementation. It reuses the existing Supabase browser session and the existing `bj_dashboard` RPC. It derives counts only from classes owned by the signed-in teacher, assignments attached to those classes, and visible submitted results for those assignments. It does not create or modify records, expose student roster details, or change feature flags. It is a branch-only development file and is not wired into the production release workflow.
 - `TEACHER-PORTAL-AUDIT.md`: initial audit notes.
 - This plan: verified deployed architecture and build constraints.
 
