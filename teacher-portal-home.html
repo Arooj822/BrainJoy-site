@@ -87,7 +87,7 @@
 body{font-family:'Poppins',sans-serif;background:#fff;color:var(--ink)}
 aside{background:linear-gradient(180deg,#4a148c 0%,#6a0dad 58%,#8a2be2 100%);border-right:0}
 .brand{color:#fff;font-family:'Baloo 2','Poppins',sans-serif;font-size:22px}
-.logo{background:linear-gradient(135deg,#ff5ca2,#ffb400);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.logo{object-fit:contain;background:transparent;border-radius:0;box-shadow:none;animation:none;width:42px;height:42px}
 .navlabel{color:rgba(255,255,255,.62)}
 .navgroup a{color:rgba(255,255,255,.88)}
 .navgroup a:hover,.navgroup a.active{background:rgba(255,255,255,.18);color:#fff}
@@ -121,7 +121,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 <nav class="mobilebar" aria-label="Teacher portal navigation"><a href="#overview">Home</a><a href="#manage">My classes</a><a href="#create">Create</a><a href="#review">Review</a><a href="#profile">My profile</a><a href="#roadmap">Portal roadmap</a></nav>
 <div class="shell">
 <aside>
-<a class="brand" href="index.html"><span class="logo">✦</span> BrainJoy</a>
+<a class="brand" href="index.html" aria-label="BrainJoy home"><img class="logo" src="logo.png" alt="BrainJoy logo"> <span>BrainJoy</span></a>
 <div class="navgroup"><div class="navlabel">YOUR TEACHING SPACE</div>
 <a class="active" href="teacher-portal-home.html"><span class="ico">⌂</span>Teacher home</a>
 <a href="platform/app/classroom.html?view=teacher"><span class="ico">▦</span>Classroom workspace</a>
