@@ -137,6 +137,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.hero,.hero:after,.heroart,.heroart img,.reveal-on-scroll{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
 
+
+/* Colour-rich BrainJoy visual showcase — built into this page, no external image dependencies */
+.hero{min-height:250px;padding:30px 34px;gap:24px;background:radial-gradient(circle at 12% 10%,#fff 0 4%,transparent 22%),radial-gradient(circle at 82% 15%,rgba(255,255,255,.8),transparent 20%),linear-gradient(115deg,#efe6ff 0%,#ffe5f0 48%,#fff0c9 100%)}
+.hero>div:first-child{position:relative;z-index:2;max-width:560px}
+.hero h1{font-size:clamp(31px,4vw,46px);max-width:530px}
+.hero p{font-size:14px;max-width:450px}
+.heroart{position:relative;width:190px;height:176px;flex:none;border-radius:42px;background:linear-gradient(145deg,#fff 0%,#f6e7ff 48%,#ffe5f1 100%);box-shadow:0 18px 38px rgba(74,20,140,.16);border:5px solid rgba(255,255,255,.72)}
+.heroart:before,.heroart:after{content:"";position:absolute;border-radius:50%;z-index:2;pointer-events:none}
+.heroart:before{width:36px;height:36px;right:-12px;top:-13px;background:#ffbf42;box-shadow:0 5px 12px #d99a3a55}
+.heroart:after{width:20px;height:20px;left:-13px;bottom:17px;background:#65d7c2;box-shadow:0 4px 12px #45a99755}
+.heroart img{padding:8px;position:relative;z-index:1}
+.visual-showcase{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:0 0 24px}
+.visual-tile{position:relative;overflow:hidden;min-height:185px;border-radius:20px;padding:17px;border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 28px rgba(74,20,140,.09);isolation:isolate}
+.visual-tile h3{position:relative;z-index:2;font:800 15px 'Baloo 2',Poppins,sans-serif;margin:0 0 4px;color:#33234f}
+.visual-tile p{position:relative;z-index:2;font-size:10px;line-height:1.45;color:#5f5573;margin:0;max-width:190px}
+.visual-tile svg{position:absolute;right:2px;bottom:-4px;width:66%;height:76%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(53,32,91,.12))}
+.visual-tile.studio{background:linear-gradient(135deg,#e5ddff,#f5e9ff 58%,#fff)}
+.visual-tile.classroom{background:linear-gradient(135deg,#ffe0ec,#fff0e8 65%,#fff)}
+.visual-tile.play{background:linear-gradient(135deg,#d9f7f0,#e7f2ff 60%,#fff)}
+.visual-pill{display:inline-flex;position:relative;z-index:2;margin-top:12px;padding:5px 9px;border-radius:20px;background:#ffffffc9;color:#634a91;font-size:9px;font-weight:800}
+@media(max-width:900px){.visual-showcase{grid-template-columns:1fr 1fr}.visual-tile:first-child{grid-column:1/-1;min-height:165px}}
+@media(max-width:650px){.hero{padding:22px;min-height:0}.heroart{width:112px;height:108px;border-radius:28px}.visual-showcase{grid-template-columns:1fr}.visual-tile:first-child{grid-column:auto}.visual-tile{min-height:170px}}
+
 </style>
 </head>
 <body>
@@ -177,6 +200,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 @media(max-width:600px){.teacher-main-nav{gap:6px}.teacher-main-nav a{font-size:11px;padding:8px 10px}}
 </style>
 <section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart"><img src="assets/happy-brain.png" alt="BrainJoy smiling brain mascot" loading="eager"></div></section>
+<section class="visual-showcase" aria-label="Explore BrainJoy teaching tools">
+ <article class="visual-tile studio">
+  <h3>AI Teaching Studio</h3><p>Turn your ideas into engaging lessons, quizzes and classroom resources.</p><span class="visual-pill">Plan · Create · Inspire</span>
+  <svg viewBox="0 0 260 170" role="img" aria-label="Illustration of colourful lesson cards and a lightbulb"><defs><linearGradient id="vs1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9c72ed"/><stop offset="1" stop-color="#ef8db9"/></linearGradient></defs><circle cx="190" cy="86" r="68" fill="#fff" opacity=".55"/><rect x="72" y="43" width="122" height="91" rx="13" fill="#fff" transform="rotate(-8 72 43)"/><rect x="88" y="36" width="122" height="91" rx="13" fill="url(#vs1)"/><rect x="101" y="51" width="68" height="7" rx="4" fill="#fff" opacity=".9"/><rect x="101" y="66" width="92" height="5" rx="3" fill="#fff" opacity=".65"/><rect x="101" y="79" width="80" height="5" rx="3" fill="#fff" opacity=".65"/><circle cx="174" cy="108" r="15" fill="#ffd66e"/><path d="M168 108h12m-10 6h8m-7 5h6" stroke="#9b6b32" stroke-width="3" stroke-linecap="round"/><path d="M218 31l6-12m12 26 13-3M62 112l-12 7" stroke="#ffb52e" stroke-width="5" stroke-linecap="round"/></svg>
+ </article>
+ <article class="visual-tile classroom">
+  <h3>Connected Classrooms</h3><p>Bring classes, learners and assignments together in one place.</p><span class="visual-pill">Organise · Connect</span>
+  <svg viewBox="0 0 230 170" role="img" aria-label="Illustration of a colourful classroom with learner avatars"><rect x="52" y="38" width="142" height="100" rx="15" fill="#fff" opacity=".92"/><rect x="66" y="51" width="114" height="42" rx="8" fill="#a88bea"/><path d="M78 64h50m-50 12h78" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="87" cy="116" r="17" fill="#ffb9d0"/><circle cx="130" cy="116" r="17" fill="#8adbc9"/><circle cx="171" cy="116" r="17" fill="#ffd36d"/><path d="M79 113q8-10 16 0m-16 7q8 8 16 0m27-7q8-10 16 0m-16 7q8 8 16 0m27-7q8-10 16 0m-16 7q8 8 16 0" stroke="#674b91" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M30 44l8-13 8 13m-8-13v24" stroke="#f49a5c" stroke-width="4" stroke-linecap="round"/></svg>
+ </article>
+ <article class="visual-tile play">
+  <h3>Learning That Feels Like Play</h3><p>Make practice more active with games, challenges and creative tasks.</p><span class="visual-pill">Play · Practise · Progress</span>
+  <svg viewBox="0 0 230 170" role="img" aria-label="Illustration of playful learning blocks, stars and a trophy"><circle cx="157" cy="91" r="62" fill="#fff" opacity=".55"/><path d="M68 76h90v54H68z" rx="10" fill="#7bcfbd"/><path d="M68 76h90v15H68z" fill="#45b49e"/><path d="M85 63h58v13H85z" fill="#ffbd58"/><path d="M103 39h22v24h-22z" fill="#ff8eb6"/><path d="M114 39V23" stroke="#ff8eb6" stroke-width="6" stroke-linecap="round"/><path d="M181 39l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#ffbf42"/><path d="M45 119l5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7 11-2z" fill="#9c83ee"/></svg>
+ </article>
+</section>
 <div class="preview-callout" id="previewCallout"><div><b>Your BrainJoy Teacher Portal</b><span>Explore the workspace and launch your existing tools. Sign in to load your own classes, assignments and submissions.</span></div><button class="primary" type="button" id="showLogin">Sign in to view my data</button></div>
 <p id="notice" class="banner" role="status" aria-live="polite">Preview mode · Sign in to load your authorised teacher data.</p>
 <section class="setup-panel" aria-labelledby="setupTitle"><div class="setup-head"><div><h2 id="setupTitle">Your first-week teaching checklist</h2><p>Tick off each step as you set up your BrainJoy teaching space.</p></div><span class="setup-progress" id="setupProgress">0 of 4 complete</span></div><div class="setup-track" role="progressbar" aria-label="Setup checklist progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="setupBar"><span id="setupFill"></span></div><div class="setup-list"><label class="setup-task"><input type="checkbox" data-setup="class"><span><b>Set up your first class</b><small>Create a class or review an existing classroom.</small><a href="class-create.html">Open class setup →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="content"><span><b>Prepare a learning activity</b><small>Build a quiz or another classroom-ready resource.</small><a href="teacher-studio.html">Open Teaching Studio →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="publish"><span><b>Publish your first assignment</b><small>Use the existing classroom publishing workflow.</small><a href="platform/app/classroom.html?view=teacher">Open classroom →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="review"><span><b>Review learner submissions</b><small>Explore submitted scores and available question results.</small><a href="assignments.html">Open assignments →</a></span></label></div><p class="setup-foot">Checklist progress is saved only in this browser on this device. It is a personal reminder, not a record of student activity.</p></section>
