@@ -67,10 +67,19 @@
 <a class="quick" href="drawing-studio.html"><span class="itemicon" style="background:#fff0f5">🎨</span><b>Drawing Studio</b><small>Create drawing and labelling activities</small></a>
 <a class="quick" href="simulations.html"><span class="itemicon" style="background:#eaf3ff">🧪</span><b>Simulations</b><small>Explore interactive science tools</small></a>
 </section>
-<p class="foot">BrainJoy Teacher Home · Read-only overview · Counts refresh from your signed-in account. Student roster details are not shown here.</p>
+<div class="section"><div><h2>My saved teaching work</h2><p>Saved in this browser by the existing BrainJoy creation tools</p></div><a class="link" href="teacher-studio.html#my-work">Manage saved work ↗</a></div>
+<section class="stats" aria-label="Saved work stored in this browser">
+<article class="stat"><div class="stathead">Quizzes <span class="staticon" style="background:#fff0f5">✏️</span></div><div id="savedQuizzes" class="number">…</div><div class="hint">Saved quiz library</div></article>
+<article class="stat"><div class="stathead">Slide lessons <span class="staticon" style="background:#eaf3ff">🎞️</span></div><div id="savedSlides" class="number">…</div><div class="hint">Saved slide lessons</div></article>
+<article class="stat"><div class="stathead">Lesson plans <span class="staticon" style="background:#f0ecff">🗓️</span></div><div id="savedPlans" class="number">…</div><div class="hint">Browser-local plans</div></article>
+<article class="stat"><div class="stathead">Videos <span class="staticon" style="background:#e8f8ef">🎬</span></div><div id="savedVideos" class="number">…</div><div class="hint">Saved video activities</div></article>
+<article class="stat"><div class="stathead">Drawing activities <span class="staticon" style="background:#fff3e7">🎨</span></div><div id="savedDrawings" class="number">…</div><div class="hint">Saved drawing activities</div></article>
+</section>
+<p class="foot">These libraries are stored in this browser (local storage or IndexedDB), not automatically synced to another device. Use the relevant editor's backup/export options to keep a separate copy.</p>
+<p class="foot">BrainJoy Teacher Home · Classroom overview is read-only. Student roster details are not shown here.</p>
 </div>
 </main></div>
-<script src="assets/vendor/supabase-2.45.4.min.js"></script>
+<script src="quiz-store.js?v=220"></script>\n<script src="slide-store.js?v=188"></script>\n<script src="lesson-resources.js"></script>\n<script src="lesson-store.js?v=183"></script>\n<script src="video-store.js?v=193"></script>\n<script src="drawing-store.js?v=194"></script>\n<script src="assets/vendor/supabase-2.45.4.min.js"></script>
 <script src="platform/app/config.js"></script>
 <script>
 (()=>{'use strict';
@@ -81,6 +90,10 @@ const date=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'Date not se
 function clear(){epoch++;session=null;$('home').classList.add('hidden');$('auth').classList.remove('hidden');$('signout').classList.add('hidden');$('refresh').classList.add('hidden');$('accountLabel').textContent='Sign in to load your workspace';$('password').value='';}
 function adopt(next){if(session?.user?.id!==next?.user?.id){epoch++;$('home').classList.add('hidden');}session=next;if(next){$('auth').classList.add('hidden');$('home').classList.remove('hidden');$('signout').classList.remove('hidden');$('refresh').classList.remove('hidden');$('accountLabel').textContent='Signed in · '+(next.user.email||'BrainJoy teacher');}else clear();}
 function cardRow(icon,title,meta,href,bg){return '<a class="item" href="'+href+'"><span class="itemicon" style="background:'+bg+'">'+icon+'</span><span class="itemtext"><b>'+esc(title)+'</b><small>'+esc(meta)+'</small></span><span class="arrow">›</span></a>';}
+async function loadSavedWork(){
+const libraries=[['savedQuizzes',()=>window.bjQuizStore.listQuizzes()],['savedSlides',()=>window.bjSlideStore.list()],['savedPlans',()=>window.bjLessonStore.list()],['savedVideos',()=>window.bjVideoStore.list()],['savedDrawings',()=>window.bjDrawingStore.list()]];
+for(const [id,read] of libraries){try{const rows=await read();$(id).textContent=String(Array.isArray(rows)?rows.length:0);}catch(_){$(id).textContent='—';$(id).title='Open Teacher Studio to inspect this library and its recovery options.';}}
+}
 function render(data,ownerId,requestEpoch){
 if(requestEpoch!==epoch||session?.user?.id!==ownerId)return;
 const owned=(data.classes||[]).filter(c=>Boolean(c.owner)),ids=new Set(owned.map(c=>c.id)),assignments=(data.assignments||[]).filter(a=>ids.has(a.class_id)),aids=new Set(assignments.map(a=>a.id)),results=(data.results||[]).filter(r=>aids.has(r.assignment_id));
@@ -96,7 +109,7 @@ async function init(){const config=window.BRAINJOY_CONFIG||{};if(!config.enabled
 $('login').addEventListener('submit',async e=>{e.preventDefault();const button=$('login').querySelector('button');button.disabled=true;try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error)throw error;adopt(data.session);await refresh();}catch(err){$('auth').insertAdjacentHTML('beforeend','<p class="banner error" role="alert">'+esc(err.message||'Sign in failed')+'</p>');}finally{button.disabled=false;}});
 $('refresh').addEventListener('click',()=>refresh());\n$('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)refresh();});
-init().catch(e=>say(e.message||'The teacher portal could not start.',true));
+loadSavedWork();\ninit().catch(e=>say(e.message||'The teacher portal could not start.',true));
 })();
 </script>
 </body></html>
