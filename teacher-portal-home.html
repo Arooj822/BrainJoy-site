@@ -115,6 +115,28 @@ aside{background:linear-gradient(180deg,#4a148c 0%,#6a0dad 58%,#8a2be2 100%);bor
 a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 @media(max-width:650px){.mobilebar a{color:#4a148c}}
 
+
+/* Friendly visual polish, motion and responsive interactions */
+.hero{position:relative;overflow:hidden;isolation:isolate;animation:heroEnter .7s ease both}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:7%;top:-135px;background:rgba(255,255,255,.42);z-index:-1;animation:softFloat 7s ease-in-out infinite}
+.heroart{overflow:visible;animation:softFloat 4.5s ease-in-out infinite}
+.heroart img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 12px rgba(74,20,140,.16));animation:mascotBob 3.8s ease-in-out infinite}
+.stat,.panel,.quick,.toolcard,.workflowstep,.roadmap article{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.stat:hover,.panel:hover,.quick:hover,.toolcard:hover,.workflowstep:hover,.roadmap article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(106,13,173,.13);border-color:#d5c4fa}
+.quick:active,.toolcard:active,.primary:active{transform:scale(.985)}
+.navgroup a{transition:background .2s ease,transform .2s ease}
+.navgroup a:hover{transform:translateX(3px)}
+.itemicon{transition:transform .25s ease}
+.quick:hover .itemicon,.toolcard:hover .itemicon{transform:rotate(-7deg) scale(1.08)}
+.teacher-main-nav a{transition:background .2s ease,transform .2s ease}
+.teacher-main-nav a:hover{transform:translateY(-2px)}
+@keyframes heroEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.reveal-on-scroll{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.hero,.hero:after,.heroart,.heroart img,.reveal-on-scroll{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+
 </style>
 </head>
 <body>
@@ -154,7 +176,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 #home section[id],#home .section[id]{scroll-margin-top:76px}
 @media(max-width:600px){.teacher-main-nav{gap:6px}.teacher-main-nav a{font-size:11px;padding:8px 10px}}
 </style>
-<section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart" aria-hidden="true">🪄</div></section>
+<section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart"><img src="assets/happy-brain.png" alt="BrainJoy smiling brain mascot" loading="eager"></div></section>
 <div class="preview-callout" id="previewCallout"><div><b>Your BrainJoy Teacher Portal</b><span>Explore the workspace and launch your existing tools. Sign in to load your own classes, assignments and submissions.</span></div><button class="primary" type="button" id="showLogin">Sign in to view my data</button></div>
 <p id="notice" class="banner" role="status" aria-live="polite">Preview mode · Sign in to load your authorised teacher data.</p>
 <section class="setup-panel" aria-labelledby="setupTitle"><div class="setup-head"><div><h2 id="setupTitle">Your first-week teaching checklist</h2><p>Tick off each step as you set up your BrainJoy teaching space.</p></div><span class="setup-progress" id="setupProgress">0 of 4 complete</span></div><div class="setup-track" role="progressbar" aria-label="Setup checklist progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="setupBar"><span id="setupFill"></span></div><div class="setup-list"><label class="setup-task"><input type="checkbox" data-setup="class"><span><b>Set up your first class</b><small>Create a class or review an existing classroom.</small><a href="class-create.html">Open class setup →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="content"><span><b>Prepare a learning activity</b><small>Build a quiz or another classroom-ready resource.</small><a href="teacher-studio.html">Open Teaching Studio →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="publish"><span><b>Publish your first assignment</b><small>Use the existing classroom publishing workflow.</small><a href="platform/app/classroom.html?view=teacher">Open classroom →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="review"><span><b>Review learner submissions</b><small>Explore submitted scores and available question results.</small><a href="assignments.html">Open assignments →</a></span></label></div><p class="setup-foot">Checklist progress is saved only in this browser on this device. It is a personal reminder, not a record of student activity.</p></section>
@@ -284,6 +306,19 @@ $('refresh').addEventListener('click',()=>refresh());
 $('showLogin').addEventListener('click',()=>{$('auth').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus({preventScroll:true});});
 $('signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say(error.message,true);return;}clear();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)refresh();});
+
+/* Gentle entrance animations; content remains visible if motion APIs are unavailable */
+try{
+ const revealTargets=document.querySelectorAll('.setup-panel,.stat,.panel,.workflowstep,.quick,.toolcard,.roadmap article,.profile-panel');
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  revealTargets.forEach(el=>el.classList.add('reveal-on-scroll'));
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}
+  }),{threshold:.08});
+  revealTargets.forEach(el=>revealObserver.observe(el));
+ }else{revealTargets.forEach(el=>el.classList.add('is-visible'));}
+}catch(_){}
+
 const toolSearch=$('toolSearch');if(toolSearch){const searchable=Array.from(document.querySelectorAll('.quick,.toolcard'));toolSearch.addEventListener('input',()=>{const q=toolSearch.value.trim().toLowerCase();let shown=0;searchable.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});$('toolSearchStatus').textContent=q?(shown+' matching tool'+(shown===1?'':'s')+' found'):'Search across your existing BrainJoy tools';});}
 const setupInputs=Array.from(document.querySelectorAll('[data-setup]'));const setupKey='brainjoy.teacher.setup.v1';function updateSetup(){let n=0;setupInputs.forEach(el=>{if(el.checked)n++;});$('setupProgress').textContent=n+' of 4 complete';$('setupFill').style.width=(n/4*100)+'%';$('setupBar').setAttribute('aria-valuenow',String(n));}try{const saved=JSON.parse(localStorage.getItem(setupKey)||'{}');setupInputs.forEach(el=>{el.checked=saved[el.dataset.setup]===true;el.addEventListener('change',()=>{const state={};setupInputs.forEach(input=>state[input.dataset.setup]=input.checked);try{localStorage.setItem(setupKey,JSON.stringify(state));}catch(_){}updateSetup();});});}catch(_){setupInputs.forEach(el=>el.addEventListener('change',updateSetup));}updateSetup();
 
