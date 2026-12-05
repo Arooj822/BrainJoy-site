@@ -1,5 +1,8 @@
 name: BrainJoy release bx (client-local tools)
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
@@ -55,7 +58,23 @@ jobs:
               raise RuntimeError('Config is not the expected live config (shared library enabled)')
           if any(OUT.rglob('.env')) or (OUT / 'product-masters').exists() or (OUT / 'tests').exists():
               raise RuntimeError('Unexpected private or archive artifact')
-          print('Overlay applied:', len(OVERLAY), 'files. Limited adult live-test config verified.')
+          print('Overlay applied:', len(OVERLAY), 'verified files plus additive Teacher Home. Limited adult live-test config verified.')
+          # Add the owner-reviewed Teacher Home as an additive page after the verified legacy overlay.
+          # Fetch only from the exact commit that dispatched this workflow.
+          home_url = 'https://raw.githubusercontent.com/%s/%s/teacher-portal-home.html' % (os.environ['REPO'], os.environ['SHA'])
+          home_data = urllib.request.urlopen(home_url, timeout=60).read()
+          if not home_data or len(home_data) > 500000:
+              raise RuntimeError('Teacher Home source is missing or unexpectedly large')
+          (OUT / 'teacher-portal-home.html').write_bytes(home_data)
+          # Keep every existing teacher-dashboard destination and append one new entry point.
+          dashboard = OUT / 'teacher-dashboard.html'
+          dashboard_html = dashboard.read_text()
+          teacher_link = '<p><a href="teacher-portal-home.html">Open the new Teacher Home</a></p>'
+          if teacher_link not in dashboard_html:
+              if '</section>' not in dashboard_html:
+                  raise RuntimeError('Could not find the existing teacher dashboard section')
+              dashboard.write_text(dashboard_html.replace('</section>', teacher_link + '</section>', 1))
+          print('Overlay applied:', len(OVERLAY), 'verified files plus additive Teacher Home. Limited adult live-test config verified.')
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
