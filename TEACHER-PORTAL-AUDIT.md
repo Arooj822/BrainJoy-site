@@ -50,3 +50,84 @@ Base branch: main (read-only; no production changes made)
 ## Next action
 
 Inspect the latest successful Pages artifact and the latest release overlay before modifying teacher-facing code. Keep all changes on this development branch and submit them for owner review before any production release.
+
+
+## Live Pages artifact inspection (latest successful run)
+
+The latest GitHub Pages artifact was downloaded and unpacked for read-only inspection. The artifact contains the actual published static site (including a tar archive), not merely source stubs.
+
+### Teacher-facing pages found in the published artifact
+
+- `teacher-dashboard.html` — very small launcher page. It links to `platform/app/classroom.html?view=teacher`, practice, and the Live games folder. It is not itself the full dashboard.
+- `platform/app/classroom.html` and `platform/app/classroom.js` — the newer unified workspace with student, teacher, parent and admin views.
+- `class-teacher.html` — an older, more traditional teacher portal. It has email/password sign-in, class overview, class codes, roster management, quiz assignment, results, class hide/show, join-code rotation and class deletion.
+- `class-create.html` — separate class creation workflow.
+- `assignments.html` — assignment list, status/closing, date windows, results-by-question and student results.
+- `quiz-library.html`, `quiz-builder.html`, `assign.html` — quiz authoring/library/assignment workflow.
+- `teacher-studio.html` — teaching workspace hub linking to lesson planning, resource library, simulations, quiz builder, worksheet tools, classroom tools, Live games and other experiences.
+- `lesson-planner.html`, `lesson-studio.html`, `lesson-library.html` — lesson planning and authoring experiences.
+- `resource-library.html`, `shared-library.html` and teacher resource packs — resource discovery and sharing.
+- `bjreports.html` and `solo-reports.js` — solo practice/device reports, distinct from classroom assessment reporting.
+- `teacher-quick-start.html`, `for-teachers.html`, `teach-profile-staging.html` — teacher guidance/profile-related pages; the staging profile page must not be treated as a live production profile feature.
+
+### Confirmed existing teacher capabilities
+
+From the published code inspection, the legacy teacher portal already supports:
+- Teacher sign-in using the existing BrainJoy/Supabase auth session.
+- Create classes and share private class join codes.
+- View class rosters and add student accounts with nicknames/usernames/passwords.
+- Reset student passwords and remove students.
+- Hide/show classes without deleting their data.
+- Rotate class join codes.
+- Delete a class (with an explicit warning that class members and scores are also deleted).
+- View class-level assignment/quiz counts, submissions and average score.
+- View recent quiz results.
+- Publish quiz assignments, view results and close/reopen assignments.
+
+The newer unified classroom app supports:
+- Student, teacher and parent views, with admin view gated by admin state.
+- Teacher-owned classes and private join codes.
+- Assignment publishing from a quiz JSON file.
+- Previewing assignment questions.
+- Closing/reopening assignments.
+- Viewing submitted scores and filtering teacher results by class, status and search.
+- CSV export of the currently visible result set.
+- Student membership/submission overview when the roster feature is enabled.
+- Parent linking with student approval before submitted scores are shared.
+
+The separate assignments page supports:
+- Assignment open/due date management.
+- Closing/reopening assignments.
+- Results by question and student score/submission time.
+
+### Important gaps / limitations confirmed by code
+
+- The current `teacher-dashboard.html` is only a launcher; the actual workspace is elsewhere. Navigation and entry points should be consolidated carefully, not replaced blindly.
+- The existing assignment flow is quiz-centric. The inspected publishing path accepts a quiz JSON file with a title and questions. It does not establish a complete native workflow for assigning arbitrary worksheets, lesson plans, projects or external URLs.
+- Current result reporting is primarily quiz score/submission data. The inspected code does not establish comprehensive time-on-task, link-open tracking, external-site activity, rubric marking, written feedback, or verified completion for third-party websites.
+- The teacher studio is a hub to existing tools, not proof that every linked tool is integrated into one saved teacher workspace.
+- Solo/device reports and classroom reports are different features and should remain clearly distinguished.
+- There are multiple overlapping teacher entry points (launcher, legacy portal, unified classroom app, studio, class creation and assignment pages). A consistent navigation layer is needed, but all current pages and functionality must remain available.
+- The modern classroom app explicitly gates roster display on feature flags (`enabled` and `rosterEnabled`). Do not bypass these gates or infer that a disabled feature is ready.
+- Existing student-account handling includes nicknames and credentials. Preserve current privacy safeguards and never display passwords again after creation/reset.
+
+### Recommended implementation order (after owner review)
+
+1. Build a teacher navigation/dashboard layer that brings together existing destinations without removing them.
+2. Improve the teacher landing experience and connect its cards to the real existing workflows.
+3. Define an assignment model that distinguishes BrainJoy quiz assignments, BrainJoy resource/activity assignments, and external-link assignments.
+4. Add evidence-based external assignment tracking states only (assigned/distributed, open event if instrumented, student confirmation/evidence, provider-reported result, verified integration result).
+5. Expand reports only where supported by stored data; do not fabricate time spent, engagement or scores.
+6. Integrate lesson plans/resources with teacher collections and class workflows where the existing data model safely supports it.
+7. Coordinate any shared student-facing changes with the separate Student Portal owner before changing shared code or database contracts.
+
+## Artifact inspection completion status
+
+- [x] Latest Pages artifact downloaded
+- [x] Actual published static output extracted
+- [x] Teacher-facing pages inventoried
+- [x] Existing teacher functionality and limits documented
+- [ ] Inspect SQL/RPC definitions and database policies before touching data workflows
+- [ ] Inspect all shared page dependencies and the feature-flag configuration
+- [ ] Prepare a no-removal navigation and dashboard proposal
+- [ ] Implement first owner-reviewable UI slice
