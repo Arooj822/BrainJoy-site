@@ -41,6 +41,15 @@
 #toolSearchStatus{font-size:10px;color:var(--muted);margin:0 0 12px;min-height:14px}
 .quick[hidden],.toolcard[hidden]{display:none!important}
 @media(max-width:800px){.startgrid{grid-template-columns:1fr}}
+
+/* Assignment lifecycle guide */
+.workflowsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.workflowstep{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.workflowstep .stepicon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--lav);font-size:17px;margin-bottom:10px}
+.workflowstep b{display:block;font-size:11px;margin-bottom:5px}.workflowstep p{font-size:10px;line-height:1.5;color:var(--muted);margin:0 0 9px}.workflowstep a{font-size:10px;color:var(--purple);font-weight:800}
+.workflow-note{margin-top:11px;padding:12px 14px;background:#fff8eb;border:1px solid #f2e5ca;border-radius:12px;color:#796044;font-size:10px;line-height:1.55}
+@media(max-width:850px){.workflowsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.workflowsteps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -87,6 +96,7 @@
 </div>
 <div class="section"><div><h2>Recent submissions</h2><p>Submitted quiz attempts visible to your account</p></div><a class="link" href="assignments.html">Review assignments ↗</a></div>
 <section class="panel"><div id="recent" class="recent"><p class="empty">Sign in to load recent submissions.</p></div></section>
+<div class="section" id="assignment-flow"><div><h2>From activity to learning evidence</h2><p>Your assignment workflow, using the tools already available in BrainJoy</p></div><a class="link" href="assignments.html">Open assignment centre ↗</a></div><section class="workflowsteps" aria-label="Assignment workflow guide"><article class="workflowstep"><span class="stepicon">✏️</span><b>1. Prepare an activity</b><p>Create a quiz, lesson or learning resource in your teaching workspace.</p><a href="teacher-studio.html">Create content →</a></article><article class="workflowstep"><span class="stepicon" style="background:#e8f8ef">📤</span><b>2. Share with a class</b><p>Use the existing class publishing flow to choose a class and publish supported quiz activities.</p><a href="platform/app/classroom.html?view=teacher">Publish from classroom →</a></article><article class="workflowstep"><span class="stepicon" style="background:#eaf3ff">📬</span><b>3. Follow submissions</b><p>Check assignment dates, visible submissions and available question-level results.</p><a href="assignments.html">Review submissions →</a></article><article class="workflowstep"><span class="stepicon" style="background:#fff0f5">📊</span><b>4. Reflect and support</b><p>Use the reports and submitted evidence available to plan next teaching steps.</p><a href="bjreports.html">Open reports →</a></article></section><div class="workflow-note"><b>Tracking honestly:</b> BrainJoy can show native assignment activity and submitted evidence it receives. An external website link alone does not tell BrainJoy whether a learner completed the task or what score they earned.</div>
 <div class="section" id="create"><div><h2>Create, teach and inspire</h2><p>Keep using the BrainJoy tools you already know</p></div><a class="link" href="teacher-studio.html">Open Teaching Studio ↗</a></div>
 <div class="toolfind" role="search"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Find a BrainJoy tool… try quiz, lesson, video or class" aria-label="Find a BrainJoy teaching tool"><span aria-hidden="true">↵</span></div><p id="toolSearchStatus" aria-live="polite"></p>
 <section class="quickgrid">
