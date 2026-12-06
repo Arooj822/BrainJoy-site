@@ -1,0 +1,124 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/projectile-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projectile motion lab | BrainJoy</title>
+<meta name="description" content="Free projectile motion lab: change speed, angle, gravity and air resistance, see velocity vectors, record readings in a table, read the theory and answer five check questions.">
+<link rel="canonical" href="https://brainjoy.site/projectile-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Projectile motion lab | BrainJoy">
+<meta property="og:description" content="Free projectile motion simulation with target challenge. No account needed.">
+<meta property="og:url" content="https://brainjoy.site/projectile-lab.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:18px}
+h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}.sub{color:#5d5670;margin:0 0 14px}
+.wrap{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:860px){.wrap{grid-template-columns:2fr 1fr}}
+.card{background:#fff;border:1px solid #e3d6f2;border-radius:12px;padding:14px}
+canvas{width:100%;height:auto;display:block;background:linear-gradient(#e9f4ff,#fdfcff);border-radius:8px;border:1px solid #d5c6ea;touch-action:none}
+label{display:block;font-weight:600;margin-top:12px}input[type=range]{width:100%}select{width:100%;padding:8px;border-radius:8px;border:1px solid #cdb9e6;font-size:16px}
+.val{float:right;color:#7024b7;font-weight:700}
+button{padding:11px 18px;border-radius:9px;border:1px solid #7024b7;background:#7024b7;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:12px 8px 0 0}button.alt{background:#f6f0ff;color:#4a1a7a}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{border-bottom:1px solid #eee;padding:6px 4px}td:last-child{text-align:right;font-weight:700;color:#4a1a7a}
+.msg{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f6f0ff;min-height:44px}.msg.ok{background:#e5f6ec;border:1px solid #2e8b57}.msg.no{background:#fff4e5;border:1px solid #d98b2b}
+.note{font-size:14px;color:#5d5670}details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:#4a1a7a}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:12px}.chk input{width:20px;height:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #eee;padding:5px 6px;text-align:right}.tbl th{background:#f6f0ff;color:#4a1a7a}.tbl th:first-child,.tbl td:first-child{text-align:left}.tw{overflow-x:auto}
+.q{border:1px solid #e3d6f2;border-radius:10px;padding:12px;margin:12px 0;background:#fff}.q label{font-weight:400;margin-top:6px}.q .fb{margin-top:8px;padding:8px 10px;border-radius:8px;display:none}.q .fb.ok{display:block;background:#e5f6ec;border:1px solid #2e8b57}.q .fb.no{display:block;background:#fff4e5;border:1px solid #d98b2b}
+.leg span{display:inline-block;margin-right:12px;font-size:14px}.leg i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px}
+h2{color:#4a1a7a;font-size:22px;margin:26px 0 6px}
+</style></head><body>
+<header><a href="simulations.html">&larr; Simulations</a><a href="hub-science.html">Science hub</a><a href="resource-library.html">Library</a></header>
+<main>
+<h1>Projectile motion lab</h1>
+<p class="sub">Launch an object, change the speed, angle, gravity and air resistance, watch the velocity arrows, and record your readings. Free, no account, nothing saved. Original BrainJoy lab, a simplified model for learning.</p>
+<div class="wrap">
+<div class="card"><canvas id="cv" width="760" height="440" role="img" aria-label="Projectile path graph with velocity arrows. Use the controls to change the launch."></canvas>
+<p class="leg"><span><i style="background:#2e8b57"></i>sideways speed</span><span><i style="background:#d63a3a"></i>up/down speed</span><span><i style="background:#7024b7"></i>total velocity</span></p>
+<div class="msg" id="msg" role="status" aria-live="polite">Set a speed and angle, then press Launch.</div></div>
+<div class="card">
+<label for="sp">Launch speed <span class="val" id="spv"></span></label><input id="sp" type="range" min="5" max="50" step="1" value="25">
+<label for="an">Launch angle <span class="val" id="anv"></span></label><input id="an" type="range" min="5" max="85" step="1" value="45">
+<label for="gr">Where are you?</label><select id="gr"><option value="9.8">Earth (g = 9.8 m/s&sup2;)</option><option value="3.71">Mars (g = 3.71 m/s&sup2;)</option><option value="1.62">Moon (g = 1.62 m/s&sup2;)</option></select>
+<label class="chk"><input type="checkbox" id="air"> Air resistance</label>
+<label for="ob">Object (size, mass and shape together set the drag; used when air is on)</label><select id="ob"><option value="0.02">Tennis ball (medium drag)</option><option value="0.002">Cannonball (little drag)</option><option value="0.08">Foam ball (lots of drag)</option></select>
+<p class="note" id="airnote" style="display:none">Note: the Moon has almost no air and Mars has very thin air. With air resistance on for these places, treat the result as a what-if comparison.</p><button id="go" type="button">Launch</button><button id="tg" class="alt" type="button">New target</button>
+<table aria-label="Predicted values"><tr><td>Time in air</td><td id="rt"></td></tr><tr><td>Maximum height</td><td id="rh"></td></tr><tr><td>Range (flat ground)</td><td id="rr"></td></tr><tr><td>Target distance</td><td id="rd">none</td></tr></table>
+</div></div>
+<h2>Your readings</h2>
+<p class="note">Each launch adds a row. Compare rows to answer the questions below.</p>
+<div class="card tw"><table class="tbl" id="log"><thead><tr><th>#</th><th>Speed (m/s)</th><th>Angle</th><th>g</th><th>Air</th><th>Range (m)</th><th>Max height (m)</th><th>Time (s)</th></tr></thead><tbody></tbody></table><button id="clr" class="alt" type="button">Clear readings</button></div>
+<h2>Theory</h2>
+<div class="card"><p>A projectile moves sideways and, at the same time, speeds up or slows down in the vertical direction because of gravity. With no air, the sideways speed stays steady. With air resistance on, the sideways speed also drops during the flight. Split the launch speed v at angle &theta; into two parts: sideways v cos&theta; and upward v sin&theta;.</p>
+<p>With no air: time in air = 2 v sin&theta; / g. Maximum height = (v sin&theta;)&sup2; / 2g. Range = v&sup2; sin 2&theta; / g. The best angle for range is 45&deg;, and angles that add to 90&deg; give the same range.</p>
+<p>With air resistance the drag force slows the object in both directions, so it lands sooner and nearer, the path is not a symmetric curve, and the best angle drops below 45&deg;. The three object presets bundle size, mass and shape together, so their different results come from all three combined, not from mass alone. In this lab the foam ball is slowed the most and the cannonball the least. The lab uses a simple drag model that grows with the square of the speed.</p></div>
+<h2>Procedure</h2>
+<div class="card"><ol><li>Choose Earth, no air resistance, speed 25 m/s.</li><li>Launch at 15, 30, 45, 60 and 75 degrees. Read the range from the readings table each time.</li><li>Which angle gave the longest range? Which two angles gave the same range?</li><li>Turn air resistance on, keep the tennis ball, and repeat at 45 degrees. How much did the range change?</li><li>Try the cannonball and the foam ball. Which loses the most range?</li><li>Press New target, then change speed and angle until the message says Hit.</li></ol></div>
+<h2>Check your understanding</h2>
+<div id="quiz"></div>
+<p class="note">Teacher note: this is a simplified model. Launch height is ground level, the drag numbers are chosen for teaching and do not describe a real object. Questions and answers are original to BrainJoy and are not saved or sent anywhere.</p>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),sp=document.getElementById('sp'),an=document.getElementById('an'),gr=document.getElementById('gr'),air=document.getElementById('air'),ob=document.getElementById('ob'),msg=document.getElementById('msg');
+var target=null,anim=null,trails=[],runN=0;
+function P(){var v=+sp.value,a=+an.value*Math.PI/180,g=+gr.value,k=air.checked?+ob.value:0;return simulate({v:v,a:a,g:g,k:k,deg:+an.value,air:air.checked})}
+function simulate(p){var dt=0.01,x=0,y=0,vx=p.v*Math.cos(p.a),vy=p.v*Math.sin(p.a),t=0,pts=[{t:0,x:0,y:0,vx:vx,vy:vy}],H=0;
+for(var i=0;i<200000;i++){var s=Math.sqrt(vx*vx+vy*vy),ax=-p.k*s*vx,ay=-p.g-p.k*s*vy;var nvx=vx+ax*dt,nvy=vy+ay*dt,nx=x+vx*dt+0.5*ax*dt*dt,ny=y+vy*dt+0.5*ay*dt*dt;
+if(ny<0){var f=y/(y-ny);x=x+(nx-x)*f;t=t+dt*f;vx=vx+(nvx-vx)*f;vy=vy+(nvy-vy)*f;y=0;pts.push({t:t,x:x,y:0,vx:vx,vy:vy});break}
+x=nx;y=ny;vx=nvx;vy=nvy;t+=dt;if(y>H)H=y;pts.push({t:t,x:x,y:y,vx:vx,vy:vy})}
+p.pts=pts;p.T=t;p.R=x;p.H=H;return p}
+function nice(x){var p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function view(p){var w=Math.max(p.R,target||0,10)*1.12,h=Math.max(p.H*1.25,w*0.3,5);return{w:w,h:h}}
+function draw(p,idx){var W=cv.width,H=cv.height,m={l:52,b:36,t:12,r:14},vw=view(p),s=Math.min((W-m.l-m.r)/vw.w,(H-m.t-m.b)/vw.h);
+function X(x){return m.l+x*s}function Y(y){return H-m.b-y*s}
+cx.clearRect(0,0,W,H);cx.fillStyle='#d9efd0';cx.fillRect(m.l,Y(0),W-m.l-m.r,m.b-2);
+cx.strokeStyle='#cfc3e3';cx.fillStyle='#4a4260';cx.font='13px system-ui';cx.lineWidth=1;
+var step=nice(vw.w/6);for(var x=0;x<=vw.w;x+=step){cx.beginPath();cx.moveTo(X(x),Y(0));cx.lineTo(X(x),Y(0)+5);cx.stroke();cx.fillText(Math.round(x)+' m',X(x)-10,H-10)}
+var sy2=nice(vw.h/4);for(var y=0;Y(y)>=m.t;y+=sy2){cx.beginPath();cx.moveTo(m.l-5,Y(y));cx.lineTo(m.l,Y(y));cx.stroke();cx.fillText(Math.round(y),8,Y(y)+4)}
+cx.strokeStyle='#4a4260';cx.beginPath();cx.moveTo(m.l,Y(0));cx.lineTo(W-m.r,Y(0));cx.stroke();
+function path(q,c,dash,wd,upto){cx.strokeStyle=c;cx.lineWidth=wd;cx.setLineDash(dash);cx.beginPath();var n=upto==null?q.pts.length:upto;for(var i=0;i<n;i+=Math.max(1,Math.floor(q.pts.length/200))){var o=q.pts[i];if(i==0)cx.moveTo(X(o.x),Y(o.y));else cx.lineTo(X(o.x),Y(o.y))}var o2=q.pts[n-1];cx.lineTo(X(o2.x),Y(o2.y));cx.stroke();cx.setLineDash([])}
+trails.forEach(function(q){path(q,'#c9b6e4',[],2)});
+path(p,'#7024b7',[6,5],2);
+if(target!==null){cx.fillStyle='#e0412f';cx.fillRect(X(target)-5,Y(0)-14,10,14);cx.fillText('target',X(target)-16,Y(0)-18)}
+if(idx!=null&&idx>=0){var o=p.pts[Math.min(idx,p.pts.length-1)];path(p,'#ff7a1a',[],3,Math.min(idx,p.pts.length-1)+1);
+var vs=Math.min(5,110/p.v);function arrow(dx,dy,c){var x0=X(o.x),y0=Y(o.y),x1=x0+dx*vs,y1=y0-dy*vs;cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=4;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();var a=Math.atan2(y1-y0,x1-x0);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x1-13*Math.cos(a-0.4),y1-13*Math.sin(a-0.4));cx.lineTo(x1-13*Math.cos(a+0.4),y1-13*Math.sin(a+0.4));cx.fill()}
+arrow(o.vx,0,'#2e8b57');arrow(0,o.vy,'#d63a3a');arrow(o.vx,o.vy,'#7024b7');
+cx.fillStyle='#ff7a1a';cx.beginPath();cx.arc(X(o.x),Y(o.y),7,0,7);cx.fill()}
+cx.fillStyle='#28213d';cx.fillText('height (m)',8,12)}
+function vals(){var p=P();document.getElementById('spv').textContent=p.v+' m/s';document.getElementById('anv').textContent=an.value+'\u00b0';
+document.getElementById('rt').textContent=p.T.toFixed(2)+' s';document.getElementById('rh').textContent=p.H.toFixed(1)+' m';document.getElementById('rr').textContent=p.R.toFixed(1)+' m';
+document.getElementById('rd').textContent=target===null?'none':target+' m';ob.disabled=!air.checked;document.getElementById('airnote').style.display=(air.checked&&+gr.value<9)?'block':'none';return p}
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null}}
+function refresh(){stop();draw(vals(),0)}
+function addRow(p){runN++;var tb=document.querySelector('#log tbody');var tr=document.createElement('tr');
+[runN,p.v,p.deg+'\u00b0',p.g,p.air?ob.options[ob.selectedIndex].text.split(' (')[0]:'off',p.R.toFixed(1),p.H.toFixed(1),p.T.toFixed(2)].forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});
+tb.appendChild(tr);while(tb.rows.length>10)tb.deleteRow(0)}
+function launch(){stop();var p=vals(),t0=null;msg.className='msg';msg.textContent='Launching...';
+function step(ts){if(t0===null)t0=ts;var tt=(ts-t0)/1000*Math.max(1,p.T/3),idx=0;while(idx<p.pts.length-1&&p.pts[idx].t<tt)idx++;draw(p,idx);
+if(tt<p.T){anim=requestAnimationFrame(step)}else{anim=null;trails.push(p);if(trails.length>3)trails.shift();addRow(p);
+var txt='Landed '+p.R.toFixed(1)+' m away after '+p.T.toFixed(2)+' s. Highest point: '+p.H.toFixed(1)+' m.';
+if(target!==null){var d=Math.abs(p.R-target);if(d<=1.5){msg.className='msg ok';txt='Hit! '+txt}else{msg.className='msg no';txt+=(p.R<target?' Short of the target by ':' Past the target by ')+d.toFixed(1)+' m. Try again.'}}
+msg.textContent=txt;draw(p,null)}}
+anim=requestAnimationFrame(step)}
+function newTarget(){stop();var p=P(),max=Math.max(15,Math.floor(p.R*1.1));target=Math.round(10+Math.random()*(Math.max(12,max)-10));trails=[];msg.className='msg';msg.textContent='Target set '+target+' m away. Pick a speed and angle, then Launch.';refresh()}
+[sp,an,gr,air,ob].forEach(function(e){e.addEventListener('input',function(){if(e===gr){target=null;trails=[]}refresh()});e.addEventListener('change',refresh)});
+document.getElementById('go').onclick=launch;document.getElementById('tg').onclick=newTarget;
+document.getElementById('clr').onclick=function(){document.querySelector('#log tbody').innerHTML='';runN=0;trails=[];refresh()};
+var Q=[
+['On Earth with no air, which launch angle gives the longest range at the same speed?',['30\u00b0','45\u00b0','60\u00b0','90\u00b0'],1,'At 45 degrees sin 2\u03b8 is 1, its largest value. 30\u00b0 and 60\u00b0 give equal, shorter ranges, and 90\u00b0 goes straight up.'],
+['With no air, you double the launch speed and keep the angle. The range becomes:',['2 times','3 times','4 times','8 times'],2,'Range depends on v squared, so doubling v gives 2 \u00d7 2 = 4 times the range.'],
+['With no air, at the highest point of the flight the velocity is:',['zero','straight up only','sideways only, not zero','straight down only'],2,'Gravity only changes the up and down part. The sideways speed stays the same, so at the top only the sideways part is left.'],
+['The same launch on the Moon compared with Earth (no air) gives a range that is:',['shorter','the same','longer','zero'],2,'Range is v squared times sin 2\u03b8 divided by g. The Moon has a smaller g, so the range is longer.'],
+['Turning air resistance on usually makes the range:',['longer','shorter','exactly the same','infinite'],1,'Drag slows the object down in both directions, so it lands sooner and nearer.']];
+var qz=document.getElementById('quiz');
+Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';var h='<p><b>'+(i+1)+'.</b> '+q[0]+'</p>';q[1].forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>'});h+='<button type="button" class="alt">Check answer</button><div class="fb" role="status"></div>';d.innerHTML=h;qz.appendChild(d);
+d.querySelector('button').onclick=function(){var c=d.querySelector('input:checked'),fb=d.querySelector('.fb');if(!c){fb.className='fb no';fb.textContent='Pick an answer first.';return}
+if(+c.value===q[2]){fb.className='fb ok';fb.textContent='Correct. '+q[3]}else{fb.className='fb no';fb.textContent='Not quite. '+q[3]}}});
+refresh();window.addEventListener('resize',refresh);
+})();
+</script></body></html>

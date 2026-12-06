@@ -1,0 +1,708 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/quiz-builder.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free quiz builder for teachers and students | BrainJoy</title>
+<meta name="description" content="Build multiple choice, true or false and short answer quizzes in your browser, practise them, and export a quiz file. Free, no account needed.">
+<link rel="canonical" href="https://brainjoy.site/quiz-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Free quiz builder for teachers and students | BrainJoy">
+<meta property="og:description" content="Build multiple choice, true or false and short answer quizzes in your browser, practise them, and export a quiz file. Free, no account needed.">
+<meta property="og:url" content="https://brainjoy.site/quiz-builder.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free quiz builder for teachers and students", "url": "https://brainjoy.site/quiz-builder.html", "description": "Build multiple choice, true or false and short answer quizzes in your browser, practise them, and export a quiz file. Free, no account needed.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+<link rel="icon" href="brainjoy-character.svg" type="image/svg+xml">
+<meta name="theme-color" content="#6a0dad" />
+<link href="assets/vendor/fonts-0.css" rel="stylesheet">
+<link rel="stylesheet" href="sim-styles.css" />
+
+<script src="quiz-store.js?v=220"></script>
+<script src="bj-docread.js"></script><script src="bj-docwrite.js"></script>
+<style>
+  .qb-field { margin-bottom:14px; }
+  .qb-field label { display:block; font-weight:600; font-size:.85rem; margin-bottom:6px; color:var(--text-secondary); }
+  .qb-field input, .qb-field textarea, .qb-field select {
+    width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm);
+    font-family:var(--font-body); font-size:.95rem; outline:none; transition:border .2s; background:#fff;
+  }
+  .qb-field input:focus, .qb-field textarea:focus { border-color:var(--purple-light); }
+  .q-card { border:1.5px solid var(--border); border-radius:var(--radius-md); padding:18px; margin-bottom:16px; background:var(--purple-50); position:relative; }
+  .q-card h4 { font-family:var(--font-display); margin-bottom:10px; color:var(--purple-dark); }
+  .q-remove { position:absolute; top:12px; right:12px; background:none; border:none; font-size:1.1rem; cursor:pointer; color:var(--text-muted); }
+  .opt-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .opt-row input[type=text] { flex:1; padding:9px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:var(--font-body); }
+  .opt-row input[type=radio] { width:18px; height:18px; accent-color:var(--purple); }
+  .opt-hint { font-size:.75rem; color:var(--text-muted); }
+  .quiz-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1.5px solid var(--border); border-radius:var(--radius-sm); margin-bottom:10px; background:#fff; flex-wrap:wrap; }
+  .quiz-row .meta { font-size:.8rem; color:var(--text-muted); }
+  .mode-badge { display:inline-block; padding:4px 14px; border-radius:999px; font-size:.78rem; font-weight:700; }
+  .mode-badge.cloud { background:#dcfce7; color:#15803d; }
+  .mode-badge.local { background:#fef3c7; color:#b45309; }
+</style>
+<link rel="stylesheet" href="assets/vendor/fonts-2.css"><style id="bjtheme">.bjh{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:200;font-family:'Inter',sans-serif;line-height:1.5}.bjh img{height:44px;width:auto;display:block;border-radius:0;max-width:none}.bjh .hl{display:flex;gap:6px 18px;flex-wrap:wrap}.bjh .hl a{color:#3D0BA6;font-weight:600;text-decoration:none;font-size:15px;padding:10px 2px;min-height:20px;position:static}.bjh .hl a:hover{text-decoration:underline}.bjh .hl a::after{display:none}:root{--purple:#3D0BA6;--purple-light:#5C3DEB;--purple-dark:#2B0878;--purple-50:#F5F0FF;--bg:#FFF9F0;--border:#F0E3CF;--font-display:'Fraunces',serif;--font-body:'Inter',sans-serif}body{background:radial-gradient(900px 500px at 85% 0,#FFE8C9 0,transparent 60%),radial-gradient(700px 420px at 0 40%,#FFD9D0 0,transparent 60%),#FFF9F0;min-height:100vh}</style><style>.pic-box{position:relative;display:block;width:100%;max-width:560px;margin:8px 0;user-select:none}.pic-box img{width:100%;display:block;border-radius:8px;border:2px solid #F0E3CF;-webkit-user-drag:none}.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#3D0BA6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}.hs-ring{position:absolute;transform:translate(-50%,-50%);border:3px solid #15803d;border-radius:50%;box-sizing:border-box;background:rgba(21,128,61,.18);pointer-events:none}.opt-row{flex-wrap:wrap}.opt-row input[type=text]{min-width:0;flex:1 1 150px}.opt-row a.sbtn,.opt-row button.sbtn,.opt-row label.sbtn{padding:6px 12px}a.sbtn,button.sbtn,label.sbtn{display:inline-block;padding:8px 14px;border:2px solid #3b0ca3;border-radius:999px;background:#fff;color:#3b0ca3;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;font-family:inherit}a.sbtn-primary,button.sbtn-primary,label.sbtn-primary{background:#3b0ca3;color:#fff}a.sbtn-reset,button.sbtn-reset,label.sbtn-reset{border-color:#b91c1c;color:#b91c1c}.sbtn:disabled{opacity:.5;cursor:not-allowed}.file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.qb-field textarea{width:100%;box-sizing:border-box;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--font-body);font-size:1rem;resize:vertical}.opt-row>span{flex:0 0 auto}</style>
+</head>
+<body>
+
+<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>
+
+<header class="sim-hero">
+  <div class="hero-blob"></div>
+  <p class="eyebrow">Teachers &middot; Quiz Core</p>
+  <h1>Quiz, practice and <span class="gradient-text">worksheet builder.</span></h1>
+  <p class="hero-sub">Write your questions once. Start blank, from one of the 17 starter worksheets, or from a file. Then play for a score, practise with try again, run a team race, or print or download a worksheet with an answer key. Question types: multiple choice, multiple correct, true/false, short answer, fill in the blanks, numeric, slider, ordering, matching, sorting, label a picture, click the spot, poll, word cloud, brainstorm and rating scale. Saved only in this browser. The <a href="interactive-worksheet.html">older interactive worksheet page</a> and <a href="worksheet.html">older printer</a> still work.</p>
+</header>
+
+<div class="sim-wrap">
+  <div style="text-align:center; margin-bottom:20px;">
+    <span class="mode-badge local" id="modeBadge">Checking storage…</span>
+    <p class="panel-note" id="modeNote" style="display:none; margin:10px auto 0; max-width:560px;">Prototype: quizzes are stored <strong>only in this browser</strong>. The Play button only works in this browser. Use <strong>Share link</strong> to make a practice link that opens on any device. Clearing browser storage removes these copies. Cloud saving is not enabled.</p>
+  </div>
+  <div class="sim-lab">
+
+    <div class="panel">
+      <h2>Quiz details</h2>
+      <p class="panel-note">Edits save only when you press Save quiz.</p><p class="panel-note" id="builderDraftState" role="status">No unsaved edits.</p>
+      <div class="qb-field"><label for="qTitle">Title</label><input id="qTitle" placeholder="e.g. Week 11 - The Mole"></div>
+      <div class="qb-field"><label for="qSubject">Subject</label><input id="qSubject" placeholder="e.g. Chemistry"></div>
+      <div class="qb-field"><label for="qGrade">Grade / level</label><input id="qGrade" placeholder="e.g. Grade 10"></div>
+      <input type="hidden" id="qId">
+      <div class="btnrow" style="margin-top:6px;">
+        <button class="sbtn sbtn-primary" id="saveBtn"> Save quiz</button>
+        <button class="sbtn sbtn-reset" id="newBtn">New quiz</button>
+        <button class="sbtn" id="sampleBtn">Try a sample</button>
+        <button class="sbtn" id="sciBtn">Try a science sample (diagram + sorting)</button>
+        <label class="sbtn" for="importQuiz">Import a file (.docx, .pptx, .txt or .json backup)</label>
+        <input id="importQuiz" class="file-hidden" type="file" accept="application/json,.json,.docx,.pptx,.txt,.md">
+      </div>
+      <div class="qb-field" style="margin-top:10px;"><label for="starterSel">Or start from one of the 17 starter worksheets</label><select id="starterSel"><option value="">Choose a starter worksheet</option><option value="math">Fraction paths</option><option value="english">The garden note</option><option value="science">Read the evidence</option><option value="number">Number workshop</option><option value="algebra">Balance and patterns</option><option value="measure">Measure a small garden</option><option value="sentences">Sentence detectives</option><option value="algorithms">Robot route rules</option><option value="map">Map a made-up town</option><option value="history">Evidence from a fictional archive</option><option value="rhythm">Rhythm code workshop</option><option value="budget">Plan a fictional craft stall</option><option value="habitat">Read a habitat model</option><option value="counting">Count and compare the garden cards</option><option value="firstreading">Read a tiny picnic story</option><option value="shapecards">Sort the shape-code cards</option><option value="artstudio">Plan a paper-pattern design</option></select> <button type="button" class="sbtn" id="starterBtn">Preview as quiz questions</button></div>
+      <p class="panel-note" id="importHelp" style="margin-top:8px;">You can import a BrainJoy quiz backup (.json), or read questions from a Word (.docx), PowerPoint (.pptx) or text (.txt, .md) file that follows the simple layout below. The file is read on this device and not uploaded. You will see what was found and choose whether to add it before anything changes. Old .doc/.ppt files and PDFs are not currently supported. Save quiz stores your quiz in this browser only.</p>
+      <details class="panel-note" id="docHelp"><summary>How to lay out a Word, PowerPoint or text file</summary><pre style="white-space:pre-wrap;font-size:.85rem;background:#fff;border-radius:8px;padding:10px;margin:8px 0 0;">1. Which formula represents water?
+A) H2O
+B) CO2
+C) NaCl
+Answer: A
+
+2. Select the noble gases.
+A) Helium
+B) Oxygen
+C) Neon
+Answer: A, C
+
+3. The pH scale measures acidity. Answer: True
+
+4. Water is made of ___ and oxygen.
+Answer: hydrogen
+
+5. What is 12.5 + 7.5?
+Answer: 20 +/- 0.5
+
+6. Name the SI unit of amount of substance.
+Answer: mol
+
+7. Put the numbers in order.
+Order: One; Two; Three
+
+8. Match each country to its capital.
+Pair: France = Paris
+Pair: Japan = Tokyo</pre><p style="margin:6px 0 0;">Each question needs an Answer line (or an Order or Pair line). Anything BrainJoy cannot read is listed so you can fix it. This reads this layout; it does not write questions from other documents.</p></details>
+      <div id="docPanel" hidden style="margin-top:12px;border:2px solid var(--purple,#5c3deb);border-radius:12px;padding:14px;background:#fff;"></div>
+      <p class="panel-note" id="saveMsg" style="margin-top:10px;"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Questions</h2>
+      <p class="panel-note">Add up to 100 questions. Choose a question style, then set the correct answer for each one.</p>
+      <div id="questionList"></div>
+      <div class="btnrow">
+        <button class="sbtn" style="background:var(--purple-100);color:var(--purple-dark);" onclick="addQuestion('mcq')">+ Multiple choice</button>
+        <button class="sbtn" style="background:var(--teal-50);color:#00796b;" onclick="addQuestion('tf')">+ True / False</button>
+        <button class="sbtn" style="background:#fce7f3;color:#be185d;" onclick="addQuestion('short')">+ Short answer</button>
+        <button class="sbtn" onclick="addQuestion('multi')">+ Multiple correct</button>
+        <button class="sbtn" onclick="addQuestion('fill')">+ Fill in the blanks</button>
+        <button class="sbtn" onclick="addQuestion('num')">+ Numeric answer</button><button class="sbtn" onclick="addSliderQuestion()">+ Slider estimate</button>
+        <button class="sbtn" onclick="addQuestion('order')">+ Put in order</button>
+        <button class="sbtn" onclick="addQuestion('match')">+ Matching</button>
+        <button class="sbtn" onclick="addQuestion('sort')">+ Sort into categories</button>
+        <button class="sbtn" onclick="addQuestion('label')">+ Label a picture</button>
+        <button class="sbtn" onclick="addQuestion('hotspot')">+ Click the spot on a picture</button>
+        <button class="sbtn" onclick="addQuestion('poll')">+ Poll</button>
+        <button class="sbtn" onclick="addQuestion('cloud')">+ Word cloud</button>
+        <button class="sbtn" onclick="addQuestion('brainstorm')">+ Brainstorm</button>
+        <button class="sbtn" onclick="addQuestion('scale')">+ Rating scale</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:26px;">
+    <h2>My saved quizzes</h2>
+    <p class="panel-note">One builder, three ways to use every quiz you save: a scored quiz, interactive practice with try again, or a printable worksheet with a separate answer key (print or Word).</p>
+    <p class="panel-note">Open a saved quiz to edit or play in this browser. Use Share link for a practice link, or export a file to move it to another browser.</p>
+    <button class="sbtn" id="backupRaw">Download a safety copy of all my quizzes (.txt)</button><p class="panel-note" id="storageStatus" role="status"></p>
+    <p id="exportWarn" role="status" aria-live="polite" style="display:none;border:2px solid #e65100;background:#fff3e0;color:#1a1a2e;border-radius:10px;padding:10px 12px;font-weight:600;margin:0 0 10px"></p>
+    <div id="savedList"><p style="color:var(--text-muted); font-size:.9rem;">Loading…</p></div>
+  </div>
+</div>
+
+<style>.bjf{background:#FFF1E3;border-top:1px solid #F0D9C2;color:#17142B;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;margin:48px 0 0;padding:36px 20px 76px;text-align:left}.bjf *{box-sizing:border-box}.bjf-in{max-width:1100px;margin:0 auto}.bjf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.bjf h2{font-size:17px;margin:0 0 12px;color:#3D0BA6;font-family:Fraunces,Georgia,serif;font-weight:700}.bjf p{margin:0;font-size:15px;line-height:1.55;color:#3a3555}.bjf ul{list-style:none;margin:0;padding:0}.bjf li{margin:0 0 8px;font-size:15px;line-height:1.4}.bjf a{color:#3D0BA6;text-decoration:none;font-weight:600}.bjf a:hover,.bjf a:focus{text-decoration:underline}.bjf .cs{color:#5b5575}.bjf .soon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#EDE4FF;color:#3D0BA6;font-size:12px;font-weight:700}.bjf-b{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid #F0D9C2;font-size:14px;color:#5b5575;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}@media(max-width:900px){.bjf-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.bjf-grid{grid-template-columns:1fr}.bjf{padding:28px 18px 76px}}html.bj-dark .bjf{background:#1d1730;border-color:#4a3d78}html.bj-dark .bjf h2,html.bj-dark .bjf a{color:#d2b4ff!important}html.bj-dark .bjf p,html.bj-dark .bjf li,html.bj-dark .bjf-b,html.bj-dark .bjf .cs{color:#ece8f7!important}</style><footer class="bjf" aria-label="Site footer"><div class="bjf-in"><div class="bjf-grid">
+<div><h2>Our Mission</h2><p>Learning that sparks joy, not stress. BrainJoy is being built for students and teachers across all subjects, with free starter resources open now and more planned, one step at a time.</p></div>
+<nav aria-label="Live now"><h2>Live Now</h2><ul><li><a href="latest-posts.html">Latest posts</a></li><li><a href="scholarships.html">Scholarships</a></li><li><a href="ap-chemistry/">AP Chemistry topics</a></li><li><a href="resource-library.html">Library</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="subjects.html">Subjects</a></li><li><a href="about.html">About BrainJoy</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
+<div><h2>Coming Soon</h2><ul><li class="cs">Student platform</li><li class="cs">Teacher dashboard</li><li class="cs">Parent portal</li><li class="cs">Newsletter</li></ul></div>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="contact.html">Help / Contact</a></li><li><a href="suggest-a-resource.html">Suggest a resource</a></li><li><a href="whats-ready.html">What's ready</a></li><li><a href="teacher-quick-start.html">Teacher quick start</a></li><li><a href="teacher-studio.html">Teacher Studio</a></li><li><a href="student-studio.html">Student Studio</a></li><li><a href="parent-studio.html">Parent Studio</a></li><li><a href="admin-studio.html">Admin Studio</a></li></ul></div>
+</div><div class="bjf-b"><span>&copy; 2026 BrainJoy &middot; brainjoy.site</span><span>Contact: <a href="mailto:info@brainjoy.site">info@brainjoy.site</a></span></div></div></footer>
+
+<script>
+let questions = [];
+const blankDraft = JSON.stringify({title:'', subject:'', grade:'', questions:[]});
+let builderBaseline = blankDraft;
+let builderLeaving = false;
+function builderSnapshot() { return JSON.stringify({title:document.getElementById('qTitle').value, subject:document.getElementById('qSubject').value, grade:document.getElementById('qGrade').value, questions}); }
+function builderDirty() { return builderSnapshot() !== builderBaseline; }
+function builderDraftState() {
+  const dirty = builderDirty(), state = document.getElementById('builderDraftState');
+  const message = dirty ? 'Unsaved edits. Choose Save quiz to keep them.' : 'No unsaved edits.';
+  if (state.textContent !== message) state.textContent = message;
+  state.style.color = dirty ? '#8a4600' : '#5b5575';
+}
+function confirmDraftReplacement() { return !builderDirty() || confirm('Replace your unsaved edits? Cancel to keep editing and choose Save quiz first. Previously saved quizzes will not be changed.'); }
+window.addEventListener('beforeunload', e => { if (!builderLeaving && builderDirty()) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('input', builderDraftState);
+document.addEventListener('change', () => setTimeout(builderDraftState, 0));
+document.addEventListener('click', () => setTimeout(builderDraftState, 0));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || a.hasAttribute('download') || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const dest = new URL(a.href, location.href);
+  if (!['http:', 'https:'].includes(dest.protocol)) return;
+  if (dest.origin === location.origin && dest.pathname === location.pathname && dest.search === location.search) return;
+  if (!builderDirty()) return;
+  if (!confirm('Leave without saving your edits? Cancel to keep editing and choose Save quiz. Previously saved quizzes will not be changed.')) { e.preventDefault(); return; }
+  builderLeaving = true;
+  setTimeout(() => { builderLeaving = false; }, 1500);
+});
+new MutationObserver(builderDraftState).observe(document.getElementById('questionList'), {childList:true, subtree:true});
+const questionGameSettings = new WeakMap();
+let gameSettingsError = null;
+function gameSettingMap(key) {
+  const raw = localStorage.getItem(key);
+  const value = raw ? JSON.parse(raw) : {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Game settings could not be read. Download the safety copy before making changes.');
+  return value;
+}
+function rememberGameSettings(quiz) {
+  gameSettingsError = null;
+  if (!quiz.id) return;
+  try {
+    const times = gameSettingMap('bj_qmeta')[quiz.id] || [], nop = gameSettingMap('bj_qnop')[quiz.id] || [], sig = gameSettingMap('bj_qsig')[quiz.id];
+    if (!Array.isArray(times) || !Array.isArray(nop) || (sig != null && !Array.isArray(sig))) throw Error('This quiz has unreadable Game mode settings. Download a safety copy before making changes.');
+    questions.forEach((q, i) => {
+      let pos = i;
+      if (sig && sig[i] !== q.text) { const j = sig.indexOf(q.text); pos = j >= 0 && sig.lastIndexOf(q.text) === j ? j : -1; }
+      questionGameSettings.set(q, {time: pos >= 0 && times[pos] ? times[pos] : 20, nop: pos >= 0 && nop[pos] ? 1 : 0});
+    });
+  } catch (e) { gameSettingsError = e.message; }
+}
+
+function addSliderQuestion(){addQuestion('num',{type:'num',text:'',answer:50,tolerance:0,slider:{min:0,max:100,step:1,unit:''}})}
+function sliderMode(i,on){if(on)questions[i].slider={min:0,max:100,step:1,unit:''};else delete questions[i].slider;renderQuestions()}
+function sliderField(i,k,v){questions[i].slider[k]=k==='unit'?v:(v.trim()===''?null:Number(v))}
+function addQuestion(type, data) {
+  const blank = {
+    mcq: () => ({ type, text: '', options: ['', '', '', ''], correct: 0 }),
+    tf: () => ({ type, text: '', correct: true }),
+    short: () => ({ type, text: '', answer: '' }),
+    multi: () => ({ type, text: '', options: ['', '', '', ''], correct: [0] }),
+    fill: () => ({ type, text: '', answers: [] }),
+    num: () => ({ type, text: '', answer: '', tolerance: 0 }),
+    order: () => ({ type, text: '', items: ['', '', ''] }),
+    sort: () => ({ type, text: 'Sort each item into the correct category.', categories: [{ name: '', items: [] }, { name: '', items: [] }] }),
+    label: () => ({ type, text: 'Label the parts of the picture.', image: '', ar: 1, alt: '', pins: [] }),
+    hotspot: () => ({ type, text: 'Click the correct spot on the picture.', image: '', ar: 1, alt: '', target: null }),
+    match: () => ({ type, text: '', pairs: [{ left: '', right: '' }, { left: '', right: '' }, { left: '', right: '' }] }),
+    poll: () => ({ type, text: '', options: ['', '', '', ''] }),
+    cloud: () => ({ type, text: '' }),
+    brainstorm: () => ({ type, text: '' }),
+    scale: () => ({ type, text: '', scale: { min: 1, max: 5, lo: '', hi: '' } })
+  };
+  questions.push(data || blank[type]());
+  renderQuestions();
+}
+const TYPE_LABELS = { mcq: 'Multiple choice', tf: 'True / False', short: 'Short answer', multi: 'Multiple correct answers', fill: 'Fill in the blanks', num: 'Numeric answer', order: 'Put in order', match: 'Matching', sort: 'Sort into categories', label: 'Label a picture', hotspot: 'Click the spot on a picture', poll: 'Poll', cloud: 'Word cloud', brainstorm: 'Brainstorm', scale: 'Rating scale' };
+function blankCount(t) { return (String(t || '').match(/_{3,}/g) || []).length; }
+function syncFill(i) {
+  const q = questions[i], n = blankCount(q.text);
+  q.answers = (q.answers || []).slice(0, n); while (q.answers.length < n) q.answers.push('');
+  const host = document.getElementById('fillAns-' + i); if (host) host.innerHTML = fillAnswerFields(i);
+}
+function fillAnswerFields(i) {
+  const q = questions[i];
+  if (!q.answers.length) return '<p class="opt-hint">No blanks yet. Type three underscores (___) in the question where each blank goes.</p>';
+  return q.answers.map((a, k) => '<div class="opt-row"><span>Blank ' + (k + 1) + '</span><input type="text" placeholder="Correct answer (add alternatives with |)" value="' + esc(a) + '" oninput="questions[' + i + '].answers[' + k + ']=this.value"></div>').join('') + '<p class="opt-hint">Answers are not case sensitive. Separate accepted alternatives with | (for example: colour|color).</p>';
+}
+function toggleMulti(i, oi, on) { const c = new Set(questions[i].correct || []); if (on) c.add(oi); else c.delete(oi); questions[i].correct = [...c].sort((a, b) => a - b); }
+function addRow(i, kind) {
+  const q = questions[i];
+  if (kind === 'multi' && q.options.length < 6) q.options.push('');
+  if (kind === 'poll' && q.options.length < 6) q.options.push('');
+  if (kind === 'order' && q.items.length < 8) q.items.push('');
+  if (kind === 'match' && q.pairs.length < 6) q.pairs.push({ left: '', right: '' });
+  renderQuestions();
+}
+function removeRow(i, kind, k) {
+  const q = questions[i];
+  if (kind === 'multi' && q.options.length > 3) { q.options.splice(k, 1); q.correct = (q.correct || []).filter(x => x !== k).map(x => x > k ? x - 1 : x); }
+  if (kind === 'poll' && q.options.length > 2) q.options.splice(k, 1);
+  if (kind === 'order' && q.items.length > 2) q.items.splice(k, 1);
+  if (kind === 'match' && q.pairs.length > 2) q.pairs.splice(k, 1);
+  renderQuestions();
+}
+
+function readPicture(i, file) {
+  const msg = document.getElementById('picMsg-' + i);
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) { msg.textContent = 'Choose a JPEG, PNG, WebP or GIF picture.'; return; }
+  if (file.size > 12 * 1024 * 1024) { msg.textContent = 'That picture is larger than 12 MB. Choose a smaller one.'; return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    try {
+      let w = img.naturalWidth, h = img.naturalHeight; if (!w || !h) throw new Error('empty');
+      let max = 900, data = '';
+      for (let t = 0; t < 8; t++) {
+        const sc = Math.min(1, max / Math.max(w, h)), cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch; const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cw, ch); cx.drawImage(img, 0, 0, cw, ch);
+        data = c.toDataURL('image/jpeg', t < 3 ? 0.8 : 0.65); if (data.length <= 340000) break; max = Math.round(max * 0.8);
+      }
+      if (data.length > 340000) throw new Error('big');
+      const q = questions[i]; q.image = data; q.ar = Math.round(img.naturalHeight / img.naturalWidth * 10000) / 10000; if (q.type === 'label') q.pins = []; else q.target = null;
+      renderQuestions();
+    } catch (e) { msg.textContent = 'This picture could not be prepared. Try a different picture.'; }
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => { msg.textContent = 'This file could not be read as a picture.'; URL.revokeObjectURL(url); };
+  img.src = url;
+}
+function picClick(i, ev) {
+  const q = questions[i], r = ev.currentTarget.getBoundingClientRect(), x = Math.round((ev.clientX - r.left) / r.width * 10000) / 10000, y = Math.round((ev.clientY - r.top) / r.height * 10000) / 10000;
+  if (q.type === 'label') { if (q.pins.length >= 8) return; q.pins.push({ x, y, label: '' }); renderQuestions(); }
+  else { q.target = { x, y, r: (q.target && q.target.r) || 0.1 }; renderQuestions(); }
+}
+function pictureEditor(i) {
+  const q = questions[i];
+  let h = '<div class="qb-field"><label class="sbtn" style="font-size:.85rem;" for="pic-' + i + '">Picture from this device</label><input id="pic-' + i + '" class="file-hidden" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="readPicture(' + i + ',this.files[0])"><p class="opt-hint" id="picMsg-' + i + '" role="status">The picture is shrunk and kept only in this browser. It is never uploaded. Practice links cannot carry pictures; the backup file (.json), the Word files and the print page can.</p></div>';
+  if (!q.image) return h;
+  h += '<div class="qb-field"><input placeholder="Describe the picture for students who cannot see it (optional)" value="' + esc(q.alt || '') + '" oninput="questions[' + i + '].alt=this.value" aria-label="Picture description"></div>';
+  h += '<p class="opt-hint">' + (q.type === 'label' ? 'Click the picture to add a numbered pin (2 to 8), then type its label.' : 'Click the picture to mark the correct spot, then set how close an answer must be.') + '</p>';
+  let ov = '';
+  if (q.type === 'label') ov = q.pins.map((p, k) => '<span class="pin" style="left:' + p.x * 100 + '%;top:' + p.y * 100 + '%">' + (k + 1) + '</span>').join('');
+  else if (q.target) ov = '<span class="hs-ring" style="left:' + q.target.x * 100 + '%;top:' + q.target.y * 100 + '%;width:' + q.target.r * 200 + '%;height:' + q.target.r * 200 / q.ar + '%"></span>';
+  h += '<div class="pic-box" style="cursor:crosshair" onclick="picClick(' + i + ',event)"><img src="' + q.image + '" alt="' + esc(q.alt || 'Picture to mark') + '" draggable="false">' + ov + '</div>';
+  if (q.type === 'label') {
+    q.pins.forEach((p, k) => { h += '<div class="opt-row"><span>Pin ' + (k + 1) + '</span><input type="text" id="pinlab-' + i + '-' + k + '" placeholder="Label for pin ' + (k + 1) + '" value="' + esc(p.label) + '" oninput="questions[' + i + '].pins[' + k + '].label=this.value"><button type="button" class="sbtn" aria-label="Remove pin ' + (k + 1) + '" onclick="questions[' + i + '].pins.splice(' + k + ',1);renderQuestions()">Remove</button></div>'; });
+    h += '<p class="opt-hint">Students drag the labels onto the pins (or tap a label then a pin, or use menus). Labels must all be different.</p>';
+  } else {
+    h += '<div class="opt-row"><span>Accepted distance</span><input type="range" min="0.03" max="0.3" step="0.01" value="' + (q.target ? q.target.r : 0.1) + '" aria-label="Accepted distance from the marked spot" oninput="if(questions[' + i + '].target){questions[' + i + '].target.r=Number(this.value);renderQuestions()}"></div><p class="opt-hint">' + (q.target ? 'The green ring is the area that counts as correct.' : 'No spot marked yet.') + '</p>';
+  }
+  return h;
+}
+function setPoints(i, v) { const n = Number(v); if (v !== '' && Number.isFinite(n)) questions[i].points = n; else delete questions[i].points; }
+function removeQuestion(i) { questions.splice(i, 1); renderQuestions(); }
+
+function renderQuestions() {
+  const host = document.getElementById('questionList');
+  host.innerHTML = '';
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    let inner = '<button class="q-remove" onclick="removeQuestion(' + i + ')">✕</button>';
+    inner += '<h4>Q' + (i + 1) + ' · ' + (q.type==='num'&&q.slider?'Slider estimate':TYPE_LABELS[q.type] || q.type) + '</h4>';
+    inner += '<div class="qb-field"><textarea placeholder="Question text" rows="2" oninput="questions[' + i + '].text=this.value' + (q.type === 'fill' ? ';syncFill(' + i + ')' : '') + '">' + esc(q.text) + '</textarea></div>';
+    if (q.type === 'mcq') {
+      q.options.forEach((opt, oi) => {
+        inner += '<div class="opt-row"><input type="radio" name="correct-' + i + '" ' + (q.correct === oi ? 'checked' : '') + ' onchange="questions[' + i + '].correct=' + oi + '"><input type="text" placeholder="Option ' + (oi + 1) + '" value="' + esc(opt) + '" oninput="questions[' + i + '].options[' + oi + ']=this.value"></div>';
+      });
+      inner += '<p class="opt-hint">Selected radio = correct answer.</p>';
+    } else if (q.type === 'tf') {
+      inner += '<div class="opt-row"><input type="radio" name="tf-' + i + '" ' + (q.correct === true ? 'checked' : '') + ' onchange="questions[' + i + '].correct=true"> True</div>';
+      inner += '<div class="opt-row"><input type="radio" name="tf-' + i + '" ' + (q.correct === false ? 'checked' : '') + ' onchange="questions[' + i + '].correct=false"> False</div>';
+    } else if (q.type === 'multi') {
+      q.options.forEach((opt, oi) => {
+        inner += '<div class="opt-row"><input type="checkbox" aria-label="Option ' + (oi + 1) + ' is correct" ' + ((q.correct || []).includes(oi) ? 'checked' : '') + ' onchange="toggleMulti(' + i + ',' + oi + ',this.checked)"><input type="text" placeholder="Option ' + (oi + 1) + '" value="' + esc(opt) + '" oninput="questions[' + i + '].options[' + oi + ']=this.value"><button type="button" class="sbtn" aria-label="Remove option ' + (oi + 1) + '" onclick="removeRow(' + i + ',\'multi\',' + oi + ')">Remove</button></div>';
+      });
+      inner += '<p class="opt-hint">Tick every correct choice (3 to 6 choices; leave at least one unticked). Students must pick exactly the ticked ones.</p><button type="button" class="sbtn" onclick="addRow(' + i + ',\'multi\')">+ Add choice</button>';
+    } else if (q.type === 'fill') {
+      inner += '<p class="opt-hint">Type ___ (three underscores) where each blank goes, for example: Water is made of ___ and oxygen.</p><div id="fillAns-' + i + '">' + fillAnswerFields(i) + '</div>';
+    } else if (q.type === 'num') {
+      inner += '<div class="opt-row"><span>Answer</span><input type="text" inputmode="decimal" placeholder="e.g. 9.81" value="' + esc(q.answer) + '" oninput="questions[' + i + '].answer=this.value"></div>';
+      inner += '<div class="opt-row"><span>Accept within</span><input type="text" inputmode="decimal" placeholder="0 = exact" value="' + esc(q.tolerance) + '" oninput="questions[' + i + '].tolerance=this.value"></div><p class="opt-hint">' + (q.slider?'Students use the slider.':'Students type a number.') + ' Answers within this distance of the correct value count as correct.</p>';
+      inner += '<label class="opt-row"><input type="checkbox" '+(q.slider?'checked':'')+' onchange="sliderMode('+i+',this.checked)"> Use a slider instead of a typed number</label>';
+      if(q.slider){for(const [key,title] of [['min','Minimum'],['max','Maximum'],['step','Step'],['unit','Unit (optional)']]){inner += '<div class="opt-row"><label for="slider-'+key+'-'+i+'">'+title+'</label><input id="slider-'+key+'-'+i+'" type="text" '+(key!=='unit'?'inputmode="decimal"':'maxlength="20"')+' value="'+esc(q.slider[key]??'')+'" oninput="sliderField('+i+',&quot;'+key+'&quot;,this.value)"></div>'}inner += '<p class="opt-hint">The range and correct answer must fall on the step grid. Up to 10,000 steps and 6 decimal places. Slider questions use the same whole-answer tolerance grading as numeric questions: no precision-weighted partial credit. Game mode uses its existing timing/points settings. Practice, Learn and individual slide runs have no timer.</p>'}
+    } else if (q.type === 'order') {
+      q.items.forEach((it, k) => {
+        inner += '<div class="opt-row"><span>' + (k + 1) + '.</span><input type="text" placeholder="Item ' + (k + 1) + '" value="' + esc(it) + '" oninput="questions[' + i + '].items[' + k + ']=this.value"><button type="button" class="sbtn" aria-label="Remove item ' + (k + 1) + '" onclick="removeRow(' + i + ',\'order\',' + k + ')">Remove</button></div>';
+      });
+      inner += '<p class="opt-hint">Write the items in the CORRECT order (2 to 8). Students see them shuffled.</p><button type="button" class="sbtn" onclick="addRow(' + i + ',\'order\')">+ Add item</button>';
+    } else if (q.type === 'match') {
+      q.pairs.forEach((p, k) => {
+        inner += '<div class="opt-row"><input type="text" placeholder="Left ' + (k + 1) + '" value="' + esc(p.left) + '" oninput="questions[' + i + '].pairs[' + k + '].left=this.value"><span>=</span><input type="text" placeholder="Matches ' + (k + 1) + '" value="' + esc(p.right) + '" oninput="questions[' + i + '].pairs[' + k + '].right=this.value"><button type="button" class="sbtn" aria-label="Remove pair ' + (k + 1) + '" onclick="removeRow(' + i + ',\'match\',' + k + ')">Remove</button></div>';
+      });
+      inner += '<p class="opt-hint">Each row is a correct pair (2 to 6). Students see the right-hand side shuffled.</p><button type="button" class="sbtn" onclick="addRow(' + i + ',\'match\')">+ Add pair</button>';
+    } else if (q.type === 'sort') {
+      q.categories.forEach((c, k) => { inner += '<div class="opt-row"><input type="text" placeholder="Category ' + (k + 1) + ' name" value="' + esc(c.name) + '" aria-label="Category ' + (k + 1) + ' name" oninput="questions[' + i + '].categories[' + k + '].name=this.value"><input type="text" placeholder="Items, separated by ;" value="' + esc((c.items || []).join('; ')) + '" aria-label="Items in category ' + (k + 1) + '" oninput="questions[' + i + '].categories[' + k + '].items=this.value.split(\';\').map(x=>x.trim()).filter(Boolean)"><button type="button" class="sbtn" aria-label="Remove category ' + (k + 1) + '" onclick="if(questions[' + i + '].categories.length>2){questions[' + i + '].categories.splice(' + k + ',1);renderQuestions()}">Remove</button></div>'; });
+      inner += '<p class="opt-hint">2 to 4 categories, each with 1 to 6 items. Separate items with a semicolon. Students see all items mixed up and drag each into its category.</p><button type="button" class="sbtn" onclick="if(questions[' + i + '].categories.length<4){questions[' + i + '].categories.push({name:\'\',items:[]});renderQuestions()}">+ Add category</button>';
+    } else if (q.type === 'label' || q.type === 'hotspot') {
+      inner += pictureEditor(i);
+    } else if (q.type === 'poll') {
+      q.options.forEach((opt, oi) => {
+        inner += '<div class="opt-row"><input type="text" placeholder="Choice ' + (oi + 1) + '" value="' + esc(opt) + '" oninput="questions[' + i + '].options[' + oi + ']=this.value"><button type="button" class="sbtn" aria-label="Remove choice ' + (oi + 1) + '" onclick="removeRow(' + i + ',\'poll\',' + oi + ')">Remove</button></div>';
+      });
+      inner += '<p class="opt-hint">2 to 6 choices. Everyone picks one - there is no correct answer and no points.</p><button type="button" class="sbtn" onclick="addRow(' + i + ',\'poll\')">+ Add choice</button>';
+    } else if (q.type === 'cloud' || q.type === 'brainstorm') {
+      inner += '<p class="opt-hint">' + (q.type === 'cloud' ? 'Everyone types one single word.' : 'Everyone types one idea.') + ' There is no right answer and no points.</p>';
+    } else if (q.type === 'scale') {
+      q.scale = q.scale || { min: 1, max: 5, lo: '', hi: '' };
+      inner += '<div class="opt-row" style="align-items:center;gap:8px;"><label style="font-size:.85rem;font-weight:600;">From</label><input type="number" value="' + q.scale.min + '" style="width:80px;" aria-label="Scale starts at" oninput="questions[' + i + '].scale.min=+this.value"><label style="font-size:.85rem;font-weight:600;">to</label><input type="number" value="' + q.scale.max + '" style="width:80px;" aria-label="Scale ends at" oninput="questions[' + i + '].scale.max=+this.value"></div>';
+      inner += '<div class="qb-field"><input placeholder="Label for the low end (optional)" value="' + esc(q.scale.lo || '') + '" maxlength="60" oninput="questions[' + i + '].scale.lo=this.value"></div>';
+      inner += '<div class="qb-field"><input placeholder="Label for the high end (optional)" value="' + esc(q.scale.hi || '') + '" maxlength="60" oninput="questions[' + i + '].scale.hi=this.value"></div>';
+      inner += '<p class="opt-hint">Everyone taps one number on the scale. Whole-number ends, 1 to 10 steps apart. There is no right answer and no points.</p>';
+    } else {
+      inner += '<div class="qb-field"><input placeholder="Correct answer (checked case-insensitively)" value="' + esc(q.answer || '') + '" oninput="questions[' + i + '].answer=this.value"></div>';
+    }
+    if (q.type === 'short') {
+      inner += '<div class="qb-field"><input aria-label="Other accepted answers, separated by semicolons" placeholder="Other accepted answers (separate with ;)" value="' + esc((q.alts || []).join('; ')) + '" oninput="questions[' + i + '].alts=this.value.split(\';\').map(function(x){return x.trim()}).filter(Boolean)"></div>';
+      inner += '<label class="opt-row" style="gap:8px;font-size:14px;font-weight:400;color:var(--text-secondary);align-items:flex-start"><input type="checkbox" style="width:18px;height:18px;margin-top:2px;flex:0 0 auto"' + (q.fraction ? 'checked' : '') + ' onchange="questions[' + i + '].fraction=this.checked"> Number or fraction answer: accept equal values (for example 3/5, 6/10 and 0.6). Every accepted answer must be a whole number, decimal or fraction.</label>';
+    }
+    inner += '<details style="margin-top:8px;"' + ((q.passage || q.explain) ? ' open' : '') + '><summary style="cursor:pointer;font-weight:600;font-size:.88rem;">Reading and explanation (optional)</summary><div class="qb-field"><textarea rows="3" aria-label="Reading shown with this question" placeholder="Reading or passage shown with this question (the play screen folds repeats)" style="width:100%;" oninput="questions[' + i + '].passage=this.value">' + esc(q.passage || '') + '</textarea></div><div class="qb-field"><input aria-label="Explanation shown after answering" placeholder="Explanation shown after the student answers" value="' + esc(q.explain || '') + '" oninput="questions[' + i + '].explain=this.value"></div></details>';
+    if (q.type !== 'poll' && q.type !== 'cloud' && q.type !== 'brainstorm' && q.type !== 'scale') inner += '<div class="qb-field" style="display:flex;align-items:center;gap:8px;margin-top:8px;"><label style="font-size:.85rem;font-weight:600;" for="pts' + i + '">Points</label><input id="pts' + i + '" type="number" min="0.5" max="100" step="0.5" value="' + (q.points > 0 ? q.points : 1) + '" style="width:90px;" oninput="setPoints(' + i + ',this.value)" aria-label="Points for question ' + (i + 1) + '"><span class="opt-hint" style="margin:0;">Full points only when the whole answer is right. No partial credit.</span></div>';
+    card.innerHTML = inner;
+    host.appendChild(card);
+  });
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+document.getElementById('sciBtn').onclick = () => {
+  const c = document.createElement('canvas'); c.width = 800; c.height = 560; const x = c.getContext('2d');
+  x.fillStyle = '#e6f4ff'; x.fillRect(0, 0, 800, 560); x.fillStyle = '#8b5a2b'; x.fillRect(0, 430, 800, 130);
+  x.strokeStyle = '#6b4423'; x.lineWidth = 6; [[400, 430, 300, 540], [400, 430, 400, 555], [400, 430, 510, 540], [400, 430, 340, 520]].forEach(l => { x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke(); });
+  x.strokeStyle = '#2e7d32'; x.lineWidth = 14; x.beginPath(); x.moveTo(400, 430); x.lineTo(400, 190); x.stroke();
+  x.fillStyle = '#43a047'; [[400, 330, 540, 290], [400, 360, 260, 320]].forEach(l => { x.beginPath(); x.ellipse((l[0] + l[2]) / 2, (l[1] + l[3]) / 2, 85, 32, l[2] > l[0] ? -0.35 : 0.35, 0, 7); x.fill(); });
+  x.fillStyle = '#ec407a'; for (let a = 0; a < 6; a++) { x.beginPath(); x.ellipse(400 + 62 * Math.cos(a * 1.047), 140 + 62 * Math.sin(a * 1.047), 42, 26, a * 1.047, 0, 7); x.fill(); }
+  x.fillStyle = '#fdd835'; x.beginPath(); x.arc(400, 140, 30, 0, 7); x.fill();
+  const img = c.toDataURL('image/jpeg', 0.8);
+  loadIntoEditor({ title: 'Plants: parts and living things', subject: 'Science', grade: 'Grade 4', questions: [
+    { type: 'label', text: 'Label the parts of the plant.', image: img, ar: 0.7, alt: 'A drawing of a flower plant with petals, a stem, two leaves and roots in soil.', pins: [{ x: 0.5, y: 0.17, label: 'Flower' }, { x: 0.5, y: 0.62, label: 'Stem' }, { x: 0.6, y: 0.55, label: 'Leaf' }, { x: 0.5, y: 0.93, label: 'Roots' }], points: 4 },
+    { type: 'sort', text: 'Sort each item: living or non-living?', categories: [{ name: 'Living', items: ['Oak tree', 'Frog', 'Mushroom'] }, { name: 'Non-living', items: ['Rock', 'Water', 'Plastic toy'] }], points: 3 },
+    { type: 'mcq', text: 'Which part of a plant takes in water from the soil?', options: ['Roots', 'Petals', 'Leaves', 'Flower'], correct: 0, points: 1 },
+    { type: 'hotspot', text: 'Click the part of the plant where seeds are made (the flower).', image: img, ar: 0.7, alt: 'The same plant drawing.', target: { x: 0.5, y: 0.25, r: 0.12 }, points: 2 }
+  ] });
+};
+document.getElementById('sampleBtn').onclick = () => loadIntoEditor({title:'Chemistry warm-up',subject:'Chemistry',grade:'Practice',questions:[{type:'mcq',text:'Which formula represents water?',options:['H2O','CO2','NaCl','O2'],correct:0},{type:'tf',text:'The pH scale describes how acidic or basic an aqueous solution is.',correct:true},{type:'short',text:'What is the SI unit for amount of substance?',answer:'mol'}]});
+function worksheetToQuiz(ws) {
+ const questions = [], problems = [], notes = [], ctx = String(ws.context || '').trim(); let multiAlt = 0, fracN = 0, convNum = 0;
+ const rat = x => { const t = String(x).trim(); const m = /^(-?\d+)\s*\/\s*(\d+)$/.exec(t); if (m) return +m[2] ? (+m[1]) / (+m[2]) : NaN; return t === '' ? NaN : Number(t); };
+ (ws.activities || []).forEach((a, i) => {
+  const label = 'Activity ' + (i + 1);
+  const text = String(a.prompt || '').trim();
+  let q = null; const answers = (a.answers || []).map(x => String(x).trim()).filter(Boolean);
+  if (a.type === 'choice') q = { type: 'mcq', text, options: a.options, correct: a.correct };
+  else if (a.type === 'match') q = { type: 'match', text, pairs: a.pairs };
+  else if (a.type === 'order') q = { type: 'order', text, items: a.items };
+  else if (a.type === 'text' && a.mode === 'fraction') { q = { type: 'short', text, answer: answers[0], alts: answers.slice(1), fraction: true }; fracN++; }
+  else if (a.type === 'text' && a.mode === 'number') {
+   const nums = answers.map(rat);
+   if (!nums.length || nums.some(n => !Number.isFinite(n))) problems.push({ label, reason: 'its numeric answer could not be read' });
+   else if (new Set(nums).size > 1) { q = { type: 'short', text, answer: answers[0], alts: answers.slice(1), fraction: true }; convNum++; }
+   else q = { type: 'num', text, answer: nums[0], tolerance: 0 };
+  } else if (a.type === 'text') { q = { type: 'short', text, answer: answers[0], alts: answers.slice(1) }; if (answers.length > 1) multiAlt++; }
+  else problems.push({ label, reason: 'this activity type is not available in quizzes' });
+  if (!q) return;
+  if (ctx) q.passage = ctx;
+  if (a.explanation) q.explain = a.explanation;
+  try { questions.push(bjQuizStore.validateQuiz({ title: 'x', questions: [q] }).questions[0]); } catch (e) { problems.push({ label, reason: String(e.message).replace(/^Question 1: /, '') }); }
+ });
+ if (ctx) notes.push('The shared reading is kept as a reading box on each question. The play screen shows it in full on the first question and as a folded "Reading" box after that.');
+ if (fracN) notes.push(fracN + ' typed fraction answer(s) kept: equivalent fractions and exact decimals are accepted.');
+ if (convNum) notes.push(convNum + ' numeric answer(s) with several accepted forms were kept as exact-value answers, so every accepted form still works.');
+ if (multiAlt) notes.push(multiAlt + ' text answer(s) keep all their accepted answers.');
+ notes.push('Worksheet explanations are kept and shown after each answer.');
+ return { questions, problems, notes };
+}
+async function importJson(file) {
+ const msg = document.getElementById('saveMsg');
+ try {
+  const raw = await file.text(); let peek = null; try { peek = JSON.parse(raw); } catch (_) {}
+  if (peek && peek.format === 'brainjoy-worksheet') {
+   if (!Array.isArray(peek.activities) || !peek.activities.length) throw new Error('This worksheet file has no activities.');
+   await importDoc(file, { doc: { name: file.name, kind: 'BrainJoy interactive worksheet file', paragraphs: [] }, res: worksheetToQuiz(peek), title: peek.title, subject: peek.subject }); return;
+  }
+ } catch(e) { msg.style.color = '#b91c1c'; msg.textContent = e.message; return; }
+ if (!confirmDraftReplacement()) return;
+ try { const saved = await bjQuizStore.importQuiz(await file.text()); loadIntoEditor(saved, true); await loadSaved(); msg.textContent = 'Imported a new browser copy. The quiz file includes its answer key.'; } catch(e) { msg.textContent = e.message; }
+}
+function docEl(tag, text, css) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (css) e.style.cssText = css; return e; }
+function closeDoc() { const p = document.getElementById('docPanel'); p.hidden = true; p.replaceChildren(); }
+async function importDoc(file, pre) {
+ const msg = document.getElementById('saveMsg');
+ closeDoc();
+ try {
+  const doc = pre ? pre.doc : await bjDocRead.readFile(file);
+  const res = pre ? pre.res : bjDocRead.parseQuiz(doc.paragraphs, q => bjQuizStore.validateQuiz({ title: 'x', questions: [q] }).questions[0]);
+  const panel = document.getElementById('docPanel'); panel.hidden = false;
+  panel.append(docEl('h3', 'Found in ' + doc.name, 'margin:0 0 6px;'));
+  panel.append(docEl('p', (pre ? 'Converted on this device from a ' + doc.kind + '. Nothing has been added yet.' : 'Read as a ' + doc.kind + ' on this device (' + doc.paragraphs.length + ' paragraphs). Nothing has been added yet.'), 'margin:0 0 8px;'));
+  const total = questions.length, room = Math.max(0, 100 - total);
+  const usable = res.questions.slice(0, room);
+  if (res.questions.length > room) res.problems.push({ label: 'Limit', reason: 'a quiz holds up to 100 questions, so ' + (res.questions.length - room) + ' readable question(s) were left out' });
+  panel.append(docEl('p', usable.length + ' question' + (usable.length === 1 ? '' : 's') + ' can be added.' + (res.problems.length ? ' ' + res.problems.length + ' item' + (res.problems.length === 1 ? '' : 's') + ' could not be read (below).' : ''), 'font-weight:700;margin:0 0 8px;'));
+  const ul = docEl('ol', null, 'margin:0 0 10px 18px;padding:0;');
+  usable.forEach(q => { const li = docEl('li', null, 'margin-bottom:6px;'); li.append(docEl('strong', TYPE_LABELS[q.type] + ': '), document.createTextNode(q.text)); li.append(docEl('div', 'Answer: ' + bjQuizStore.describeAnswer(q), 'font-size:.85rem;color:#4b5563;')); ul.append(li); });
+  panel.append(ul);
+  if (res.problems.length) {
+   const box = docEl('div', null, 'border:2px solid #e65100;background:#fff3e0;border-radius:10px;padding:10px 12px;margin-bottom:10px;');
+   box.append(docEl('strong', 'Could not read these (they will NOT be added):'));
+   const pl = docEl('ul', null, 'margin:6px 0 0 18px;padding:0;'); res.problems.forEach(p => pl.append(docEl('li', p.label + ' - ' + p.reason))); box.append(pl); panel.append(box);
+  }
+  if (res.notes && res.notes.length) {
+   const nb = docEl('div', null, 'border:2px solid #6a1fb0;background:#f5eefc;border-radius:10px;padding:10px 12px;margin-bottom:10px;');
+   nb.append(docEl('strong', 'Changes made while converting:'));
+   const nl = docEl('ul', null, 'margin:6px 0 0 18px;padding:0;'); res.notes.forEach(n => nl.append(docEl('li', n))); nb.append(nl); panel.append(nb);
+  }
+  const row = docEl('div', null, 'display:flex;gap:8px;flex-wrap:wrap;');
+  const add = (replace) => {
+   if (replace && questions.length && !confirm('Replace the ' + questions.length + ' question(s) currently in the editor? Save your quiz first if you want to keep it.')) return;
+   if (replace) questions = [];
+   usable.forEach(q => questions.push(Object.assign({}, q)));
+   if (!document.getElementById('qTitle').value.trim()) document.getElementById('qTitle').value = ((pre && pre.title) || file.name.replace(/\.[^.]+$/, '')).slice(0, 160);
+   if (pre && pre.subject && !document.getElementById('qSubject').value.trim()) document.getElementById('qSubject').value = String(pre.subject).slice(0, 100);
+   renderQuestions(); closeDoc();
+   msg.style.color = '#15803d'; msg.textContent = (replace ? 'Replaced the editor questions with ' : 'Added ') + usable.length + ' question(s) from ' + file.name + '.' + (res.problems.length ? ' ' + res.problems.length + ' item(s) could not be read and were left out.' : '') + ' Review them below, then press Save quiz.';
+  };
+  if (usable.length) {
+   const a = docEl('button', questions.length ? 'Add ' + usable.length + ' to the questions below' : 'Add ' + usable.length + ' question' + (usable.length === 1 ? '' : 's') + ' to the editor'); a.className = 'sbtn sbtn-primary'; a.type = 'button'; a.onclick = () => add(false); row.append(a);
+   if (questions.length) { const r = docEl('button', 'Replace the current questions'); r.className = 'sbtn'; r.type = 'button'; r.onclick = () => add(true); row.append(r); }
+  } else panel.append(docEl('p', 'No questions could be read. Check the layout in "How to lay out a Word, PowerPoint or text file" above.', 'margin:0 0 8px;'));
+  const c = docEl('button', usable.length ? 'Cancel' : 'Close'); c.className = 'sbtn'; c.type = 'button'; c.onclick = closeDoc; row.append(c); panel.append(row);
+  msg.textContent = '';
+  panel.scrollIntoView({ block: 'nearest' });
+ } catch (e) { msg.style.color = '#b91c1c'; msg.textContent = e.message; }
+}
+document.getElementById('importQuiz').onchange = async (event) => {
+ const file = event.target.files[0]; if (!file) return;
+ const ext = (file.name.split('.').pop() || '').toLowerCase();
+ if (ext === 'json' || file.type === 'application/json') await importJson(file); else await importDoc(file);
+ event.target.value = '';
+};
+
+document.getElementById('saveBtn').onclick = async () => {
+  const msg = document.getElementById('saveMsg');
+  const title = document.getElementById('qTitle').value.trim();
+  if (!title) { msg.textContent = ' Give the quiz a title first.'; msg.style.color = '#b45309'; return; }
+  const clean = questions;
+  if (!clean.length) { msg.textContent = ' Add at least one question.'; msg.style.color = '#b45309'; return; }
+  const quiz = {
+    id: document.getElementById('qId').value || null,
+    title,
+    subject: document.getElementById('qSubject').value.trim(),
+    grade: document.getElementById('qGrade').value.trim(),
+    questions: clean
+  };
+  try {
+    // Read first so unreadable settings are never overwritten by a save.
+    if (gameSettingsError) throw Error(gameSettingsError);
+    const gameMaps = ['bj_qmeta', 'bj_qnop', 'bj_qsig'].map(gameSettingMap);
+    const remembered = questions.map(q => questionGameSettings.get(q) || {time:20, nop:0});
+    const saved = await bjQuizStore.saveQuiz(quiz);
+    gameMaps[0][saved.id] = remembered.map(x => x.time);
+    if (remembered.some(x => x.nop)) gameMaps[1][saved.id] = remembered.map(x => x.nop); else delete gameMaps[1][saved.id];
+    gameMaps[2][saved.id] = saved.questions.map(q => q.text);
+    let settingsSaved = true;
+    try { ['bj_qmeta', 'bj_qnop', 'bj_qsig'].forEach((key, i) => localStorage.setItem(key, JSON.stringify(gameMaps[i]))); }
+    catch (e) { settingsSaved = false; }
+    questions.forEach((q, i) => questionGameSettings.set(q, remembered[i]));
+    document.getElementById('qId').value = saved.id;
+    builderBaseline = builderSnapshot(); builderDraftState();
+    msg.textContent = settingsSaved ? 'Saved in this browser. Existing Game mode time limits and No points settings are kept. New questions start at 20 seconds and standard points. Use Play below, or export a backup to move it to another browser.' : 'Quiz saved, but Game mode settings could not all be saved. Check time limits and points in the quick creator before playing.';
+    msg.style.color = '#15803d';
+    loadSaved();
+  } catch (e) {
+    msg.textContent = ' Save failed: ' + e.message;
+    msg.style.color = '#b91c1c';
+  }
+};
+
+document.getElementById('newBtn').onclick = () => {
+  if (!confirmDraftReplacement()) return;
+  builderBaseline = blankDraft;
+  gameSettingsError = null;
+  document.getElementById('qId').value = '';
+  document.getElementById('qTitle').value = '';
+  document.getElementById('qSubject').value = '';
+  document.getElementById('qGrade').value = '';
+  questions = [];
+  renderQuestions();
+  document.getElementById('saveMsg').textContent = '';
+};
+
+async function loadSaved() {
+  const host = document.getElementById('savedList');
+  let list;
+  try { list = await bjQuizStore.listQuizzes(); const status = await bjQuizStore.storageStatus(); document.getElementById('storageStatus').textContent = status.legacy || status.unreadable ? status.legacy + ' legacy copies can be played/exported. ' + status.unreadable + ' unreadable records remain preserved in the raw backup. Editing a legacy copy saves a new quiz, leaving its original unchanged.' : 'Saved quizzes are readable. Download the safety copy first if you want to keep everything as it is before making changes.'; } catch(e) { host.textContent = e.message; document.getElementById('storageStatus').textContent='The exact raw backup is still available below. It may not be valid JSON. Nothing was reset.'; return; }
+  if (!list.length) { host.innerHTML = '<p style="color:var(--text-muted); font-size:.9rem;">No quizzes yet - build your first one above.</p>'; return; }
+  host.innerHTML = '';
+  list.forEach(q => {
+    const row = document.createElement('div');
+    row.className = 'quiz-row';
+    row.innerHTML = '<div><strong>' + esc(q.title) + '</strong><div class="meta">' + esc(q.subject || '-') + ' · ' + esc(q.grade || '-') + ' · ' + (q.questions ? q.questions.length : 0) + ' questions</div></div>';
+    const btns = document.createElement('div');
+    btns.className = 'btnrow';
+    btns.style.margin = '0';
+    const play = document.createElement('a');
+    play.className = 'sbtn sbtn-primary';
+    play.style.textDecoration = 'none';
+    play.href = 'quiz-play.html?id=' + encodeURIComponent(q.id);
+    play.textContent = '▶ Play';
+    const edit = document.createElement('button');
+    edit.className = 'sbtn';
+    edit.textContent = ' Edit';
+    edit.onclick = () => loadIntoEditor(q);
+    const del = document.createElement('button');
+    del.className = 'sbtn sbtn-reset';
+    del.textContent = 'Delete';
+    del.setAttribute('aria-label', 'Delete ' + q.title); 
+    del.disabled = q.recovery; if(q.recovery) del.textContent = 'Legacy copy preserved';
+    del.onclick = async () => { if (confirm('Delete this browser copy of ' + q.title + '? Export a backup first if you need it.')) { await bjQuizStore.deleteQuiz(q.id); loadSaved(); } };
+    const exportBtn = document.createElement('button');
+    exportBtn.className = 'sbtn'; exportBtn.textContent = 'Export';
+    exportBtn.onclick = () => {
+      const url = URL.createObjectURL(new Blob([bjQuizStore.exportQuiz(q)], {type:'application/json'}));
+      const a = document.createElement('a'); a.href = url; a.download = 'brainjoy-quiz-with-answer-key.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); const w = document.getElementById('exportWarn'); w.style.display = 'block'; w.textContent = 'Downloaded brainjoy-quiz-with-answer-key.json. This file contains the answer key. Do not share it with students.';
+    };
+    exportBtn.textContent = 'Backup file (.json)';
+    exportBtn.title = 'A BrainJoy backup you can re-open in the builder. For teaching, use the Word or PDF buttons.';
+    const mk = (label, fn) => { const b = document.createElement('button'); b.className = 'sbtn'; b.textContent = label; b.setAttribute('aria-label', label + ': ' + q.title); b.onclick = async () => { const st = document.getElementById('storageStatus'); try { await fn(); } catch (e) { st.textContent = 'Could not make that file: ' + e.message; } }; return b; };
+    const wordStu = mk('Word: student copy', async () => { bjDocWrite.download(await bjDocWrite.quizDocxAsync(q), bjDocWrite.fileName(q.title, '-student')); document.getElementById('storageStatus').textContent = 'Word file made on this device: student copy of "' + q.title + '". Answers are not in it.'; });
+    const wordKey = mk('Word: answer key', async () => { bjDocWrite.download(await bjDocWrite.quizDocxAsync(q, { key: true }), bjDocWrite.fileName(q.title, '-answer-key')); document.getElementById('storageStatus').textContent = 'Word file made on this device: answer key for "' + q.title + '". Keep it away from students.'; });
+    const pdfBtn = mk('Print or save as PDF', () => { const w = window.open('', '_blank'); if (!w) throw new Error('your browser blocked the new tab. Allow pop-ups for this site and try again.'); w.document.open(); w.document.write(bjDocWrite.quizHtml(q)); w.document.close(); document.getElementById('storageStatus').textContent = 'A print page for the STUDENT COPY opened in a new tab. Press its Print button and choose Save as PDF. This uses your browser, it is not a direct PDF download.'; });
+    const pdfKey = mk('Print answer key as PDF', () => { const w = window.open('', '_blank'); if (!w) throw new Error('your browser blocked the new tab. Allow pop-ups for this site and try again.'); w.document.open(); w.document.write(bjDocWrite.quizHtml(q, { key: true })); w.document.close(); document.getElementById('storageStatus').textContent = 'A print page for the ANSWER KEY opened in a new tab. Keep it away from students. This uses your browser print dialog, it is not a direct PDF download.'; });
+    pdfBtn.textContent = 'Print student copy as PDF'; pdfBtn.setAttribute('aria-label', 'Print student copy as PDF: ' + q.title);
+    btns.appendChild(wordStu); btns.appendChild(wordKey); btns.appendChild(pdfBtn); btns.appendChild(pdfKey);
+    btns.appendChild(exportBtn);
+    const shareBtn = document.createElement('button');
+    shareBtn.className = 'sbtn'; shareBtn.textContent = 'Share link';
+    shareBtn.onclick = async () => {
+      const w = document.getElementById('exportWarn'); w.style.display = 'block';
+      try {
+        const tok = await bjQuizStore.encodeShare(q);
+        const url = new URL('quiz-play.html', location.href).href + '#s=' + tok;
+        let copied = false;
+        try { await navigator.clipboard.writeText(url); copied = true; } catch (_) {}
+        w.textContent = (copied ? 'Practice link copied, and shown below in case you need to copy it again. ' : 'Your browser did not allow automatic copying. Copy the link shown below. ') + 'It opens on any device and needs no account. The answers are inside the link, so use it for revision and practice, not for graded tests. Scores are not sent to you. Keep the link private if you only want some people to practise.' + (url.length > 8000 ? ' This link is long, so some chat apps may cut it off. Export the file instead for big quizzes.' : '');
+        const box = document.createElement('input'); box.readOnly = true; box.value = url; box.setAttribute('aria-label', 'Practice link'); box.style.cssText = 'display:block;width:100%;margin-top:8px;padding:10px;font:500 13px system-ui,sans-serif;border:2px solid #e65100;border-radius:8px;background:#fff;color:#1a1a2e';
+        box.onfocus = () => box.select(); w.appendChild(box); box.focus(); box.select();
+      } catch (e) { w.textContent = 'Could not make a link: ' + e.message; }
+    };
+    btns.appendChild(shareBtn);
+    const practiceLink = document.createElement('a'); practiceLink.className = 'sbtn'; practiceLink.style.textDecoration = 'none';
+    practiceLink.href = 'quiz-play.html?id=' + encodeURIComponent(q.id) + '&mode=practice'; practiceLink.textContent = '▶ Practice (try again, no score)';
+    play.textContent = '▶ Play (scored)';
+    const grp = (label, items) => { const g = document.createElement('div'); g.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;margin:4px 0'; const s = document.createElement('strong'); s.textContent = label; s.style.cssText = 'min-width:150px;font-size:.85rem'; g.appendChild(s); items.forEach(i => g.appendChild(i)); return g; };
+    while (btns.firstChild) btns.removeChild(btns.firstChild);
+    var exitLink = document.createElement('a'); exitLink.className='sbtn'; exitLink.style.textDecoration='none'; exitLink.href='quiz-play.html?id=' + encodeURIComponent(q.id) + '&mode=exit'; exitLink.textContent='Exit ticket (first 3 questions)';
+    var teamLink = document.createElement('a'); teamLink.className='sbtn'; teamLink.style.textDecoration='none'; teamLink.href='team-challenge.html'; teamLink.textContent='Team challenge (one screen)';
+    btns.append(grp('Scored quiz', [play, shareBtn]), grp('Interactive practice', [practiceLink]), grp('Classroom (one screen)', [teamLink, exitLink]), grp('Printable worksheet', [pdfBtn, pdfKey, wordStu, wordKey]), grp('Keep or change', [exportBtn, edit, del]));
+    row.appendChild(btns);
+    host.appendChild(row);
+  });
+}
+
+function loadIntoEditor(q, approved) {
+  if (!approved && !confirmDraftReplacement()) return;
+  document.getElementById('qId').value = q.recovery ? '' : (q.id || '');
+  document.getElementById('qTitle').value = q.title || '';
+  document.getElementById('qSubject').value = q.subject || '';
+  document.getElementById('qGrade').value = q.grade || '';
+  questions = (q.questions || []).map(x => Object.assign({}, x));
+  rememberGameSettings(q);
+  builderBaseline = q.id ? builderSnapshot() : blankDraft;
+  builderDraftState();
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('saveMsg').textContent = gameSettingsError || (q.recovery ? 'Recovered copy of "' + q.title + '". Save quiz creates a new copy and keeps the legacy original unchanged.' : 'Editing "' + q.title + '" - press Save quiz when done.');
+}
+
+document.getElementById('starterBtn').onclick = async () => {
+ const msg = document.getElementById('saveMsg'); const key = document.getElementById('starterSel').value;
+ if (!key) { msg.style.color = '#b45309'; msg.textContent = 'Choose a starter worksheet first.'; return; }
+ try {
+  if (!window.bjWorksheetSamples) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'interactive-worksheet-samples.js'; sc.onload = ok; sc.onerror = () => no(new Error('The starter worksheets could not load.')); document.head.appendChild(sc); });
+  const ws = window.bjWorksheetSamples[key];
+  await importDoc({ name: ws.title + ' (starter worksheet)' }, { doc: { name: ws.title + ' (starter worksheet)', kind: 'starter interactive worksheet', paragraphs: [] }, res: worksheetToQuiz(ws), title: ws.title, subject: ws.subject });
+ } catch (e) { msg.style.color = '#b91c1c'; msg.textContent = e.message; }
+};
+document.getElementById('backupRaw').onclick = () => { try { bjQuizStore.downloadRawStorage(); document.getElementById('storageStatus').textContent='Safety copy downloaded. It holds every quiz saved in this browser, including any that cannot be opened. It is not a Word or PowerPoint file and is not for teaching from. To move one quiz, use Export on that quiz. Keep the copy private because it contains your questions and answers.'; } catch(e) { document.getElementById('storageStatus').textContent='Backup could not start: '+e.message; } };
+
+(async () => {
+  const mode = await bjQuizStore.init();
+  const badge = document.getElementById('modeBadge');
+  const note = document.getElementById('modeNote');
+  badge.className = 'mode-badge local';
+  badge.textContent = 'Browser-only prototype';
+  note.style.display = 'block';
+  await loadSaved();
+  const qp = new URLSearchParams(location.search);
+  const fromKey = qp.get('starter'), fromHand = qp.get('from');
+  if (fromKey || fromHand === 'worksheet') {
+    const msg0 = document.getElementById('saveMsg');
+    try {
+      let ws;
+      if (fromHand === 'worksheet') { const raw = sessionStorage.getItem('bj-ws-handoff'); if (!raw) throw Error('That worksheet is no longer in this tab. Open it again from the interactive worksheet page, or start from a starter below.'); ws = JSON.parse(raw); }
+      else { if (!window.bjWorksheetSamples) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'interactive-worksheet-samples.js'; sc.onload = ok; sc.onerror = () => no(new Error('The starter worksheets could not load.')); document.head.appendChild(sc); }); ws = window.bjWorksheetSamples[fromKey]; if (!ws) throw Error('That starter worksheet was not found. Choose one from the list below.'); }
+      await importDoc({ name: ws.title + (fromKey ? ' (starter worksheet)' : ' (from interactive worksheet)') }, { doc: { name: ws.title, kind: fromKey ? 'starter interactive worksheet' : 'BrainJoy interactive worksheet (opened for editing)', paragraphs: [] }, res: worksheetToQuiz(ws), title: ws.title, subject: ws.subject });
+    } catch (e) { msg0.style.color = '#b91c1c'; msg0.textContent = e.message; }
+  }
+  const requested = qp.get('id');
+  if (requested) {
+    try { const saved = await bjQuizStore.getQuiz(requested); if (!saved) throw Error('That quiz is not saved in this browser. Import its quiz JSON file to edit it here.'); bjQuizStore.validateQuiz(saved); loadIntoEditor(saved); }
+    catch (e) { document.getElementById('saveMsg').textContent = e.message; }
+  }
+})();
+</script>
+<style id="bjDkIn">
+.bjdk-btn{position:fixed;right:14px;bottom:14px;z-index:9999;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #8b7bc4;background:#fff;color:#3b1a73;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media print{.bjdk-btn{display:none!important}}
+@media screen{
+html.bj-dark{color-scheme:dark}
+html.bj-dark body{background:#120e20!important;color:#ece8f7!important}
+html.bj-dark .bjd-s{background-color:#1d1730!important;background-image:none!important}
+html.bj-dark .bjd-t{background-color:#2a2148!important;background-image:none!important}
+html.bj-dark .bjd-f{color:#ece8f7!important}
+html.bj-dark .bjd-m{color:#b9b0d1!important}
+html.bj-dark .bjd-b{border-color:#4a3d78!important}
+html.bj-dark a.bjd-l,html.bj-dark a:not([class]){color:#d2b4ff!important}
+html.bj-dark input,html.bj-dark select,html.bj-dark textarea{background:#1d1730!important;color:#ece8f7!important;border-color:#4a3d78!important}
+html.bj-dark .bjdk-btn{background:#2a2148;color:#ece8f7;border-color:#6a58a8}
+}
+</style>
+<button type="button" class="bjdk-btn" id="bjdkBtn" aria-pressed="false">Dark Mode</button>
+<script id="bjdkJs">(function(){var d=document.documentElement,b=document.getElementById('bjdkBtn');
+function rgba(s){var m=(s||'').match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]}
+function lum(m){return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}
+function cls(root){var els=[root].concat([].slice.call(root.querySelectorAll('*')));els.forEach(function(e){if(e.nodeType!==1)return;if(e.id==='bjdkBtn'||e.tagName==='SCRIPT'||e.tagName==='STYLE'||e.tagName==='IMG'||e.tagName==='svg'||e.closest('svg'))return;var cs=getComputedStyle(e),bg=rgba(cs.backgroundColor),a=bg.length>3?bg[3]:1;
+if(a>0.5){var L=lum(bg);if(L>0.88)e.classList.add('bjd-s');else if(L>0.6)e.classList.add('bjd-t')}var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>-1){var cl=bi.match(/rgba?\([^)]*\)/g)||[];if(cl.length){var tot=0;cl.forEach(function(x){tot+=lum(rgba(x))});if(tot/cl.length>0.75)e.classList.add('bjd-s')}}
+var f=rgba(cs.color),fl=lum(f);if(fl<0.45){e.classList.add(fl<0.3?'bjd-f':'bjd-m')}
+if(e.tagName==='A'&&fl<0.45)e.classList.add('bjd-l');
+var bc=rgba(cs.borderTopColor);if(parseFloat(cs.borderTopWidth)>0&&lum(bc)>0.6)e.classList.add('bjd-b')})}
+function set(on,save){d.classList.toggle('bj-dark',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Light Mode':'Dark Mode';if(save){try{localStorage.setItem('bjTheme2',on?'dark':'light')}catch(e){}}}
+cls(document.body);var t,q=[];new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)q.push(n)})});clearTimeout(t);t=setTimeout(function(){var z=q.splice(0);z.forEach(cls)},60)}).observe(document.body,{childList:true,subtree:true});
+try{if(localStorage.getItem('bjTheme2')==='dark')set(true,false)}catch(e){}
+b.addEventListener('click',function(){set(!d.classList.contains('bj-dark'),true)});})();</script>
+<script src="bj-menu.js" defer></script></body>
+</html>

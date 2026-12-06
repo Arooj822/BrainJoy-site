@@ -1,0 +1,122 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/platform/app-stg/student.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My quizzes | BrainJoy</title><meta name="robots" content="noindex,follow"><link rel="icon" href="../../brainjoy-character.svg" type="image/svg+xml">
+<style>
+:root{--pur:#3D0BA6;--ink:#17142B;--line:#E8DCC6;--soft:#F4EEFF}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:var(--ink);line-height:1.55}
+header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a.brand{font-weight:800;color:var(--pur);text-decoration:none;font-size:20px}header nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}header nav a{color:var(--pur);font-weight:600;text-decoration:none;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 70px}h1{margin:0 0 6px;font-size:30px;color:var(--pur)}h2{font-size:20px;margin:30px 0 10px;color:var(--pur)}
+.sub{color:#5b5075;margin:0 0 18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}input[type=text],input[type=email],input[type=password]{width:100%;max-width:420px;padding:12px 14px;border:1px solid #cfc3e8;border-radius:10px;font:inherit}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;background:var(--pur);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}button.alt,.btn.alt{background:var(--soft);color:var(--pur)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F3EAD8}.row:last-child{border:0}.row b{font-size:16px}.row small{display:block;color:#6b6478}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;display:inline-block}.todo{background:#FFF1CF;color:#8a5a00}.done{background:#DDF5E4;color:#14633a}.closed{background:#EEE8F7;color:#4a3a73}.soon{background:#E3E9FF;color:#1c3fa8}
+.empty{color:#6b6478;padding:8px 0}.msg{background:#FFF1CF;border-radius:12px;padding:10px 14px;margin:12px 0}.err{background:#FFE0E0}
+.q{padding:14px 0;border-bottom:1px solid #F3EAD8}.q:last-child{border:0}.q p{font-weight:700;margin:0 0 8px}.opt{display:block;padding:10px 12px;border:1px solid #E1D6F5;border-radius:10px;margin:6px 0;cursor:pointer;font-weight:500}.opt input{margin-right:10px}
+.passage{background:#F4EEFF;border-radius:10px;padding:10px 12px;margin:0 0 8px}.hint{display:block;color:#6b6478;margin:0 0 6px}.blank{width:130px;margin:0 6px;padding:6px 8px;border:1px solid #cfc3e8;border-radius:8px;font:inherit}.ord{display:flex;gap:8px;align-items:center;padding:6px 0}.ord span{flex:1}button.sm{padding:4px 12px}.mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.mrow span{min-width:120px}.mrow select{padding:8px;border-radius:8px;border:1px solid #cfc3e8;font:inherit}.pin{position:absolute;transform:translate(-50%,-50%);background:var(--pur);color:#fff;border-radius:50%;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}.pin.spot{background:none;color:#d11;font-size:26px}.scalebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.scalebox .opt{display:inline-block;margin:0}.rvl{margin:4px 0;color:#3a3355}.why{background:#F4EEFF;border-radius:10px;padding:8px 12px}.rv{border-bottom:1px solid #F3EAD8}
+.big{font-size:44px;font-weight:800;color:var(--pur);margin:4px 0}[hidden]{display:none!important}
+</style></head><body>
+<header><a class="brand" href="../../index.html">BrainJoy</a><nav><a href="../../practice.html">Practice quizzes</a><button id="signout" class="alt" hidden>Sign out</button></nav></header>
+<main>
+<h1>My quizzes</h1><p class="sub">Your assigned quizzes, your scores, and a place to join a class.</p>
+<div id="notice" class="msg" role="status" hidden></div>
+<section id="auth" class="card"><h2 style="margin-top:0">Sign in</h2><p>Sign in with the username and password your teacher gave you.</p>
+<form id="login"><label for="em">Username or email</label><input id="em" type="text" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><p><button>Sign in</button></p></form></section>
+<div id="app" hidden>
+<section class="card"><h2 style="margin-top:0">Join a class</h2><form id="join"><label for="code">Class code</label><input id="code" type="text" autocomplete="off" required><p><button>Join class</button></p></form><p id="classes" class="sub"></p></section>
+<h2>To do</h2><div id="todo" class="card"></div>
+<h2>Done</h2><div id="done" class="card"></div>
+<h2>Closed</h2><div id="closed" class="card"></div>
+</div>
+<section id="play" class="card" hidden><h2 id="ptitle" style="margin-top:0"></h2><form id="pform"></form><p><button id="psubmit" form="pform">Submit answers</button> <button id="pback" type="button" class="alt">Back</button></p></section>
+<section id="result" class="card" hidden><h2 style="margin-top:0">Your score</h2><div class="big" id="score"></div><p id="scoremsg"></p><div id="review"></div><p><button id="rback">Back to my quizzes</button></p></section>
+</main>
+<script src="../../assets/vendor/supabase-2.45.4.min.js"></script><script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var C=window.BRAINJOY_CONFIG,$=function(i){return document.getElementById(i)},cl,st=null,cur=null;
+function say(t,bad){var n=$('notice');n.textContent=t||'';n.hidden=!t;n.className='msg'+(bad?' err':'')}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function fmt(d){try{return new Date(d).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+function show(w){['auth','app','play','result'].forEach(function(i){$(i).hidden=i!==w});$('signout').hidden=(w==='auth')}
+function ok(r){if(r.error){var m=r.error.message||'That did not work. Please try again.';throw new Error(m)}return r.data}
+async function load(){
+ var d=ok(await cl.rpc('bj_dashboard'));st=d;
+ var mine=(d.classes||[]).filter(function(c){return !c.owner}),titles={};(d.classes||[]).forEach(function(c){titles[c.id]=c.title});
+ $('classes').textContent=mine.length?'Your classes: '+mine.map(function(c){return c.title}).join(', '):'You have not joined a class yet.';
+ var ownIds={};(d.classes||[]).forEach(function(c){if(c.owner)ownIds[c.id]=1});
+ var uid=(await cl.auth.getUser()).data.user.id,res={};(d.results||[]).forEach(function(r){if(r.student_id===uid)res[r.assignment_id]=r});
+ var todo=[],done=[],closed=[],now=Date.now();
+ (d.assignments||[]).forEach(function(a){if(ownIds[a.class_id])return;var r=res[a.id];
+  if(r)done.push([a,r]);else if(a.closed||(a.due_at&&new Date(a.due_at).getTime()<now))closed.push([a]);else todo.push([a])});
+ fill($('todo'),todo,'Nothing to do right now. When your teacher assigns a quiz it shows up here.',function(a){var soon=a.open_at&&new Date(a.open_at).getTime()>now;return [soon?pill('Opens '+fmt(a.open_at),'soon'):pill(a.due_at?'Due '+fmt(a.due_at):'To do','todo'),soon?null:btn('Start quiz',function(){start(a)})]},titles);
+ fill($('done'),done,'Quizzes you finish appear here with your score.',function(a,r){return [pill(r.score+' / '+r.total,'done'),btn('Review',function(){review(a.id)})]},titles,true);
+ fill($('closed'),closed,'No closed quizzes.',function(a){return [pill('Closed','closed')]},titles);
+}
+function pill(t,c){return el('span',t,'pill '+c)}
+function btn(t,f){var b=el('button',t);b.type='button';b.onclick=f;return b}
+function fill(host,list,empty,mk,titles,withDate){host.replaceChildren();
+ if(!list.length){host.append(el('p',empty,'empty'));return}
+ list.forEach(function(it){var a=it[0],r=it[1],row=el('div',null,'row'),left=el('div');left.append(el('b',a.title));
+  var sub=(titles[a.class_id]||'Class')+' \u00b7 '+a.n_questions+' question'+(a.n_questions===1?'':'s');if(withDate&&r)sub+=' \u00b7 submitted '+fmt(r.submitted_at);
+  left.append(el('small',sub));row.append(left);var right=el('div');mk(a,r).forEach(function(x){if(x)right.append(x,document.createTextNode(' '))});row.append(right);host.append(row)})}
+var G=[];
+function sel(opts,ph){var s=document.createElement('select');var o0=document.createElement('option');o0.value='';o0.textContent=ph||'Choose...';s.append(o0);opts.forEach(function(o,k){var o1=document.createElement('option');o1.value=k;o1.textContent=o;s.append(o1)});return s}
+function radios(box,name,opts,vals){opts.forEach(function(o,k){var l=el('label',null,'opt');var r=document.createElement('input');r.type='radio';r.name=name;r.value=String(vals?vals[k]:k);l.append(r,document.createTextNode(o));box.append(l)})}
+function checked(name){var c=document.querySelector('input[name='+name+']:checked');return c?c.value:null}
+function picture(q){var w=el('div',null,'pic');w.style.position='relative';w.style.maxWidth='520px';var im=document.createElement('img');im.src=q.image;im.alt=q.alt||'Picture for the question';im.style.width='100%';im.style.display='block';im.style.borderRadius='10px';w.append(im);return [w,im]}
+function build(q,i,box){var n='q'+i;
+ if(q.passage)box.append(el('p',q.passage,'passage'));
+ var t=q.type;
+ if(t==='mcq'){radios(box,n,q.options);G[i]=function(){var v=checked(n);return v===null?null:parseInt(v,10)}}
+ else if(t==='poll'){radios(box,n,q.options);G[i]=function(){var v=checked(n);return v===null?null:parseInt(v,10)}}
+ else if(t==='tf'){radios(box,n,['True','False'],['t','f']);G[i]=function(){var v=checked(n);return v===null?null:v==='t'}}
+ else if(t==='multi'){box.append(el('small','Tick every correct answer.','hint'));var cbs=[];q.options.forEach(function(o,k){var l=el('label',null,'opt');var c=document.createElement('input');c.type='checkbox';c.value=k;cbs.push(c);l.append(c,document.createTextNode(o));box.append(l)});G[i]=function(){var a=cbs.filter(function(c){return c.checked}).map(function(c){return parseInt(c.value,10)});return a.length?a:null}}
+ else if(t==='fill'){var parts=q.text.split(/_{3,}/),ins=[],p=el('div',null,'fillline');parts.forEach(function(s,k){p.append(document.createTextNode(s));if(k<parts.length-1){var x=document.createElement('input');x.type='text';x.maxLength=200;x.className='blank';x.setAttribute('aria-label','Blank '+(k+1));x.autocomplete='off';ins.push(x);p.append(x)}});box.replaceChildren(el('p',(i+1)+'. Fill in the blanks'),p);G[i]=function(){var a=ins.map(function(x){return x.value.trim()});return a.every(function(x){return !x})?null:a}}
+ else if(t==='num'){if(q.slider){var rg=document.createElement('input');rg.type='range';rg.min=q.slider.min;rg.max=q.slider.max;rg.step=q.slider.step;rg.value=q.slider.min;var out=el('span',String(q.slider.min)+(q.slider.unit?' '+q.slider.unit:''),'sval');var touched=false;rg.oninput=function(){touched=true;out.textContent=rg.value+(q.slider.unit?' '+q.slider.unit:'')};box.append(rg,document.createTextNode(' '),out);G[i]=function(){return touched?Number(rg.value):null}}
+  else{var x=document.createElement('input');x.type='text';x.inputMode='decimal';x.maxLength=30;x.setAttribute('aria-label','Your number');x.autocomplete='off';box.append(x);G[i]=function(){var v=x.value.trim();return v===''||!isFinite(Number(v))?null:Number(v)}}}
+ else if(t==='order'){var items=q.items.slice(),ol=el('div');function draw(){ol.replaceChildren();items.forEach(function(it,k){var r=el('div',null,'ord');r.append(el('span',(k+1)+'. '+it));var u=btn('\u2191',function(){if(k>0){var tmp=items[k-1];items[k-1]=items[k];items[k]=tmp;draw()}}),d=btn('\u2193',function(){if(k<items.length-1){var tmp=items[k+1];items[k+1]=items[k];items[k]=tmp;draw()}});u.className='alt sm';d.className='alt sm';u.setAttribute('aria-label','Move up');d.setAttribute('aria-label','Move down');r.append(u,d);ol.append(r)})}draw();box.append(el('small','Use the arrows to put these in the right order.','hint'),ol);G[i]=function(){return items.slice()}}
+ else if(t==='match'){var ss=q.lefts.map(function(l){var r=el('div',null,'mrow');r.append(el('span',l));var s=sel(q.rights,'Choose match');r.append(s);box.append(r);return s});G[i]=function(){if(ss.some(function(s){return s.value===''}))return null;return ss.map(function(s){return q.rights[parseInt(s.value,10)]})}}
+ else if(t==='sort'){var ss2=q.sortitems.map(function(it){var r=el('div',null,'mrow');r.append(el('span',it));var s=sel(q.categories,'Which group?');r.append(s);box.append(r);return s});G[i]=function(){if(ss2.some(function(s){return s.value===''}))return null;var o={};q.sortitems.forEach(function(it,k){o[it]=q.categories[parseInt(ss2[k].value,10)]});return o}}
+ else if(t==='label'){var pw=picture(q);q.pins.forEach(function(p,k){var m=el('span',String(k+1),'pin');m.style.left=(p.x*100)+'%';m.style.top=(p.y*100)+'%';pw[0].append(m)});box.append(pw[0]);var ss3=q.pins.map(function(p,k){var r=el('div',null,'mrow');r.append(el('span','Pin '+(k+1)));var s=sel(q.labels,'Choose label');r.append(s);box.append(r);return s});G[i]=function(){if(ss3.some(function(s){return s.value===''}))return null;return ss3.map(function(s){return q.labels[parseInt(s.value,10)]})}}
+ else if(t==='hotspot'){var pw2=picture(q),pt=null,mk=el('span','\u25cf','pin spot');mk.hidden=true;pw2[0].append(mk);pw2[1].style.cursor='crosshair';pw2[1].onclick=function(ev){var b=pw2[1].getBoundingClientRect();pt={x:(ev.clientX-b.left)/b.width,y:(ev.clientY-b.top)/b.height};mk.hidden=false;mk.style.left=(pt.x*100)+'%';mk.style.top=(pt.y*100)+'%'};box.append(el('small','Click the picture to mark your answer.','hint'),pw2[0]);G[i]=function(){return pt}}
+ else if(t==='scale'){var a0=q.scale.min,a1=q.scale.max,vals=[],labs=[];for(var v=a0;v<=a1;v++){vals.push(v);labs.push(String(v))}var row=el('div',null,'scalebox');if(q.scale.lo)row.append(el('small',q.scale.lo));radios(row,n,labs,vals);if(q.scale.hi)row.append(el('small',q.scale.hi));box.append(row);G[i]=function(){var c=checked(n);return c===null?null:parseInt(c,10)}}
+ else{var tx=document.createElement('input');tx.type='text';tx.maxLength=(t==='short'?500:300);tx.setAttribute('aria-label','Your answer');tx.autocomplete='off';if(t==='brainstorm')box.append(el('small','Share an idea.','hint'));if(t==='cloud')box.append(el('small','Send one or two short words.','hint'));box.append(tx);G[i]=function(){var v=tx.value.trim();return v===''?null:v}}}
+async function start(a){
+ try{say('');var g=ok(await cl.rpc('bj_get_assignment',{p_id:a.id}));cur=g;$('ptitle').textContent=g.title;var f=$('pform');f.replaceChildren();G=[];
+  g.questions.forEach(function(q,i){var box=el('div',null,'q');box.append(el('p',(i+1)+'. '+q.text));build(q,i,box);f.append(box)});
+  show('play');window.scrollTo(0,0)}catch(e){say(e.message,true)}}
+function jtxt(v){return v==null?'(no answer)':(typeof v==='object'?(Array.isArray(v)?v.join(', '):Object.keys(v).map(function(k){return k+' \u2192 '+v[k]}).join('; ')):String(v))}
+function yours(q,r){if(r==null)return '(no answer)';var t=q.type;if(t==='mcq'||t==='poll')return q.options[r]||jtxt(r);if(t==='tf')return r?'True':'False';if(t==='multi')return r.map(function(k){return q.options[k]}).join('; ');if(t==='hotspot')return 'a spot on the picture';return jtxt(r)}
+function key(q){var t=q.type;if(t==='mcq')return q.options[q.correct];if(t==='tf')return q.correct?'True':'False';if(t==='short')return [q.answer].concat(q.alts||[]).join(' / ');if(t==='multi')return q.correct.map(function(k){return q.options[k]}).join('; ');if(t==='fill')return q.answers.map(function(a){return a.split('|').map(function(x){return x.trim()}).join(' / ')}).join('; ');if(t==='num')return String(q.answer)+(q.tolerance?' (within '+q.tolerance+')':'')+(q.slider&&q.slider.unit?' '+q.slider.unit:'');if(t==='order')return q.items.join(' \u2192 ');if(t==='match')return q.pairs.map(function(p){return p.left+' = '+p.right}).join('; ');if(t==='sort')return q.categories.map(function(c){return c.name+': '+c.items.join(', ')}).join('; ');if(t==='label')return q.pins.map(function(p,k){return 'Pin '+(k+1)+' = '+p.label}).join('; ');if(t==='hotspot')return 'the marked spot on the picture';return ''}
+async function review(id,r0){
+ try{var m=ok(await cl.rpc('bj_my_result',{p_id:id}));$('score').textContent=m.score+' / '+m.total;
+  $('scoremsg').textContent=r0?r0:(m.total&&m.score===m.total?'Well done! Every answer was right.':'Here is how you did on each question.');
+  var h=$('review');h.replaceChildren();
+  m.questions.forEach(function(q,i){var okq=m.ok[i],box=el('div',null,'q rv');var head=el('p',(i+1)+'. '+q.text);box.append(head);
+   var tag=okq===null?el('span','Not marked','pill closed'):okq?el('span','Correct','pill done'):el('span','Not quite','pill todo');box.append(tag);
+   box.append(el('div','Your answer: '+yours(q,m.answers[i]),'rvl'));
+   if(okq===false)box.append(el('div','Right answer: '+key(q),'rvl'));
+   if(q.explain)box.append(el('div','Why: '+q.explain,'rvl why'));h.append(box)});
+  show('result');window.scrollTo(0,0)}catch(e){say(e.message,true)}}
+$('pform').onsubmit=async function(ev){ev.preventDefault();if(!cur)return;var b=$('psubmit');b.disabled=true;
+ try{var ans=cur.questions.map(function(q,i){var v=G[i]?G[i]():null;return v===undefined?null:v});
+  var blank=ans.filter(function(x,i){return x===null&&['order'].indexOf(cur.questions[i].type)<0}).length;
+  if(blank&&!confirm(blank+' question'+(blank===1?' is':'s are')+' not answered. Submit anyway? You cannot change answers after you submit.')){b.disabled=false;return}
+  var r=ok(await cl.rpc('bj_submit',{p_id:cur.id,p_answers:ans}));
+  await review(cur.id,r.already_submitted?'You had already submitted this quiz. This is your saved score.':null)}catch(e){say(e.message,true)}finally{b.disabled=false}};
+$('pback').onclick=function(){show('app');window.scrollTo(0,0)};
+$('rback').onclick=async function(){try{await load();show('app')}catch(e){say(e.message,true)}};
+$('join').onsubmit=async function(ev){ev.preventDefault();try{var r=ok(await cl.rpc('bj_join_class',{p_code:$('code').value.trim()}));say('Joined '+(r&&r.title?r.title:'the class')+'.');$('code').value='';await load()}catch(e){say(e.message,true)}};
+$('login').onsubmit=async function(ev){ev.preventDefault();try{var r=await cl.auth.signInWithPassword({email:(function(v){return v.indexOf('@')<0?v.toLowerCase()+'@students.brainjoy.invalid':v})($('em').value.trim()),password:$('pw').value});if(r.error)throw new Error('Sign in failed. Check your email and password.');$('pw').value='';say('');await boot()}catch(e){say(e.message,true)}};
+$('signout').onclick=async function(){await cl.auth.signOut();st=null;cur=null;show('auth');say('Signed out.')};
+async function boot(){var s=(await cl.auth.getSession()).data.session;if(!s){show('auth');return}try{await load();show('app')}catch(e){say(e.message,true);show('app')}}
+function init(){if(!C||!C.enabled||!window.supabase){say('The classroom is not available right now.',true);return}cl=window.supabase.createClient(C.url,C.anonKey);boot()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script></body></html>

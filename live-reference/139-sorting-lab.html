@@ -1,0 +1,89 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/sorting-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorting algorithm lab: bubble, selection and insertion sort | BrainJoy</title>
+<meta name="description" content="Step through bubble, selection and insertion sort on a row of bars. See comparisons and swaps counted. A free simulated lab, no account.">
+<link rel="canonical" href="https://brainjoy.site/sorting-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Sorting algorithm lab | BrainJoy"><meta property="og:description" content="Step through three sorting algorithms and compare their work. Free, no account.">
+<meta property="og:url" content="https://brainjoy.site/sorting-lab.html"><meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:18px}h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}h2{color:#4a1a7a;font-size:21px;margin:22px 0 6px}
+.badge{display:inline-block;background:#f0e6ff;border:1px solid #cdb9e6;color:#4a1a7a;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.panel{background:#fff;border:1px solid #e3d6f2;border-radius:12px;padding:12px;margin:12px 0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:240px;padding:6px;background:#fbf9ff;border-radius:8px}
+.bar{flex:1;background:#9a6bd6;border-radius:4px 4px 0 0;min-width:0;position:relative}
+.bar.cmp{background:#f0a030}.bar.swp{background:#e0485a}.bar.done{background:#2e8b57}.bar.key{background:#2a7fd0}
+.bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:#4a1a7a}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+select,button{font:inherit;padding:10px 14px;border-radius:9px;border:1px solid #cdb9e6;background:#fff;color:#4a1a7a;font-weight:700;cursor:pointer;min-height:44px}
+button.go{background:#7024b7;color:#fff;border-color:#7024b7}
+.stats{display:flex;flex-wrap:wrap;gap:14px;font-weight:700;margin-top:10px}.stats div{background:#f6f0ff;border-radius:8px;padding:6px 12px}
+#msg{margin-top:10px;min-height:48px;padding:8px 10px;background:#fff8ec;border:1px solid #f0d9a8;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #e3d6f2;padding:6px 8px;text-align:left}
+.note{font-size:14px;color:#5d5670}label{font-weight:600}
+</style></head><body>
+<header><a href="hub-computing.html">&larr; Computing hub</a><a href="simulations.html">Simulations</a><a href="computing-quizzes.html">Computing quizzes</a></header>
+<main>
+<h1>Sorting algorithm lab</h1>
+<p><span class="badge">Simulated lab, original BrainJoy code</span></p>
+<p>Watch a sorting algorithm work one step at a time. Orange bars are being compared, red bars were just swapped or moved, blue is the value being inserted, green is in its final place. The counters show how much work the algorithm has done.</p>
+<div class="panel">
+<div class="bars" id="bars" role="img" aria-label="Bars to be sorted"></div>
+<div id="msg" role="status" aria-live="polite">Pick an algorithm and press Step or Play.</div>
+<div class="stats"><div>Comparisons: <span id="cc">0</span></div><div>Swaps or moves: <span id="sc">0</span></div><div id="st">Not sorted yet</div></div>
+<div class="ctl">
+<label for="alg">Algorithm</label><select id="alg"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option></select>
+<label for="size">Bars</label><select id="size"><option>8</option><option selected>12</option><option>20</option></select>
+<label for="ord">Start order</label><select id="ord"><option value="rand">Random</option><option value="rev">Reversed</option><option value="near">Nearly sorted</option></select>
+</div>
+<div class="ctl"><button class="go" id="step" type="button">Step</button><button class="go" id="play" type="button">Play</button><button id="reset" type="button">New array</button>
+<label for="spd">Speed</label><select id="spd"><option value="700">Slow</option><option value="300" selected>Medium</option><option value="80">Fast</option></select></div>
+</div>
+<h2>What to try</h2>
+<ol><li>Run bubble sort on a reversed array and note the comparisons. Then run it on a nearly sorted array. Which needs less work?</li>
+<li>Run selection sort on both. Does the start order change its comparison count?</li>
+<li>Run insertion sort on a nearly sorted array. Why does it finish with so few moves?</li></ol>
+<h2>What the counts show</h2>
+<table><tr><th>Algorithm</th><th>Idea</th><th>Comparisons for n items</th></tr>
+<tr><td>Bubble sort</td><td>Swap neighbours that are out of order. Repeat passes until a pass makes no swap.</td><td>Up to n(n-1)/2. Fewer if the list is nearly sorted, because it stops early.</td></tr>
+<tr><td>Selection sort</td><td>Find the smallest unsorted value and put it next.</td><td>Always n(n-1)/2, whatever the start order.</td></tr>
+<tr><td>Insertion sort</td><td>Take the next value and slide it back into the sorted part.</td><td>As few as n-1 when nearly sorted, up to n(n-1)/2 when reversed.</td></tr></table>
+<p class="note">This is a simulation for learning the idea. It uses small lists and counts only comparisons and swaps or moves. Real programs also use faster methods such as merge sort, which are not shown here. Nothing is saved or sent anywhere.</p>
+</main>
+<script>
+(function(){
+var A=[],gen=null,timer=null,cmp=0,mv=0,fin=[],hl={};
+var $=function(i){return document.getElementById(i)};
+function make(){stop();var n=+$('size').value,o=$('ord').value;A=[];for(var i=1;i<=n;i++)A.push(i);
+if(o==='rand'){for(var i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=A[i];A[i]=A[j];A[j]=t}}
+else if(o==='rev')A.reverse();else{for(var k=0;k<Math.max(1,Math.floor(n/6));k++){var a=Math.floor(Math.random()*(n-1));var t=A[a];A[a]=A[a+1];A[a+1]=t}}
+cmp=0;mv=0;fin=[];hl={};gen=run($('alg').value);msg('New array of '+n+' bars. Press Step or Play.');draw();stats(false)}
+function draw(){var b=$('bars');b.innerHTML='';var mx=A.length;A.forEach(function(v,i){var d=document.createElement('div');d.className='bar'+(hl[i]?' '+hl[i]:'')+(fin.indexOf(i)>-1&&!hl[i]?' done':'');d.style.height=(v/mx*100)+'%';if(A.length<=12){var s=document.createElement('span');s.textContent=v;d.appendChild(s)}b.appendChild(d)});
+b.setAttribute('aria-label','Bars: '+A.join(', '))}
+function msg(t){$('msg').textContent=t}
+function stats(done){$('cc').textContent=cmp;$('sc').textContent=mv;$('st').textContent=done?'Sorted':'Not sorted yet'}
+function* run(kind){var n=A.length;
+if(kind==='bubble'){for(var p=0;p<n-1;p++){var sw=false;for(var i=0;i<n-1-p;i++){cmp++;hl={};hl[i]='cmp';hl[i+1]='cmp';yield 'Compare '+A[i]+' and '+A[i+1]+'.';
+if(A[i]>A[i+1]){var t=A[i];A[i]=A[i+1];A[i+1]=t;mv++;sw=true;hl={};hl[i]='swp';hl[i+1]='swp';yield 'Out of order, so swap them.'}}
+fin.push(n-1-p);if(!sw){for(var k=0;k<n;k++)if(fin.indexOf(k)<0)fin.push(k);hl={};yield 'No swaps in that pass, so the list is sorted and bubble sort stops early.';return}}
+fin.push(0)}
+else if(kind==='selection'){for(var i=0;i<n-1;i++){var m=i;for(var j=i+1;j<n;j++){cmp++;hl={};hl[m]='key';hl[j]='cmp';yield 'Compare '+A[j]+' with the smallest so far, '+A[m]+'.';if(A[j]<A[m])m=j}
+if(m!==i){var t=A[i];A[i]=A[m];A[m]=t;mv++;hl={};hl[i]='swp';hl[m]='swp';yield 'Swap the smallest value, '+A[i]+', into place '+(i+1)+'.'}
+fin.push(i)}fin.push(n-1)}
+else{fin=[];for(var i=1;i<n;i++){var v=A[i],j=i-1;hl={};hl[i]='key';yield 'Take '+v+' and slide it back into the sorted part.';
+while(j>=0){cmp++;hl={};hl[j]='cmp';hl[j+1]='key';yield 'Compare '+A[j]+' with '+v+'.';if(A[j]>v){A[j+1]=A[j];A[j]=v;mv++;hl={};hl[j]='key';hl[j+1]='swp';yield A[j+1]+' is bigger, so move it right.';j--}else break}}}
+hl={};fin=A.map(function(_,i){return i});yield 'Sorted. '+cmp+' comparisons and '+mv+' swaps or moves.'}
+function step(){if(!gen)return false;var r=gen.next();if(r.done){stop();stats(true);hl={};draw();return false}msg(r.value);draw();stats(/^Sorted\./.test(r.value)||/stops early/.test(r.value));return true}
+function stop(){if(timer){clearInterval(timer);timer=null}$('play').textContent='Play'}
+$('step').onclick=function(){stop();step()};
+$('play').onclick=function(){if(timer){stop();return}$('play').textContent='Pause';timer=setInterval(function(){if(!step())stop()},+$('spd').value)};
+$('spd').onchange=function(){if(timer){stop();$('play').onclick()}};
+$('reset').onclick=make;['alg','size','ord'].forEach(function(i){$(i).onchange=make});make();
+})();
+</script></body></html>

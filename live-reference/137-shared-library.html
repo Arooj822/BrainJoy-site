@@ -1,0 +1,118 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/shared-library.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared quiz library | BrainJoy</title>
+<meta name="description" content="Free quizzes shared by teachers: preview the full questions and answers, keep an editable copy on your device, and share your own original quizzes with credit.">
+<link rel="canonical" href="https://brainjoy.site/shared-library.html">
+<link href="assets/vendor/fonts-3.css" rel="stylesheet">
+<style>
+:root{--bj-purple:#6a0dad;--bj-gold:#d4af37;--bj-text:#2d3748;--bj-bg:#f8faff;--bj-border:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
+body{background:var(--bj-bg);color:var(--bj-text);line-height:1.55}
+.bjh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;background:white;border-bottom:1px solid var(--bj-border);flex-wrap:wrap}
+.bjh img{width:95px}
+.hl{display:flex;gap:18px;flex-wrap:wrap}
+.hl a{color:var(--bj-text);text-decoration:none;font-weight:600;font-size:15px}
+.hl a:hover{color:var(--bj-purple)}
+main{max-width:1140px;margin:auto;padding:26px 20px 60px}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;color:var(--bj-purple);margin:8px 0 10px}
+h2{font-size:23px;margin:0 0 12px}
+h3{margin:0 0 8px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+button,.btn{font:650 15px 'Outfit',sans-serif;padding:11px 16px;border-radius:12px;border:1px solid #c8b4e8;background:white;color:var(--bj-purple);cursor:pointer;display:inline-block;text-decoration:none}
+button.active,.primary{background:var(--bj-purple);color:white;border-color:var(--bj-purple)}
+button:disabled{opacity:.55;cursor:not-allowed}
+input:not([type=checkbox]),select,textarea{font:inherit;padding:10px;border:1px solid #bba8dc;border-radius:10px;width:100%;background:white;color:var(--bj-text)}
+label{display:block;margin:14px 0 5px;font-weight:650}
+textarea{min-height:88px}
+.card{padding:22px;border:1px solid var(--bj-border);border-radius:18px;background:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.meta{font-size:14px;color:#635171}
+.tag{background:#e6f7f0;color:#176451;padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700;display:inline-block}
+.credit{padding:10px 12px;border-left:4px solid #23af9c;background:#f1fbf8;margin:8px 0;font-size:15px}
+.note{padding:13px 15px;background:#f3edff;border-radius:12px;margin:12px 0;font-size:14.5px}
+.warn{padding:13px 15px;background:#fff0bf;border-radius:12px;margin:12px 0;font-size:14.5px;color:#4a3400}
+.empty{padding:26px;border:1px dashed #baa5d6;border-radius:16px;text-align:center}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:14px 0}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:15px;margin:14px 0}
+.check input{margin-top:5px;flex:none}
+#status{position:sticky;top:0;background:#e7f6ed;padding:11px 14px;border-radius:10px;z-index:2;margin:10px 0}
+#status:empty{display:none}
+details{margin:10px 0}
+summary{cursor:pointer}
+.question{padding:12px;border-top:1px solid #e7dff1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+a{color:var(--bj-purple)}
+small{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--bj-gold);outline-offset:3px}
+img.qimg{max-width:100%;border-radius:10px;margin:8px 0}
+footer{margin-top:40px}
+@media(max-width:720px){main{padding:20px 14px 48px}.grid,.two,.filters{grid-template-columns:1fr}.card{padding:18px}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>
+<main>
+<p class="meta">FREE TEACHER-SHARED QUIZZES</p>
+<h1>Find it. Make it yours. Teach with it.</h1>
+<p>Quizzes shared here by teachers are free to copy and edit for teaching, with credit to the creator, not for resale. Copies are saved on your own device; nothing is uploaded when you browse or copy.</p>
+<nav class="tabs" aria-label="Library sections"><button id="discoverTab" class="active" type="button">Discover quizzes</button><button id="shareTab" type="button">Share a quiz</button><button id="mineTab" type="button">My shared quizzes</button></nav>
+<p id="status" role="status" aria-live="polite"></p>
+
+<section id="discover">
+<div class="filters"><div><label for="search">Search</label><input id="search" type="search" placeholder="Title, creator or description"></div><div><label for="subject">Subject</label><select id="subject"><option value="">All subjects</option></select></div><div><label for="grade">Grade / readiness</label><select id="grade"><option value="">All levels</option></select></div></div>
+<div id="catalog" class="grid"></div>
+</section>
+
+<section id="share" hidden>
+<h2>Share your own quiz, explicitly</h2>
+<p>Choose a quiz saved on this device, preview exactly what will be public, then confirm. Nothing is uploaded while you choose or type.</p>
+<div id="shareSignin" class="warn" hidden>Sharing needs an adult account with a verified email. <a href="signup.html">Sign in or create an adult account</a>, then return here. Browsing and copying stay open without an account.</div>
+<div class="two">
+<section class="card">
+<label for="quiz">Quiz saved on this device</label><select id="quiz"></select>
+<p class="meta" id="shareEligibility"></p>
+<label for="creator">Public credit name</label><input id="creator" maxlength="80" placeholder="Name or teaching name shown with this quiz">
+<p class="meta">Not an email address or a student's name. This label is public and is not a verified credential.</p>
+<label for="description">Public description</label><textarea id="description" maxlength="1000"></textarea>
+<label for="subjectInput">Subject</label><input id="subjectInput" maxlength="80" placeholder="For example: Science">
+<label for="gradeInput">Grade / readiness</label><input id="gradeInput" maxlength="80" placeholder="For example: secondary introduction">
+<button id="previewSubmission" class="primary" type="button">Preview exactly what will be shared</button>
+</section>
+<section class="card">
+<h3>What sharing saves</h3>
+<p>Public: your chosen credit name, title, description, subject, readiness, and the full quiz including the answer key, version and dates.</p>
+<p>Private: your account reference and consent record. Your email address is never shown.</p>
+<p>No student profiles, results, class lists or school administration are part of this library. No payments.</p>
+<h3 style="margin-top:16px">The rules</h3>
+<p>Share only your own work, or work you have permission to share. Publication is immediate after you preview and confirm: there is no review queue. Withdrawing a quiz you shared hides its listing straight away; copies other teachers already saved stay on their devices with your credit. A problem with any listing can be reported to <a href="mailto:info@brainjoy.site">info@brainjoy.site</a>: all mail to that address forwards to the site owner's personal Gmail and a copy is kept in the site mailbox, and reports are reviewed by the owner and her assistant.</p>
+</section>
+</div>
+<div id="submissionPreview" class="card" hidden style="margin-top:20px"></div>
+</section>
+
+<section id="mine" hidden>
+<h2>My shared quizzes</h2>
+<p class="meta">Saving a new private revision on your device does not change the public listing. Sharing it again publishes a new version immediately; existing saved copies are unchanged.</p>
+<div id="mineSignin" class="warn" hidden>Sign in to see the quizzes shared from your account. <a href="signup.html">Open sign-in</a></div>
+<div id="mineCards" class="grid"></div>
+</section>
+
+<section id="preview" class="card" hidden></section>
+
+<p class="meta" style="margin-top:26px">Sharing requires an adult account with a verified email; being 18 or older is self-declared at sign-up, not independently verified. Problem reports go to <a href="mailto:info@brainjoy.site">info@brainjoy.site</a>. All mail to that address forwards to the site owner's personal Gmail and a copy is kept in the site mailbox; reports are reviewed by the owner and her assistant. A listing can be hidden while a report is checked. Device copies never upload by themselves.</p>
+</main>
+<script src="assets/vendor/supabase-2.45.4.min.js"></script>
+<script src="platform/app/config.js"></script>
+<script src="quiz-store.js"></script>
+<script src="shared-library.js"></script>
+</body>
+</html>

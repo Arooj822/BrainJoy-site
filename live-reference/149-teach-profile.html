@@ -1,0 +1,61 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/teach-profile.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Teaching profile | BrainJoy</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:#17142B;line-height:1.5}header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:#3D0BA6}main{max-width:620px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:0 0 8px;color:#3D0BA6}h2{font-size:20px;margin:0 0 8px}.stg{background:#FFF1B8;border:1px solid #E5C95A;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}.card{background:#fff;border:1px solid #E4D9FF;border-radius:16px;padding:16px;margin:12px 0}label{display:block;font-weight:600;margin:10px 0 4px}input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cfc5ee;border-radius:10px;background:#fff}button{font:inherit;font-weight:700;background:#3D0BA6;color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#fff;color:#3D0BA6;border:2px solid #3D0BA6}.note{color:#4a4670;font-size:14px}.err{color:#a1122b;font-weight:600}.ok{color:#0b6b3a;font-weight:600}[hidden]{display:none!important}.chip{font:inherit;font-weight:600;border:2px solid #cfc5ee;background:#fff;color:#17142B;border-radius:999px;padding:8px 14px;margin:0 6px 8px 0;min-height:40px}.chip[aria-pressed=true]{background:#3D0BA6;border-color:#3D0BA6;color:#fff}.res-card{display:block;border:1px solid #E4D9FF;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none;color:#17142B}.res-card .tags{display:block;color:#4a4670;font-size:13px;margin-top:4px}a{color:#3D0BA6}.dash-sec{font-weight:700;margin:14px 0 4px}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #3D0BA6;outline-offset:2px}</style></head><body>
+<header>BrainJoy &middot; Teaching profile</header><main>
+<h1>Teaching profile</h1>
+
+<p class="note" id="status" role="status" aria-live="polite"></p>
+<section id="authBox" class="card"><h2>Sign in first</h2><p class="note">This page uses your BrainJoy teacher account. <a href="class-teacher.html">Sign in on the Teacher portal</a>, then come back here.</p></section>
+<section id="setup" class="card" hidden>
+<h2>Your teaching profile <span class="note">(optional)</span></h2>
+<p class="note">Everything here is optional. Pick "All subjects" or simply leave subjects empty and you will see everything. A primary teacher who teaches everything does not need to tick boxes.</p>
+<label for="nm">Your name (optional)</label><input id="nm" maxlength="60" autocomplete="off">
+<label for="sch">School (optional)</label><input id="sch" maxlength="80" autocomplete="off">
+<label>Subjects</label><div id="subs"></div>
+<label>Curriculum</label><div id="curs"></div>
+<label>Grade range</label><div id="grs"></div>
+<button id="save" type="button">Save my teaching profile</button><button id="skip" type="button" class="alt">Skip for now</button>
+</section>
+<section id="panel" class="card" hidden>
+<h2 id="greet">Hello,</h2>
+<p class="note" id="sel"></p>
+<div id="matches"></div>
+<p><a href="#" id="edit">Edit teaching profile</a> &nbsp; <a href="#" id="clear">Remove saved teaching info</a></p>
+</section>
+<p class="note"><a href="class-teacher.html">&larr; Teacher portal</a> &middot; <a href="portals.html">All portals</a></p>
+<script src="class-common.js"></script>
+<script>
+var SUBJECTS=['All subjects','Chemistry','Biology','Physics','Mathematics','English','Computer Science','History','Geography','Other'];
+var CURRICULA=['British / IGCSE','American / AP','IB','Indian / CBSE','Other'];
+var GRADES=['Grades 6-8 (ages 11-14)','Grades 9-10 (ages 14-16)','Grades 11-12 (ages 16-18)','Other'];
+var RES=[
+{title:'AP Chemistry lessons',url:'ap-chemistry/',subjects:['Chemistry'],curricula:['American / AP'],grades:['Grades 11-12 (ages 16-18)']},
+{title:'Chemistry study guides',url:'chemistry-guides.html',subjects:['Chemistry'],curricula:[],grades:[]}
+];
+var ME=null;
+function chips(id,list,sel){var d=$(id);d.innerHTML='';list.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=v;b.setAttribute('aria-pressed',sel&&sel.indexOf(v)>-1?'true':'false');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));if(id=='subs'){if(v=='All subjects'&&on){[].forEach.call(d.querySelectorAll('.chip'),function(x){if(x!==b)x.setAttribute('aria-pressed','false')})}if(v!=='All subjects'&&on){d.querySelector('.chip').setAttribute('aria-pressed','false')}}};d.appendChild(b)})}
+function vals(id){return [].map.call($(id).querySelectorAll('.chip[aria-pressed=true]'),function(b){return b.textContent})}
+function getUser(){return fetch(SB+"/auth/v1/user",{headers:{"apikey":KEY,"Authorization":"Bearer "+TOK}}).then(function(r){return r.json()})}
+function isAll(td){return !td||!td.subjects||!td.subjects.length}
+function render(){var td=ME&&ME.user_metadata&&ME.user_metadata.bj_teaching;var has=td&&((td.subjects&&td.subjects.length)||(td.curricula&&td.curricula.length)||(td.grades&&td.grades.length)||td.school);
+$("greet").textContent='Hello,'+(ME&&ME.user_metadata&&ME.user_metadata.display_name?' '+ME.user_metadata.display_name:'');
+if(!has){$("sel").textContent='No teaching profile saved. That is fine: you are seeing everything below.';}
+else{var parts=[];parts.push(isAll(td)?'All subjects':td.subjects.join(', '));if(td.curricula&&td.curricula.length)parts.push(td.curricula.join(', '));if(td.grades&&td.grades.length)parts.push(td.grades.join(', '));if(td.school)parts.push(td.school);$("sel").textContent='Your teaching profile: '+parts.join(' | ')}
+var sub=isAll(td)?SUBJECTS.slice(1):td.subjects,cur=(td&&td.curricula)||[],gr=(td&&td.grades)||[];
+var exact=RES.filter(function(r){return sub.some(function(x){return r.subjects.indexOf(x)>-1})&&(!cur.length||!r.curricula.length||cur.some(function(x){return r.curricula.indexOf(x)>-1}))&&(!gr.length||!r.grades.length||r.grades.some(function(x){return gr.indexOf(x)>-1}))});
+var out='';if(exact.length)out+='<p class="dash-sec">'+(has?'Matches your teaching profile':'Everything we have for you')+'</p>'+exact.map(function(r){return '<a class="res-card" href="'+r.url+'"><strong>'+esc(r.title)+'</strong><span class="tags">'+esc(r.subjects.join(', '))+' | '+esc(r.curricula.join(', ')||'Any curriculum')+' | '+esc(r.grades.join(', ')||'Any grade range')+'</span></a>'}).join('');
+else out+='<p class="note">No resources match yet. When matching content is added, it will appear here first.</p>';
+$("matches").innerHTML=out;$("setup").hidden=true;$("panel").hidden=false}
+function fill(td){chips('subs',SUBJECTS,td&&td.subjects&&td.subjects.length?td.subjects:td?['All subjects']:null);chips('curs',CURRICULA,td&&td.curricula);chips('grs',GRADES,td&&td.grades);$("sch").value=td&&td.school||'';$("nm").value=ME&&ME.user_metadata&&ME.user_metadata.display_name||''}
+(function(){var t=loadTok();if(!t)return;TOK=t;getUser().then(function(me){if(!me||!me.id){clearTok();TOK=null;return}$("authBox").hidden=true;ME=me;var td=ME.user_metadata&&ME.user_metadata.bj_teaching;if(td){render()}else{fill(null);$("setup").hidden=false;say("Ready.")}}).catch(function(){clearTok();TOK=null})})();
+$("save").onclick=async function(){var sv=vals('subs').filter(function(x){return x!=='All subjects'});var p={school:$("sch").value.trim(),subjects:sv,curricula:vals('curs'),grades:vals('grs')};$("save").disabled=true;
+try{var r=await fetch(SB+"/auth/v1/user",{method:"PUT",headers:{"apikey":KEY,"Authorization":"Bearer "+TOK,"Content-Type":"application/json"},body:JSON.stringify({data:{bj_teaching:p,display_name:$("nm").value.trim()}})});var j=await r.json();if(!r.ok)throw new Error(j.message||j.msg||("Error "+r.status));
+ME=await getUser();say("Saved to your account.");render()}catch(e){say("We could not save your teaching profile. Please try again.",1)}finally{$("save").disabled=false}};
+$("skip").onclick=function(){$("setup").hidden=true;render()};
+$("edit").onclick=function(e){e.preventDefault();$("panel").hidden=true;fill(ME&&ME.user_metadata&&ME.user_metadata.bj_teaching||null);$("setup").hidden=false};
+$("clear").onclick=async function(e){e.preventDefault();try{await fetch(SB+"/auth/v1/user",{method:"PUT",headers:{"apikey":KEY,"Authorization":"Bearer "+TOK,"Content-Type":"application/json"},body:JSON.stringify({data:{bj_teaching:null,display_name:null}})});ME=await getUser();say("Teaching profile removed from your account.");render()}catch(x){say(x.message,1)}};
+</script></body></html>

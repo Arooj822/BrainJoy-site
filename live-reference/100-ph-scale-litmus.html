@@ -1,0 +1,255 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/ph-scale-litmus.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>pH scale and litmus testing simulation | BrainJoy</title>
+<meta name="description" content="Test substances with litmus paper and see how acids, bases and neutral solutions behave. Free chemistry simulation.">
+<link rel="canonical" href="https://brainjoy.site/ph-scale-litmus.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="pH scale and litmus testing simulation | BrainJoy">
+<meta property="og:description" content="Test substances with litmus paper and see how acids, bases and neutral solutions behave. Free chemistry simulation.">
+<meta property="og:url" content="https://brainjoy.site/ph-scale-litmus.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "pH scale and litmus testing simulation", "url": "https://brainjoy.site/ph-scale-litmus.html", "description": "Test substances with litmus paper and see how acids, bases and neutral solutions behave. Free chemistry simulation.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+<link rel="icon" href="brainjoy-character.svg" type="image/svg+xml">
+<meta name="theme-color" content="#6a0dad" />
+<link href="assets/vendor/fonts-0.css" rel="stylesheet">
+<link rel="stylesheet" href="sim-styles.css" />
+<style>
+  .litmus-stage { display:flex; gap:28px; justify-content:center; align-items:flex-end; flex-wrap:wrap; margin:26px 0 10px; }
+  .beaker { width:150px; text-align:center; }
+  .beaker-glass { width:130px; height:150px; margin:0 auto; border:4px solid var(--slate); border-top:none; border-radius:0 0 18px 18px; position:relative; overflow:hidden; background:rgba(255,255,255,.6); }
+  .beaker-liquid { position:absolute; bottom:0; left:0; right:0; height:70%; transition:background .6s; background:#dbeafe; }
+  .beaker-name { margin-top:10px; font-weight:600; font-size:.95rem; }
+  .strips { display:flex; gap:36px; align-items:flex-start; }
+  .strip-wrap { text-align:center; }
+  .strip { width:44px; height:170px; border-radius:8px 8px 4px 4px; border:2px solid rgba(0,0,0,.15); transition:background .8s, transform .5s; box-shadow:var(--shadow-sm); }
+  .strip.red { background:#fca5a5; }
+  .strip.blue { background:#93c5fd; }
+  .strip.dipped { transform:translateY(34px); }
+  .strip-label { margin-top:8px; font-size:.8rem; font-weight:600; color:var(--text-secondary); }
+  .sub-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-top:16px; }
+  .sub-btn { padding:11px 10px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:#fff; font-family:var(--font-body); font-weight:600; font-size:.85rem; cursor:pointer; transition:.2s; }
+  .sub-btn:hover { border-color:var(--purple-light); transform:translateY(-2px); }
+  .sub-btn.active { border-color:var(--purple); background:var(--purple-50); box-shadow:var(--shadow-sm); }
+  .guess-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .result-line { font-family:var(--font-display); font-weight:700; font-size:1.15rem; margin-top:16px; min-height:1.6em; }
+  .log-table { width:100%; border-collapse:collapse; margin-top:14px; font-size:.85rem; }
+  .log-table th, .log-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+  .log-table th { color:var(--text-muted); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; }
+  .pill { display:inline-block; padding:2px 12px; border-radius:999px; font-weight:700; font-size:.78rem; }
+  .pill.acid { background:#fee2e2; color:#b91c1c; }
+  .pill.base { background:#dbeafe; color:#1d4ed8; }
+  .pill.neutral { background:#dcfce7; color:#15803d; }
+</style>
+<link rel="stylesheet" href="assets/vendor/fonts-2.css"><style id="bjtheme">.bjh{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:200;font-family:'Inter',sans-serif;line-height:1.5}.bjh img{height:44px;width:auto;display:block;border-radius:0;max-width:none}.bjh .hl{display:flex;gap:6px 18px;flex-wrap:wrap}.bjh .hl a{color:#3D0BA6;font-weight:600;text-decoration:none;font-size:15px;padding:10px 2px;min-height:20px;position:static}.bjh .hl a:hover{text-decoration:underline}.bjh .hl a::after{display:none}:root{--purple:#3D0BA6;--purple-light:#5C3DEB;--purple-dark:#2B0878;--purple-50:#F5F0FF;--bg:#FFF9F0;--border:#F0E3CF;--font-display:'Fraunces',serif;--font-body:'Inter',sans-serif}body{background:radial-gradient(900px 500px at 85% 0,#FFE8C9 0,transparent 60%),radial-gradient(700px 420px at 0 40%,#FFD9D0 0,transparent 60%),#FFF9F0;min-height:100vh}</style></head>
+<body>
+
+<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>
+
+<header class="sim-hero">
+  <div class="hero-blob"></div>
+  <p class="eyebrow">Chemistry Sim &middot; Acids &amp; Bases</p>
+  <h1>Test substances with <span class="gradient-text">litmus paper.</span></h1>
+  <p class="hero-sub">Pick a substance, predict acidic, basic or neutral, then dip virtual red and blue litmus strips to check your answer.</p>
+</header>
+
+<div class="sim-wrap">
+  <div class="sim-lab">
+
+    <div class="panel apparatus-panel">
+      <div style="width:100%;">
+        <h2>Testing Bench</h2>
+        <p class="panel-note">Blue litmus turns red in acid. Red litmus turns blue in base. Neutral substances change neither.</p>
+      </div>
+
+      <div class="litmus-stage">
+        <div class="strips">
+          <div class="strip-wrap">
+            <div class="strip blue" id="blueStrip"></div>
+            <div class="strip-label">Blue litmus</div>
+          </div>
+          <div class="strip-wrap">
+            <div class="strip red" id="redStrip"></div>
+            <div class="strip-label">Red litmus</div>
+          </div>
+        </div>
+        <div class="beaker">
+          <div class="beaker-glass"><div class="beaker-liquid" id="beakerLiquid"></div></div>
+          <div class="beaker-name" id="beakerName">Choose a substance →</div>
+        </div>
+      </div>
+
+      <div class="result-line" id="resultLine"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Controls</h2>
+      <p class="panel-note">1. Pick a substance. 2. Make your prediction. 3. Dip the strips.</p>
+
+      <h3 style="font-family:var(--font-display); font-weight:700; font-size:1.0rem; margin-top:6px;">Substance</h3>
+      <div class="sub-grid" id="subGrid"></div>
+
+      <h3 style="font-family:var(--font-display); font-weight:700; font-size:1.0rem; margin-top:18px;">Your prediction</h3>
+      <div class="guess-row">
+        <button class="sbtn" data-guess="acid" style="background:#fee2e2;color:#b91c1c;">Acidic</button>
+        <button class="sbtn" data-guess="neutral" style="background:#dcfce7;color:#15803d;">Neutral</button>
+        <button class="sbtn" data-guess="base" style="background:#dbeafe;color:#1d4ed8;">Basic</button>
+      </div>
+
+      <div class="btnrow" style="margin-top:20px;">
+        <button class="sbtn sbtn-primary" id="dipBtn" disabled>Dip the strips</button>
+        <button class="sbtn sbtn-reset" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="score-card" style="margin-top:20px;">
+        <span id="scoreText">Score: 0 / 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:26px;">
+    <h2>Results Log</h2>
+    <p class="panel-note">Every test you run is recorded here.</p>
+    <table class="log-table">
+      <thead><tr><th>Substance</th><th>Blue litmus</th><th>Red litmus</th><th>Conclusion</th></tr></thead>
+      <tbody id="logBody"><tr><td colspan="4" style="color:var(--text-muted);">No tests yet.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="callouts">
+    <div class="callout">
+      <h3>Sources and limits</h3>
+      <p>Litmus changes colour gradually, roughly across pH 4.5 to 8.3: blue litmus turns red at about pH 5 and red litmus turns blue at about pH 8 (<a href="http://hyperphysics.phy-astr.gsu.edu/hbase/Chemical/ph.html" target="_blank" rel="noopener noreferrer">HyperPhysics</a>). That is why coffee near pH 5 gives only a partial change. The pH values shown are typical approximations; real samples vary (for example, distilled water left in air usually drops below 7). Never taste or touch real chemicals; this page is a picture of the idea.</p>
+    </div>
+    <div class="callout">
+      <h3>How litmus works</h3>
+      <p>Litmus is a dye extracted from lichens. Acids turn <strong>blue litmus paper red</strong>; bases turn <strong>red litmus paper blue</strong>. If neither strip changes, the substance is neutral. Litmus tells you acid-or-base, but not how strong — for that you need a pH value.</p>
+    </div>
+    <div class="callout">
+      <h3>Why "no change" matters</h3>
+      <p>A strip that keeps its color is still data. Litmus only flips color when a solution is clearly acidic or clearly basic, so a substance like distilled water leaves both strips unchanged. Litmus cannot tell you the exact pH or how close to neutral something is — for that you need indicator solution or a pH meter.</p>
+    </div>
+  </div>
+</div>
+
+<style>.bjf{background:#FFF1E3;border-top:1px solid #F0D9C2;color:#17142B;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;margin:48px 0 0;padding:36px 20px 76px;text-align:left}.bjf *{box-sizing:border-box}.bjf-in{max-width:1100px;margin:0 auto}.bjf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.bjf h2{font-size:17px;margin:0 0 12px;color:#3D0BA6;font-family:Fraunces,Georgia,serif;font-weight:700}.bjf p{margin:0;font-size:15px;line-height:1.55;color:#3a3555}.bjf ul{list-style:none;margin:0;padding:0}.bjf li{margin:0 0 8px;font-size:15px;line-height:1.4}.bjf a{color:#3D0BA6;text-decoration:none;font-weight:600}.bjf a:hover,.bjf a:focus{text-decoration:underline}.bjf .cs{color:#5b5575}.bjf .soon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#EDE4FF;color:#3D0BA6;font-size:12px;font-weight:700}.bjf-b{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid #F0D9C2;font-size:14px;color:#5b5575;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}@media(max-width:900px){.bjf-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.bjf-grid{grid-template-columns:1fr}.bjf{padding:28px 18px 76px}}html.bj-dark .bjf{background:#1d1730;border-color:#4a3d78}html.bj-dark .bjf h2,html.bj-dark .bjf a{color:#d2b4ff!important}html.bj-dark .bjf p,html.bj-dark .bjf li,html.bj-dark .bjf-b,html.bj-dark .bjf .cs{color:#ece8f7!important}</style><footer class="bjf" aria-label="Site footer"><div class="bjf-in"><div class="bjf-grid">
+<div><h2>Our Mission</h2><p>Learning that sparks joy, not stress. BrainJoy is being built for students and teachers across all subjects, with free starter resources open now and more planned, one step at a time.</p></div>
+<nav aria-label="Live now"><h2>Live Now</h2><ul><li><a href="latest-posts.html">Latest posts</a></li><li><a href="scholarships.html">Scholarships</a></li><li><a href="ap-chemistry/">AP Chemistry topics</a></li><li><a href="resource-library.html">Library</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="subjects.html">Subjects</a></li><li><a href="about.html">About BrainJoy</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
+<div><h2>Coming Soon</h2><ul><li class="cs">Student platform</li><li class="cs"><a href="teacher-dashboard.html">Teacher dashboard</a></li><li class="cs">Parent portal</li><li class="cs">Newsletter</li></ul></div>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="contact.html">Help / Contact</a></li><li><a href="suggest-a-resource.html">Suggest a resource</a></li><li><a href="whats-ready.html">What's ready</a></li><li><a href="teacher-quick-start.html">Teacher quick start</a></li><li><a href="teacher-studio.html">Teacher Studio</a></li><li><a href="student-studio.html">Student Studio</a></li><li><a href="parent-studio.html">Parent Studio</a></li><li><a href="admin-studio.html">Admin Studio</a></li></ul></div>
+</div><div class="bjf-b"><span>&copy; 2026 BrainJoy &middot; brainjoy.site</span><span>Contact: <a href="mailto:info@brainjoy.site">info@brainjoy.site</a></span></div></div></footer>
+
+<script>
+const SUBSTANCES = [
+  { name:'Lemon juice', ph:2.2, type:'acid', color:'#fef08a' },
+  { name:'Vinegar', ph:2.9, type:'acid', color:'#fde68a' },
+  { name:'Black coffee', ph:5.0, type:'acid', partial:true, color:'#d6b08c' },
+  { name:'Distilled water', ph:7.0, type:'neutral', color:'#dbeafe' },
+  { name:'Baking soda solution', ph:8.3, type:'base', color:'#e0f2fe' },
+  { name:'Soap solution', ph:10.0, type:'base', color:'#e0e7ff' },
+  { name:'Milk of magnesia', ph:10.5, type:'base', color:'#f5f5f4' },
+  { name:'Household bleach', ph:12.5, type:'base', color:'#fafaf9' }
+];
+
+let current = null, guess = null, score = 0, total = 0, logged = 0;
+let dipTimer = null, stripTimer = null;
+function cancelDip(){clearTimeout(dipTimer);clearTimeout(stripTimer);dipTimer=null;stripTimer=null;blueStrip.classList.remove("dipped");redStrip.classList.remove("dipped");}
+function freshStrips(){blueStrip.style.background="";redStrip.style.background="";}
+const blueStrip = document.getElementById('blueStrip');
+const redStrip = document.getElementById('redStrip');
+const dipBtn = document.getElementById('dipBtn');
+const resultLine = document.getElementById('resultLine');
+const logBody = document.getElementById('logBody');
+
+const grid = document.getElementById('subGrid');
+SUBSTANCES.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'sub-btn';
+  b.textContent = s.name;
+  b.onclick = () => selectSubstance(i, b);
+  grid.appendChild(b);
+});
+
+document.querySelectorAll('[data-guess]').forEach(b => {
+  b.onclick = () => {
+    cancelDip();freshStrips();
+    guess = b.dataset.guess;
+    document.querySelectorAll('[data-guess]').forEach(x => x.style.outline = 'none');
+    b.style.outline = '3px solid var(--purple)';
+    updateDipBtn();
+  };
+});
+
+function selectSubstance(i, btn) {
+  cancelDip();freshStrips();
+  current = SUBSTANCES[i];
+  document.querySelectorAll('.sub-btn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('beakerName').textContent = current.name + ' (pH ' + current.ph.toFixed(1) + ')';
+  document.getElementById('beakerLiquid').style.background = current.color;
+  resultLine.textContent = '';
+  updateDipBtn();
+}
+
+function updateDipBtn() { dipBtn.disabled = !(current && guess); }
+
+dipBtn.onclick = () => {
+  if(!current || !guess || dipTimer !== null)return;
+  dipBtn.disabled=true;
+  const tested=current,prediction=guess;
+  freshStrips();
+  blueStrip.classList.add('dipped');
+  redStrip.classList.add('dipped');
+  dipTimer=setTimeout(() => {
+    dipTimer=null;
+    let blueResult, redResult;
+    if (tested.type === 'acid') { blueStrip.style.background = tested.partial ? '#b4537f' : '#ef4444'; blueResult = tested.partial ? 'turned slightly red-purple (partial change)' : 'turned red'; redResult = 'no change'; }
+    else if (tested.type === 'base') { redStrip.style.background = '#3b82f6'; redResult = 'turned blue'; blueResult = 'no change'; }
+    else { blueResult = 'no change'; redResult = 'no change'; }
+
+    total++;
+    const correct = prediction === tested.type;
+    if (correct) score++;
+    document.getElementById('scoreText').textContent = 'Score: ' + score + ' / ' + total;
+    const label = tested.type === 'acid' ? 'acidic' : tested.type === 'base' ? 'basic' : 'neutral';
+    resultLine.textContent = (correct ? 'Correct! ' : 'Not quite. ') + tested.name + ' is ' + label + '.';
+    resultLine.style.color = correct ? '#15803d' : '#b91c1c';
+
+    if (logged === 0) logBody.innerHTML = '';
+    logged++;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + tested.name + '</td><td>' + blueResult + '</td><td>' + redResult + '</td><td><span class="pill ' + tested.type + '">' + label + '</span></td>';
+    logBody.prepend(tr);
+
+    stripTimer=setTimeout(() => { blueStrip.classList.remove('dipped'); redStrip.classList.remove('dipped'); }, 900);
+    updateDipBtn();
+  }, 600);
+};
+
+document.getElementById('resetBtn').onclick = () => {
+  cancelDip();score=0;total=0;logged=0;
+  document.getElementById('scoreText').textContent='Score: 0 / 0';
+  logBody.replaceChildren();
+  blueStrip.style.background = ''; redStrip.style.background = '';
+  blueStrip.className = 'strip blue'; redStrip.className = 'strip red';
+  current = null; guess = null;
+  document.querySelectorAll('.sub-btn').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('[data-guess]').forEach(x => x.style.outline = 'none');
+  document.getElementById('beakerName').textContent = 'Choose a substance →';
+  document.getElementById('beakerLiquid').style.background = '#dbeafe';
+  resultLine.textContent = '';
+  dipBtn.disabled = true;
+};
+</script>
+<script src="bj-menu.js" defer></script></body>
+</html>

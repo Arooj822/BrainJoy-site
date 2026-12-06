@@ -1,0 +1,28 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/platform/app/typed-author.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BrainJoy typed question author</title><link rel="stylesheet" href="classroom.css"><link rel="stylesheet" href="notices.css"><link rel="stylesheet" href="feedback.css"><link rel="stylesheet" href="typed-author.css"><script defer src="question-types-core.js"></script><script defer src="../../interactive-worksheet-core.js"></script><script defer src="question-destinations.js"></script><script defer src="typed-set-core.js"></script><script defer src="i18n-core.js"></script><script defer src="typed-author-i18n.js"></script><script defer src="typed-author-config.js"></script><script defer src="typed-author.js"></script></head><body><header><a class="brand" href="classroom.html" data-i18n="brand">BrainJoy Classroom</a></header><main>
+<div class="intro"><p class="eyebrow" data-i18n="eyebrow">QUESTION AUTHOR</p><h1 data-i18n="h1">Write a set of questions, then reuse it.</h1><p data-i18n="intro">Write multiple choice, number, ordering and matching questions, keep them in a set, and save the set as a file on this device. Open the file later to keep editing. Nothing is stored on this page, sent or linked to an account, and nothing is marked by AI. Unsaved work is lost when you leave. Check your own wording, answers and rights notes before classroom use.</p></div>
+<p id="draftlang" class="meta" hidden></p><p id="notice" role="status" aria-live="polite"></p>
+<div id="workspace" hidden>
+<section class="card"><h2 data-i18n="yourset">Your set</h2><label><span data-i18n="settitle">Set title</span><input id="setTitle" maxlength="120" autocomplete="off"></label><p id="count" class="meta"></p><ol id="list"></ol>
+<div class="actions"><button id="saveSet" class="primary" type="button" data-i18n="saveset">Save set file</button><label class="filebtn"><span data-i18n="openset">Open set file</span><input id="openSet" type="file" accept="application/json,.json"></label></div></section>
+<section class="card"><h2 id="formTitle">Add a question</h2><form id="qform" onsubmit="return false" novalidate>
+<label><span data-i18n="qtype">Question type</span><select id="type"><option value="mcq" data-i18n="t.mcq">Multiple choice</option><option value="numeric" data-i18n="t.numeric">Number answer</option><option value="ordering" data-i18n="t.ordering">Put in order</option><option value="matching" data-i18n="t.matching">Matching</option></select></label>
+<label><span data-i18n="question">Question</span><textarea id="prompt" rows="2" maxlength="600"></textarea></label>
+<div data-for="mcq"><label><span data-i18n="choices">Choices, one per line (2 to 4)</span><textarea id="choices" rows="4"></textarea></label><label><span data-i18n="answer">Correct choice number (1 is the first line)</span><input id="answer" inputmode="numeric" autocomplete="off"></label></div>
+<div data-for="numeric" hidden><label><span data-i18n="numeric">Correct number (whole, decimal or fraction such as 1/2)</span><input id="numeric" autocomplete="off"></label></div>
+<div data-for="ordering" hidden><label><span data-i18n="items">Items in the CORRECT order, one per line (3 to 6). Learners see them shuffled.</span><textarea id="items" rows="5"></textarea></label></div>
+<div data-for="matching" hidden><label><span data-i18n="pairs">Pairs, one per line as: left | right (2 to 5). Learners see the right side shuffled.</span><textarea id="pairs" rows="5"></textarea></label></div>
+<label><span data-i18n="explanation">Explanation shown after checking</span><textarea id="explanation" rows="2" maxlength="1200"></textarea></label>
+<label><span data-i18n="topic">Topic</span><input id="topic" maxlength="60" autocomplete="off"></label>
+<label><span data-i18n="source">Where this question came from</span><input id="source" maxlength="400" autocomplete="off"></label>
+<label><span data-i18n="rights">Rights note (who may use it)</span><input id="rights" maxlength="400" autocomplete="off"></label>
+<label><span data-i18n="audience">Who it is for</span><input id="audience" maxlength="120" autocomplete="off"></label>
+<label><span data-i18n="origin">Origin</span><select id="origin"><option value="original" data-i18n="o.original">I wrote it</option><option value="imported" data-i18n="o.imported">From another source</option><option value="generated" data-i18n="o.generated">Generated</option></select></label>
+<div class="actions"><button id="addQ" class="primary" type="button" data-i18n="add">Add to set</button><button id="cancelEdit" type="button" hidden data-i18n="cancel">Cancel edit</button></div></form></section>
+<section class="card"><h2 data-i18n="useh">Use this set</h2><p data-i18n="usep">The worksheet file works with every type and opens in the interactive worksheet studio. The bank file takes multiple choice questions only. Other types are left out and listed, never changed into something else.</p>
+<p id="bankPlan" class="meta" role="status"></p><div class="actions"><button id="toSheet" type="button" data-i18n="tosheet">Make a worksheet file</button><button id="toBank" type="button">Make a question bank file</button><a class="meta" href="../../interactive-worksheet.html" data-i18n="studio">Open the worksheet studio</a></div></section></div>
+</main><footer data-i18n="footer">BrainJoy · Source-only question author. Not live.</footer></body></html>

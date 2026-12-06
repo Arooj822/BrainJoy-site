@@ -1,0 +1,112 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/orbit-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbits and gravity lab | BrainJoy</title>
+<meta name="description" content="Free orbit simulation: launch a satellite at different speeds and see circular orbits, ellipses and escape. Simplified two-body model.">
+<link rel="canonical" href="https://brainjoy.site/orbit-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Orbits and gravity lab | BrainJoy">
+<meta property="og:description" content="Free orbit simulation. No account needed.">
+<meta property="og:url" content="https://brainjoy.site/orbit-lab.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:18px}
+h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}.sub{color:#5d5670;margin:0 0 14px}
+.wrap{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:860px){.wrap{grid-template-columns:2fr 1fr}}
+.card{background:#fff;border:1px solid #e3d6f2;border-radius:12px;padding:14px}
+canvas{width:100%;height:auto;display:block;background:linear-gradient(#e9f4ff,#fdfcff);border-radius:8px;border:1px solid #d5c6ea;touch-action:none}
+label{display:block;font-weight:600;margin-top:12px}input[type=range]{width:100%}select{width:100%;padding:8px;border-radius:8px;border:1px solid #cdb9e6;font-size:16px}
+.val{float:right;color:#7024b7;font-weight:700}
+button{padding:11px 18px;border-radius:9px;border:1px solid #7024b7;background:#7024b7;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:12px 8px 0 0}button.alt{background:#f6f0ff;color:#4a1a7a}
+table{width:100%;border-collapse:collapse;margin-top:6px}td{border-bottom:1px solid #eee;padding:6px 4px}td:last-child{text-align:right;font-weight:700;color:#4a1a7a}
+.msg{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f6f0ff;min-height:44px}.msg.ok{background:#e5f6ec;border:1px solid #2e8b57}.msg.no{background:#fff4e5;border:1px solid #d98b2b}
+.note{font-size:14px;color:#5d5670}details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:#4a1a7a}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid #eee;padding:5px 6px;text-align:right}.tbl th{background:#f6f0ff;color:#4a1a7a}.tbl th:first-child,.tbl td:first-child{text-align:left}.tw{overflow-x:auto}
+.q{border:1px solid #e3d6f2;border-radius:10px;padding:12px;margin:12px 0;background:#fff}.q label{font-weight:400;margin-top:6px}.q .fb{margin-top:8px;padding:8px 10px;border-radius:8px;display:none}.q .fb.ok{display:block;background:#e5f6ec;border:1px solid #2e8b57}.q .fb.no{display:block;background:#fff4e5;border:1px solid #d98b2b}
+h2{color:#4a1a7a;font-size:22px;margin:26px 0 6px}
+</style></head><body>
+<header><a href="simulations.html">&larr; Simulations</a><a href="hub-science.html">Science hub</a><a href="resource-library.html">Library</a></header>
+<main>
+<h1>Orbits and gravity lab</h1>
+<p class="sub">A satellite starts above a planet and is launched sideways. Change the launch speed and watch whether it falls, circles, makes an ellipse or escapes. Simplified model with one planet. Free, nothing saved.</p>
+<div class="wrap">
+<div class="card"><canvas id="cv" width="760" height="520" role="img" aria-label="Orbit path around a planet. Use the speed control to change the orbit."></canvas>
+<div class="msg" id="msg" role="status" aria-live="polite">Press Launch.</div></div>
+<div class="card">
+<label for="sp">Launch speed <span class="val" id="spv"></span></label><input id="sp" type="range" min="20" max="160" step="1" value="100">
+<p class="note" id="hint"></p>
+<button id="go" type="button">Launch</button><button id="rs" class="alt" type="button">Circular speed</button>
+<table><tr><td>Circular orbit speed</td><td>100%</td></tr><tr><td>Escape speed</td><td id="esc">about 141.4%</td></tr><tr><td>Shape</td><td id="shape"></td></tr><tr><td>Closest to centre</td><td id="rn"></td></tr><tr><td>Farthest from centre</td><td id="rx"></td></tr></table>
+<p class="note">Speeds are shown as a percentage of the speed that gives a circular orbit at the start distance.</p>
+</div></div>
+<h2>Your readings</h2>
+<p class="note">Each launch adds a row. Distances are measured from the planet centre as a percentage of the start distance, so 100% is the dashed circle.</p>
+<div class="card tw"><table class="tbl" id="log"><thead><tr><th>#</th><th>Launch speed</th><th>Result</th><th>Closest</th><th>Farthest</th></tr></thead><tbody></tbody></table><button id="clr" class="alt" type="button">Clear readings</button></div>
+<h2>Theory</h2>
+<div class="card"><p>A satellite is always falling toward the planet. It does not hit the planet because it is also moving sideways so fast that the surface curves away beneath it. The launch speed decides the shape of the path.</p>
+<p>At the circular speed the pull of gravity bends the path into a circle, so the distance from the planet stays the same. The circular speed is v = &radic;(GM / r), where r is the distance from the centre. Satellites that are higher up (bigger r) therefore move more slowly.</p>
+<p>Launched slower than that, the satellite falls inward and follows an ellipse. The start point is the farthest point of the ellipse, and the closest point is nearer to the planet. If the closest point would be inside the planet, the satellite crashes. In this lab that happens below about 74% of the circular speed.</p>
+<p>Energy and angular momentum give the exact limits. With the launch speed written as a fraction v of the circular speed, the other extreme distance is v&sup2; / (2 &minus; v&sup2;) times the start distance. For v = 0.8 the closest distance is 0.64 / 1.36 = 47% of the start distance. For v = 1.2 the farthest distance is 1.44 / 0.56 = 257%.</p>
+<p>Launched faster than the circular speed, the start point becomes the closest point and the satellite swings out to a farthest point beyond the start distance. At &radic;2 times the circular speed (about 141.4%) the denominator 2 &minus; v&sup2; reaches zero, so the farthest point is infinitely far away: this is the escape speed and the satellite never returns. Because 141.4% is not a whole number, 141% still stays bound (on a very long ellipse) and 142% is the first whole percent that escapes.</p></div>
+<h2>Procedure</h2>
+<div class="card"><ol><li>Press Circular speed (100%) and Launch. Read the closest and farthest values in the readings table.</li><li>Set 90%, then 80%, and launch each time. What happens to the closest value as the speed drops?</li><li>Set 70% and launch. What happens? Try 75% as well, and find where the change happens.</li><li>Set 110%, then 120%, then 130%, and launch each time. What happens to the farthest value as the speed rises?</li><li>Set 145% and launch. What does the lab tell you, and why?</li></ol></div>
+<h2>Check your understanding</h2>
+<div id="quiz"></div>
+<p class="note">Teacher note: the lab uses a simple numerical step model with one body, no air and no other planets. Distances are not to scale. Questions and answers are original to BrainJoy and are not saved or sent anywhere.</p>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),sp=document.getElementById('sp'),msg=document.getElementById('msg'),anim=null;
+var R=45,r0=120,GM=1; // planet radius, start radius (canvas units)
+var vc=Math.sqrt(GM/r0);
+function sim(f){var e=f*f,rp=r0*(f<1?e/(2-e):1),esc=f>=Math.SQRT2,ra=esc?Infinity:r0*(f<1?1:e/(2-e)),crash=rp<=R;
+var x=r0,y=0,vx=0,vy=vc*f,dt=1.5,pts=[],N=40000,hit=false,cut=false;
+if(!esc&&!crash){var a=(rp+ra)/2;N=Math.min(40000,Math.ceil(2*Math.PI*Math.sqrt(a*a*a/GM)/dt)+20)}
+for(var i=0;i<N;i++){var r=Math.sqrt(x*x+y*y);if(r<=R){hit=true;break}if(r>900){cut=!esc;break}
+var g=-GM/(r*r*r);vx+=g*x*dt/2;vy+=g*y*dt/2;x+=vx*dt;y+=vy*dt;r=Math.sqrt(x*x+y*y);g=-GM/(r*r*r);vx+=g*x*dt/2;vy+=g*y*dt/2;pts.push([x,y])}
+if(hit&&pts.length){var q=pts[pts.length-1],qr=Math.sqrt(q[0]*q[0]+q[1]*q[1]);pts[pts.length-1]=[q[0]*R/qr,q[1]*R/qr]}
+return{pts:pts,crash:crash,esc:esc,cut:cut,rp:rp,ra:ra,rmin:rp,rmax:ra}}
+function nearTxt(o){return o.crash?'hits the planet':Math.round(o.rp/r0*100)+'%'}
+function farTxt(o){if(o.esc)return 'never returns';var k=o.ra/r0;return k>=10?'about '+Math.round(k)+'\u00d7 the start distance':Math.round(k*100)+'%'}
+function shapeOf(f,o){if(o.crash)return 'Crashes into the planet';if(o.esc||f>=Math.SQRT2)return 'Escapes';if(Math.abs(f-1)<0.02)return 'Circle';return f<1?'Ellipse (closest point is nearer than the start)':'Ellipse (farthest point is farther than the start)'}
+function draw(o,n){var W=cv.width,H=cv.height,cxm=W/2,cym=H/2,sc=Math.min(W,H)/2/Math.max(190,Math.min(o.rmax*1.1,420));
+cx.clearRect(0,0,W,H);cx.fillStyle='#10152e';cx.fillRect(0,0,W,H);
+cx.fillStyle='#fff';for(var i=0;i<40;i++){cx.fillRect((i*137)%W,(i*71)%H,1.5,1.5)}
+cx.fillStyle='#3b83d9';cx.beginPath();cx.arc(cxm,cym,R*sc,0,7);cx.fill();cx.fillStyle='#4caf6a';cx.beginPath();cx.arc(cxm-R*sc*0.25,cym-R*sc*0.2,R*sc*0.35,0,7);cx.fill();
+cx.strokeStyle='#9fb3ff';cx.lineWidth=1;cx.setLineDash([3,5]);cx.beginPath();cx.arc(cxm,cym,r0*sc,0,7);cx.stroke();cx.setLineDash([]);
+cx.strokeStyle='#ffc857';cx.lineWidth=2;cx.beginPath();var m=Math.min(n,o.pts.length);cx.moveTo(cxm+r0*sc,cym);
+for(var i=0;i<m;i++)cx.lineTo(cxm+o.pts[i][0]*sc,cym+o.pts[i][1]*sc);cx.stroke();
+if(m>0){var p=o.pts[m-1];cx.fillStyle='#ff7a1a';cx.beginPath();cx.arc(cxm+p[0]*sc,cym+p[1]*sc,6,0,7);cx.fill()}
+cx.fillStyle='#fff';cx.font='13px system-ui';cx.fillText('dashed circle = start distance',10,H-12)}
+function info(){var f=sp.value/100;document.getElementById('spv').textContent=sp.value+'%';var o=sim(f);document.getElementById('shape').textContent=shapeOf(f,o);
+document.getElementById('hint').textContent=f<0.7?'Very slow: gravity wins quickly.':f<0.98?'Slower than circular.':f<=1.02?'Near circular speed.':f<Math.SQRT2?'Faster than circular.':'Fast enough to escape.';var esc=o.esc||f>=Math.SQRT2;document.getElementById('rn').textContent=nearTxt(o);document.getElementById('rx').textContent=farTxt(o);return {f:f,o:o}}
+var last=info();draw(last.o,last.o.pts.length>400?400:last.o.pts.length);
+function refresh(){if(anim){cancelAnimationFrame(anim);anim=null}last=info();draw(last.o,0)}
+sp.addEventListener('input',refresh);
+document.getElementById('rs').onclick=function(){sp.value=100;refresh()};
+document.getElementById('go').onclick=function(){if(anim){cancelAnimationFrame(anim);anim=null}last=info();var o=last.o,n=0;msg.textContent='Launched...';
+function step(){n+=Math.max(12,Math.ceil(o.pts.length/300));draw(o,n);if(n<o.pts.length){anim=requestAnimationFrame(step)}else{anim=null;draw(o,o.pts.length);addRow(last.f,o);
+msg.textContent=o.crash?'The satellite fell and hit the planet.':(o.esc||last.f>=Math.SQRT2)?'The satellite escaped.':'The satellite stays in orbit. Closest: '+nearTxt(o)+' of the start distance, farthest: '+farTxt(o)+'.'+(o.cut?' This orbit is so long that the picture shows only the first part of it, not the whole ellipse.':'')}}
+anim=requestAnimationFrame(step)};
+var runN=0;
+function addRow(f,o){runN++;var esc=o.esc||f>=Math.SQRT2,tb=document.querySelector('#log tbody'),tr=document.createElement('tr');
+[runN,Math.round(f*100)+'%',o.crash?'Crashed':esc?'Escaped':Math.abs(f-1)<0.02?'Circle':'Ellipse',o.crash?'hit':nearTxt(o),farTxt(o)].forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr);while(tb.rows.length>10)tb.deleteRow(0)}
+document.getElementById('clr').onclick=function(){document.querySelector('#log tbody').innerHTML='';runN=0};
+var Q=[
+['A satellite is launched at exactly the circular speed. Its distance from the planet:',['keeps getting bigger','keeps getting smaller','stays the same','goes up and down'],2,'At the circular speed gravity bends the path into a circle, so the distance stays equal to the start distance (100% in the table).'],
+['Why does a satellite in a circular orbit not crash into the planet?',['There is no gravity up there','It moves sideways so fast that the surface curves away as it falls','It is lighter than the planet','The planet pushes it away'],1,'Gravity is still pulling it. It keeps falling, but its sideways speed carries it around the curve of the planet.'],
+['Launched at 60% of the circular speed, the satellite:',['makes a circle','escapes','crashes into the planet','makes a bigger ellipse'],2,'Below about 74% the closest point of the ellipse would be inside the planet, so it crashes. Check the 60% row in your readings.'],
+['Launched at 120% of the circular speed, the farthest point is:',['closer to the planet than the start','the same distance as the start','farther from the planet than the start','infinite'],2,'The start point becomes the closest point. From energy and angular momentum, the farthest distance is v² / (2 − v²) times the start distance, with v = 1.2 that is 1.44 / 0.56 = 2.57, about 257%. It is not infinite because 120% is below escape speed.'],
+['About what percentage of the circular speed is the escape speed?',['100%','120%','141%','200%'],2,'Escape speed is the square root of 2 times the circular speed, which is about 1.41, or 141%.']];
+var qz=document.getElementById('quiz');
+Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';var h='<p><b>'+(i+1)+'.</b> '+q[0]+'</p>';q[1].forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>'});h+='<button type="button" class="alt">Check answer</button><div class="fb" role="status"></div>';d.innerHTML=h;qz.appendChild(d);
+d.querySelector('button').onclick=function(){var c=d.querySelector('input:checked'),fb=d.querySelector('.fb');if(!c){fb.className='fb no';fb.textContent='Pick an answer first.';return}
+if(+c.value===q[2]){fb.className='fb ok';fb.textContent='Correct. '+q[3]}else{fb.className='fb no';fb.textContent='Not quite. '+q[3]}}});
+refresh();
+})();
+</script></body></html>

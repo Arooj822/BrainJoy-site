@@ -1,0 +1,267 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/titration-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acid-base titration lab: find the equivalence point | BrainJoy</title>
+<meta name="description" content="Run a virtual acid-base titration, watch the colour change and find the equivalence point. Free chemistry simulation.">
+<link rel="canonical" href="https://brainjoy.site/titration-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Acid-base titration lab: find the equivalence point | BrainJoy">
+<meta property="og:description" content="Run a virtual acid-base titration, watch the colour change and find the equivalence point. Free chemistry simulation.">
+<meta property="og:url" content="https://brainjoy.site/titration-lab.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Acid-base titration lab: find the equivalence point", "url": "https://brainjoy.site/titration-lab.html", "description": "Run a virtual acid-base titration, watch the colour change and find the equivalence point. Free chemistry simulation.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+<link rel="icon" href="brainjoy-character.svg" type="image/svg+xml">
+<meta name="theme-color" content="#6a0dad" />
+<link href="assets/vendor/fonts-0.css" rel="stylesheet">
+<link rel="stylesheet" href="sim-styles.css" />
+<style>
+  .lab-bench { display:flex; justify-content:center; padding:20px 0 6px; }
+  .drop { animation: drip 0.45s ease-in; }
+  @keyframes drip { 0% { transform:translateY(-18px); opacity:0; } 30% { opacity:1; } 100% { transform:translateY(0); opacity:1; } }
+  .status-line { font-family:var(--font-display); font-weight:700; font-size:1.2rem; text-align:center; min-height:1.7em; margin-top:12px; }
+  .readouts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:18px; }
+  .calc-card { background:var(--purple-50); border:1.5px solid var(--purple-200); border-radius:var(--radius-md); padding:18px 20px; margin-top:18px; display:none; }
+  .calc-card.show { display:block; }
+  .calc-card h3 { font-family:var(--font-display); color:var(--purple-dark); margin-bottom:8px; }
+  .calc-card code { display:block; background:#fff; border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; margin:6px 0; font-size:.92rem; }
+  .drop-hint { font-size:.78rem; color:var(--text-muted); margin-top:6px; text-align:center; }
+</style>
+<link rel="stylesheet" href="assets/vendor/fonts-2.css"><style id="bjtheme">.bjh{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:200;font-family:'Inter',sans-serif;line-height:1.5}.bjh img{height:44px;width:auto;display:block;border-radius:0;max-width:none}.bjh .hl{display:flex;gap:6px 18px;flex-wrap:wrap}.bjh .hl a{color:#3D0BA6;font-weight:600;text-decoration:none;font-size:15px;padding:10px 2px;min-height:20px;position:static}.bjh .hl a:hover{text-decoration:underline}.bjh .hl a::after{display:none}:root{--purple:#3D0BA6;--purple-light:#5C3DEB;--purple-dark:#2B0878;--purple-50:#F5F0FF;--bg:#FFF9F0;--border:#F0E3CF;--font-display:'Fraunces',serif;--font-body:'Inter',sans-serif}body{background:radial-gradient(900px 500px at 85% 0,#FFE8C9 0,transparent 60%),radial-gradient(700px 420px at 0 40%,#FFD9D0 0,transparent 60%),#FFF9F0;min-height:100vh}</style></head>
+<body>
+
+<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>
+
+<header class="sim-hero">
+  <div class="hero-blob"></div>
+  <p class="eyebrow">Chemistry Sim &middot; Titration</p>
+  <h1>Find the <span class="gradient-text">equivalence point.</span></h1>
+  <p class="hero-sub">Add sodium hydroxide drop by drop to hydrochloric acid with phenolphthalein. Stop at the first permanent pale pink — that is your endpoint.</p>
+  <p class="hero-sub" style="font-size:.9rem">Practice model: each run gives a new hidden HCl concentration. The pH shown is calculated for an ideal strong acid and strong base at 25 &deg;C (Kw = 1.0 &times; 10<sup>-14</sup>), with no measurement error. Phenolphthalein goes from colourless to pink over about pH 8.2 to 10.0 (<a href="https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Acid-Base_Indicators" target="_blank" rel="noopener noreferrer">LibreTexts indicator table</a>). Here the flask is colourless below pH 8.2, pale pink from 8.2 to 10.0, pink up to 10.5, and the run counts as overshot above 10.5; real colour change is gradual, so these steps are a simplification. The first drop past equivalence (0.05 mL) already gives about pH 10. Not a calibrated lab simulation.</p>
+</header>
+
+<div class="sim-wrap">
+  <div class="sim-lab">
+
+    <div class="panel apparatus-panel">
+      <div style="width:100%;">
+        <h2>Titration Bench</h2>
+        <p class="panel-note">Flask: 25.0 mL of HCl (concentration changes each run; find it) + phenolphthalein. Burette: 0.100 mol/L NaOH.</p>
+      </div>
+
+      <div class="lab-bench">
+        <svg width="300" height="360" viewBox="0 0 300 360" aria-label="Titration apparatus">
+          <!-- stand -->
+          <rect x="30" y="40" width="8" height="300" fill="#8b9dc3" rx="3"/>
+          <rect x="30" y="336" width="240" height="10" fill="#8b9dc3" rx="4"/>
+          <rect x="34" y="86" width="120" height="8" fill="#a8b9d8" rx="3"/>
+          <!-- burette -->
+          <rect x="150" y="20" width="26" height="150" fill="rgba(219,234,254,.65)" stroke="#5a5a6e" stroke-width="2.5" rx="4"/>
+          <g id="buretteMarks" font-size="7" fill="#5a5a6e"></g>
+          <rect id="buretteLiquid" x="153" y="30" width="20" height="134" fill="#bfdbfe" rx="2"/>
+          <path d="M163 170 L163 190" stroke="#5a5a6e" stroke-width="4" stroke-linecap="round"/>
+          <circle id="dropCircle" cx="163" cy="196" r="0" fill="#93c5fd"/>
+          <!-- flask (conical) -->
+          <path d="M120 230 L120 260 L78 336 L248 336 L206 260 L206 230 Z" fill="rgba(255,255,255,.55)" stroke="#5a5a6e" stroke-width="3" stroke-linejoin="round"/>
+          <path id="flaskLiquid" d="M94 300 L232 300 L248 336 L78 336 Z" fill="#f8fafc" stroke="none" style="transition:fill .5s;"/>
+          <text x="222" y="352" text-anchor="middle" font-size="11" fill="#5a5a6e" font-family="Poppins,sans-serif">HCl + phenolphthalein</text>
+        </svg>
+      </div>
+
+      <div class="status-line" id="statusLine">Ready. Add base to begin.</div>
+      <p class="drop-hint">1 drop = 0.05 mL. The equivalence volume changes each run (between 20 and 32 mL). Go slowly once the pH starts to climb quickly.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Controls</h2>
+      <p class="panel-note">Add NaOH from the burette. Watch the flask for the first permanent pale pink.</p>
+
+      <div class="btnrow" style="flex-direction:column; gap:10px;">
+        <button class="sbtn sbtn-primary" id="dropBtn">Add 1 drop (0.05 mL)</button>
+        <button class="sbtn" id="mlBtn" style="background:var(--teal-50);color:#00796b;">Add 1.00 mL</button>
+        <button class="sbtn sbtn-reset" id="resetBtn">Reset titration</button>
+      </div>
+
+      <div class="readouts">
+        <div class="readout">
+          <div class="meter-label">Volume added</div>
+          <div class="meter-display" id="volDisplay" style="font-size:1.6rem;">0.00 mL</div>
+        </div>
+        <div class="readout">
+          <div class="meter-label">Calculated pH (ideal)</div>
+          <div class="meter-display" id="phDisplay" style="font-size:1.6rem;">-</div>
+        </div>
+        <div class="readout">
+          <div class="meter-label">Flask color</div>
+          <div class="meter-display" id="colorDisplay" style="font-size:1.1rem;">Colorless</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px"><div class="meter-label">pH against volume of NaOH added (calculated points from your additions)</div>
+        <svg id="phPlot" viewBox="0 0 300 160" width="100%" role="img" aria-label="Graph of calculated pH against volume of NaOH added" style="max-width:420px;background:#fff;border:1px solid #d9cbe9;border-radius:8px"></svg></div>
+      <div class="calc-card" id="calcCard">
+        <h3>Endpoint reached — calculate the acid concentration</h3>
+        <p style="font-size:.9rem; color:var(--text-secondary);">At the endpoint, moles of NaOH = moles of HCl (1:1 reaction).</p>
+        <label for="ansIn" style="display:block;font-weight:600;margin:8px 0 4px">Your turn: enter c(HCl) in mol/L</label>
+        <input id="ansIn" type="number" step="0.0001" min="0" style="padding:10px;border:1px solid var(--purple-200);border-radius:8px;font:inherit;width:9em"> <button class="sbtn sbtn-primary" id="ansBtn" type="button">Check my answer</button>
+        <p class="step-meta" style="font-size:.8rem;margin-top:8px">Answer check: c(HCl) = 0.100 x V / 25.0, so a tolerance of 0.0008 mol/L is about 0.2 mL of NaOH. That accepts rounding to 3 significant figures but rejects a missed mL-to-L conversion, a wrong volume, or a wrong mole ratio.</p>
+        <p id="ansMsg" role="status" aria-live="polite" style="margin-top:10px;font-weight:600"></p>
+        <code id="calcSteps"></code>
+        <code id="calcAnswer"></code>
+      </div>
+    </div>
+  </div>
+
+  <div class="callouts">
+    <div class="callout">
+      <h3>What is the equivalence point?</h3>
+      <p>The moment when the moles of added base exactly equal the moles of acid in the flask: <strong>HCl + NaOH → NaCl + H₂O</strong>. Before it, the flask stays colorless because every OH⁻ is consumed. Just past it, excess OH⁻ turns phenolphthalein pink.</p>
+    </div>
+    <div class="callout">
+      <h3>Endpoint vs equivalence point</h3>
+      <p>The <strong>endpoint</strong> is what you see — the indicator's color change. The <strong>equivalence point</strong> is the exact chemical balance, and the two are rarely perfectly identical. Good technique picks an indicator whose endpoint falls as close as possible to the equivalence point, which is why phenolphthalein suits a strong acid–strong base titration like this one.</p>
+    </div>
+    <div class="callout">
+      <h3>Why drops matter near the end</h3>
+      <p>Far from the endpoint, a millilitre barely changes the flask. Near it, a single drop (0.05 mL) can swing the mixture from acidic to basic. Real lab technique: swirl constantly and add dropwise once the pink starts lingering.</p>
+    </div>
+  </div>
+</div>
+
+<style>.bjf{background:#FFF1E3;border-top:1px solid #F0D9C2;color:#17142B;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;margin:48px 0 0;padding:36px 20px 76px;text-align:left}.bjf *{box-sizing:border-box}.bjf-in{max-width:1100px;margin:0 auto}.bjf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.bjf h2{font-size:17px;margin:0 0 12px;color:#3D0BA6;font-family:Fraunces,Georgia,serif;font-weight:700}.bjf p{margin:0;font-size:15px;line-height:1.55;color:#3a3555}.bjf ul{list-style:none;margin:0;padding:0}.bjf li{margin:0 0 8px;font-size:15px;line-height:1.4}.bjf a{color:#3D0BA6;text-decoration:none;font-weight:600}.bjf a:hover,.bjf a:focus{text-decoration:underline}.bjf .cs{color:#5b5575}.bjf .soon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#EDE4FF;color:#3D0BA6;font-size:12px;font-weight:700}.bjf-b{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid #F0D9C2;font-size:14px;color:#5b5575;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}@media(max-width:900px){.bjf-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.bjf-grid{grid-template-columns:1fr}.bjf{padding:28px 18px 76px}}html.bj-dark .bjf{background:#1d1730;border-color:#4a3d78}html.bj-dark .bjf h2,html.bj-dark .bjf a{color:#d2b4ff!important}html.bj-dark .bjf p,html.bj-dark .bjf li,html.bj-dark .bjf-b,html.bj-dark .bjf .cs{color:#ece8f7!important}</style><footer class="bjf" aria-label="Site footer"><div class="bjf-in"><div class="bjf-grid">
+<div><h2>Our Mission</h2><p>Learning that sparks joy, not stress. BrainJoy is being built for students and teachers across all subjects, with free starter resources open now and more planned, one step at a time.</p></div>
+<nav aria-label="Live now"><h2>Live Now</h2><ul><li><a href="latest-posts.html">Latest posts</a></li><li><a href="scholarships.html">Scholarships</a></li><li><a href="ap-chemistry/">AP Chemistry topics</a></li><li><a href="resource-library.html">Library</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="subjects.html">Subjects</a></li><li><a href="about.html">About BrainJoy</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
+<div><h2>Coming Soon</h2><ul><li class="cs">Student platform</li><li class="cs"><a href="teacher-dashboard.html">Teacher dashboard</a></li><li class="cs">Parent portal</li><li class="cs">Newsletter</li></ul></div>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="contact.html">Help / Contact</a></li><li><a href="suggest-a-resource.html">Suggest a resource</a></li><li><a href="whats-ready.html">What's ready</a></li><li><a href="teacher-quick-start.html">Teacher quick start</a></li><li><a href="teacher-studio.html">Teacher Studio</a></li><li><a href="student-studio.html">Student Studio</a></li><li><a href="parent-studio.html">Parent Studio</a></li><li><a href="admin-studio.html">Admin Studio</a></li></ul></div>
+</div><div class="bjf-b"><span>&copy; 2026 BrainJoy &middot; brainjoy.site</span><span>Contact: <a href="mailto:info@brainjoy.site">info@brainjoy.site</a></span></div></div></footer>
+
+<script>
+const ACID_VOL_ML = 25.0;
+const BASE_MOLAR = 0.100;
+let EQ_VOL, ACID_MOLAR_TRUE, volAdded = 0, finished = false, pts = [];
+function newRun(){
+  EQ_VOL = Math.round((20 + Math.floor(Math.random()*241)*0.05)*100)/100; // 20.00 to 32.00 mL in 0.05 steps
+  ACID_MOLAR_TRUE = BASE_MOLAR * EQ_VOL / ACID_VOL_ML;
+  volAdded = 0; finished = false; pts = [];
+}
+function phAt(v){
+  const nH = ACID_MOLAR_TRUE*ACID_VOL_ML/1000, nOH = BASE_MOLAR*v/1000, vt = (ACID_VOL_ML+v)/1000;
+  // Exact charge balance for NaCl + excess HCl or NaOH: [H+] - [OH-] = (nH - nOH)/V, with [H+][OH-] = Kw
+  const KW = 1e-14, d = (nH-nOH)/vt;
+  const h = (d + Math.sqrt(d*d + 4*KW)) / 2;
+  return -Math.log10(h);
+}
+const volDisplay = document.getElementById('volDisplay');
+const colorDisplay = document.getElementById('colorDisplay');
+const statusLine = document.getElementById('statusLine');
+const flaskLiquid = document.getElementById('flaskLiquid');
+const buretteLiquid = document.getElementById('buretteLiquid');
+const dropCircle = document.getElementById('dropCircle');
+const calcCard = document.getElementById('calcCard');
+(function(){
+  const g = document.getElementById('buretteMarks');
+  for (let v = 0; v <= 50; v += 10) {
+    const y = 30 + (v / 50) * 134;
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x', 182); t.setAttribute('y', y + 2);
+    t.textContent = v; g.appendChild(t);
+  }
+})();
+function flaskState() {
+  const p = phAt(volAdded);
+  if (p < 8.2) return { fill:'#f8fafc', label:'Colourless' };
+  if (p <= 10.0) return { fill:'#fbcfe8', label:'Pale pink (transition range)' };
+  if (p <= 10.5) return { fill:'#f9a8d4', label:'Pink (just past range)' };
+  return { fill:'#ec4899', label:'Deep pink (overshot)' };
+}
+function animateDrop() {
+  dropCircle.setAttribute('r', 5);
+  dropCircle.classList.remove('drop');
+  void dropCircle.getBoundingClientRect();
+  dropCircle.classList.add('drop');
+  setTimeout(() => dropCircle.setAttribute('r', 0), 450);
+}
+function drawPlot(){
+  const svg = document.getElementById('phPlot');
+  const X = v => 30 + v/50*255, Y = p => 140 - p/14*125;
+  let h = '<line x1="30" y1="140" x2="285" y2="140" stroke="#888"/><line x1="30" y1="15" x2="30" y2="140" stroke="#888"/>';
+  [0,7,14].forEach(p => h += '<text x="4" y="'+(Y(p)+4)+'" font-size="10" fill="#555">'+p+'</text>');
+  [0,25,50].forEach(v => h += '<text x="'+(X(v)-6)+'" y="153" font-size="10" fill="#555">'+v+'</text>');
+  h += '<text x="150" y="159" font-size="9" fill="#555" text-anchor="middle"></text>';
+  if (pts.length) h += '<polyline fill="none" stroke="#7018b5" stroke-width="2" points="'+pts.map(q => X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')+'"/>';
+  pts.forEach(q => h += '<circle cx="'+X(q[0]).toFixed(1)+'" cy="'+Y(q[1]).toFixed(1)+'" r="2.5" fill="#7018b5"/>');
+  svg.innerHTML = h;
+}
+function render() {
+  document.getElementById('dropBtn').disabled=finished;
+  document.getElementById('mlBtn').disabled=finished;
+  volDisplay.textContent = volAdded.toFixed(2) + ' mL';
+  document.getElementById('phDisplay').textContent = volAdded === 0 ? '-' : phAt(volAdded).toFixed(2);
+  const st = flaskState();
+  flaskLiquid.setAttribute('fill', st.fill);
+  colorDisplay.textContent = st.label;
+  const remaining = Math.max(0, 50 - volAdded);
+  const h = (remaining / 50) * 134;
+  buretteLiquid.setAttribute('y', 30 + (134 - h));
+  buretteLiquid.setAttribute('height', h);
+  drawPlot();
+  if (finished) return;
+  const p = phAt(volAdded);
+  if (volAdded === 0) { statusLine.textContent = 'Ready. Add base to begin.'; statusLine.style.color = 'var(--text)'; }
+  else if (p < 8.2) { statusLine.textContent = 'Colourless: acid still present or the mixture is near balance. Keep going, slower as the pH climbs quickly.'; statusLine.style.color = 'var(--text-secondary)'; }
+  else if (p < 10.5) {
+    statusLine.textContent = 'First permanent pink: this is the endpoint. Stop and calculate.';
+    statusLine.style.color = '#be185d';
+    showCalculation();
+  } else {
+    statusLine.textContent = 'Overshot: the solution is deep pink (above pH 10.5 in this model). Reset for a new run and add drops slowly once you pass about 18 mL.';
+    statusLine.style.color = '#b91c1c';
+    finished = true; document.getElementById('dropBtn').disabled = true; document.getElementById('mlBtn').disabled = true;
+  }
+}
+function showCalculation() {
+  finished = true;
+  document.getElementById('dropBtn').disabled=true;
+  document.getElementById('mlBtn').disabled=true;
+  document.getElementById('ansIn').value = '';
+  document.getElementById('ansMsg').textContent = '';
+  document.getElementById('calcSteps').textContent = '';
+  document.getElementById('calcAnswer').textContent = '';
+  calcCard.classList.add('show');
+}
+document.getElementById('ansBtn').onclick = () => {
+  const v = parseFloat(document.getElementById('ansIn').value);
+  const m = document.getElementById('ansMsg');
+  if (!isFinite(v)) { m.textContent = 'Enter a number in mol/L.'; return; }
+  const nBase = BASE_MOLAR * volAdded / 1000;
+  const cAcid = nBase * 1000 / ACID_VOL_ML;
+  const ok = Math.abs(v - cAcid) <= 0.0008;
+  m.textContent = ok ? 'Matches your endpoint reading (within 0.0008 mol/L).' : 'Not quite. Check units: volume in litres, 1:1 mole ratio, and 25.0 mL of acid.';
+  m.style.color = ok ? '#047857' : '#b91c1c';
+  document.getElementById('calcSteps').textContent = 'n(NaOH) = ' + BASE_MOLAR.toFixed(3) + ' mol/L x ' + volAdded.toFixed(2) + ' mL / 1000 = ' + nBase.toFixed(5) + ' mol, so n(HCl) = ' + nBase.toFixed(5) + ' mol';
+  document.getElementById('calcAnswer').textContent = 'c(HCl) = ' + nBase.toFixed(5) + ' mol / 0.0250 L = ' + cAcid.toFixed(4) + ' mol/L (hidden value this run: ' + ACID_MOLAR_TRUE.toFixed(4) + ' mol/L; the gap comes from stopping a drop or two after the true equivalence volume)';
+};
+function add(amount) {
+  if (finished || volAdded >= 50) return;
+  animateDrop();
+  volAdded = Math.round((volAdded + amount) * 100) / 100;
+  pts.push([volAdded, phAt(volAdded)]);
+  render();
+}
+document.getElementById('dropBtn').onclick = () => add(0.05);
+document.getElementById('mlBtn').onclick = () => add(1.00);
+document.getElementById('resetBtn').onclick = () => { newRun(); calcCard.classList.remove('show'); render(); };
+newRun();
+render();
+</script>
+<script src="bj-menu.js" defer></script></body>
+</html>

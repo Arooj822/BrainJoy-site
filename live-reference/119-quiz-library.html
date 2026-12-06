@@ -1,0 +1,556 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/quiz-library.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Library | BrainJoy</title>
+<meta name="description" content="BrainJoy Quiz Library: your quizzes saved to your teacher account, plus quizzes shared by other teachers.">
+<link href="assets/vendor/fonts-2.css" rel="stylesheet"/>
+<style>
+
+:root{--pur:#3D0BA6;--ink:#17142B;--teal:#19C3B1;--coral:#FF7A59;--sun:#FFC53D;--bg:#FFF8EE;--line:#F0E3CF}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--pur)}h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top img{height:40px}.top .sp{flex:1}.top a.nl{font-weight:600;text-decoration:none;font-size:15px}
+.create{background:var(--pur);color:#fff!important;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none}
+.create:focus-visible,.tab:focus-visible,.act:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:210px 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+nav.side{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.tab{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:0;background:transparent;font:600 16px Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.tab[aria-selected=true]{background:#fff;box-shadow:0 4px 14px rgba(61,11,166,.12);color:var(--pur)}
+.pin{background:linear-gradient(135deg,#3D0BA6,#6a2fd6);color:#fff;border-radius:22px;padding:22px;margin-bottom:18px}
+.pin h2{font-size:26px}.pin p{margin:6px 0 14px;opacity:.95}.pin .row{display:flex;gap:10px;flex-wrap:wrap}
+.pin input{flex:1;min-width:160px;border-radius:14px;border:0;padding:14px;font:700 18px Inter;text-align:center}
+.pin a.go{background:var(--sun);color:var(--ink);border-radius:14px;padding:14px 22px;font-weight:800;text-decoration:none}
+.pin small{display:block;margin-top:10px;opacity:.9}
+h2.sec{font-size:24px;margin:22px 0 4px}.sub{margin:0 0 14px;color:#5b5675}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 22px rgba(61,11,166,.06)}
+.card .art{height:70px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 28px Fraunces,serif;color:#fff}
+.card h3{font-size:18px;line-height:1.25}.meta{font-size:14px;color:#5b5675}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.act{border:1px solid var(--pur);background:#fff;color:var(--pur);border-radius:999px;padding:8px 14px;font:700 14px Inter;text-decoration:none;cursor:pointer}
+.act.p{background:var(--pur);color:#fff}
+.act[aria-pressed="true"]{background:var(--pur);color:#fff}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:22px;padding:26px;text-align:center}
+.note{font-size:14px;color:#5b5675;margin-top:22px}
+.panel[hidden]{display:none}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav.side{position:static;flex-direction:row;overflow-x:auto}.tab{white-space:nowrap}.top{flex-wrap:wrap;row-gap:8px}.top .sp{display:none}.grid{grid-template-columns:1fr}.pin .row{flex-direction:column}.pin input{min-width:0;width:100%;box-sizing:border-box}.pin a.go{text-align:center}}
+
+.wrap{display:block;max-width:1720px;margin:26px auto 70px;padding:0 clamp(14px,3vw,44px)}
+h1.pt{font-family:Fraunces,Georgia,serif;font-size:32px;margin:8px 0 4px}
+.sub{color:#6b6478;font-size:14px;margin:0 0 18px}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 3px 0 var(--line)}
+.btnP{display:inline-block;background:var(--pur);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.btnG{display:inline-block;background:#fff;color:var(--pur);border:2px solid var(--pur);border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.btnG[disabled]{opacity:.45;cursor:default}
+.chip{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;margin:0 6px 6px 0;cursor:pointer}
+.chipOn{display:inline-block;background:var(--pur);color:#fff;border:2px solid var(--pur);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin:0 6px 6px 0;cursor:pointer}
+.tag{display:inline-block;background:#FFF4E4;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600;margin:0 4px 4px 0;color:#5a4a2a}
+.inp{padding:11px 16px;border:2px solid var(--line);border-radius:999px;font-size:14px;background:#fff;font-family:inherit}
+.inpTxt{padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:14px;background:#fff;font-family:inherit;width:100%;box-sizing:border-box}
+.row{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.row .grow{flex:1;min-width:180px}
+.muted{color:#6b6478;font-size:13px}
+.qtitle{font-weight:800;font-size:16px}
+.status{margin:14px 0;font-size:14px}
+.status.err{color:#B3261E}
+.status.ok{color:#1B7F4C}
+.lab{font-size:12px;font-weight:700;color:#6b6478;display:block;margin:10px 0 4px}
+.draftBadge{display:inline-block;background:var(--sun);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;vertical-align:middle;margin-left:8px}
+.qview{margin-top:10px;border-top:2px solid var(--line);padding-top:12px}
+.qview li{margin-bottom:10px;font-size:14px;line-height:1.5}
+.empty{color:#6b6478;font-size:14px;padding:18px;text-align:center}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.layout{grid-template-columns:1fr}}
+.tnav{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 0 var(--line)}
+.tnav a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+.tnav a.on{background:#EFE6FF;color:var(--pur);font-weight:800}
+.tnav .cap{font-size:11px;font-weight:800;color:#9a8fb5;letter-spacing:.08em;margin:10px 4px 4px}
+.fchipRow{margin:2px 0 12px}
+.metaInp{width:90px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;font-size:12px;font-family:inherit;background:#fff}
+
+.secT{font-size:17px;margin:6px 0 10px}
+.foldRow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:14px;scrollbar-width:thin}
+.fold{min-width:158px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 3px 0 var(--line);font-family:inherit;text-align:left;transition:transform .12s ease,box-shadow .12s ease}
+.fold:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.fold.on{border-color:var(--pur);background:#F3EDFF;box-shadow:0 3px 0 #D9C8FF}
+.fold .fico{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex:none;box-shadow:inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 4px rgba(0,0,0,.18)}
+.fold .fname{font-weight:800;font-size:14px;line-height:1.2}
+.fold .fcount{font-size:12px;color:#6b6478}
+.fbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 0 16px}
+.fbarL,.fbarR{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.fgrp{display:flex;flex-direction:column;gap:4px}
+.fgrp .lab2{font-size:12px;font-weight:700;color:#6b6478}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.selP{padding:7px 14px;border:2px solid var(--line);border-radius:999px;background:#fff;font:600 13px Inter,sans-serif;color:var(--ink)}
+.vTog{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.vTog button{border:0;background:transparent;padding:7px 12px;font-size:15px;cursor:pointer;color:#6b6478}
+.vTog button.on{background:var(--pur);color:#fff}
+.rgrid{align-items:stretch;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:8px}
+.rgrid.list{grid-template-columns:1fr;gap:12px}
+.rcard{background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;transition:transform .12s ease,box-shadow .12s ease}
+.rcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+.rband{position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px 20px;color:#fff;min-height:74px}
+.rband .ico{font-size:40px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.rband .qc{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 1px 2px rgba(255,255,255,.35)}
+.rband .rsub{position:absolute;left:20px;bottom:8px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+.rbody{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;color:#fff}
+.tag.t2{background:#EDE4FF;color:var(--pur)}
+.tag.t3{background:#FFE9D6;color:#9A3412}
+.rbody h3{margin:0;font-size:19px;line-height:1.3}
+.rmeta{color:#6b6478;font-size:13px}
+.rcard .meta{margin:0 0 6px;font-size:13px;color:#6b6585}.ncnt{display:flex;flex-direction:column;gap:4px;margin:2px 0 4px}.ncnt .selP{margin-top:4px;width:100%}.ncnt .muted{font-size:12px}
+.ract{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btnJ{background:linear-gradient(180deg,#5B21D6,#3D0BA6);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:800 14px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 2px 2px rgba(255,255,255,.35),0 3px 0 #2A0A6E}
+.btnJ:hover{filter:brightness(1.08)}
+.btnJ:active{transform:translateY(2px);box-shadow:inset 0 2px 2px rgba(255,255,255,.35),0 1px 0 #2A0A6E}
+.btnJ:disabled{opacity:.6;cursor:default}
+.btnG2{background:#fff;color:var(--pur);border:2px solid #D9C8FF;border-radius:999px;padding:9px 16px;font:800 14px Inter,sans-serif;cursor:pointer}
+.btnG2:hover{background:#F3EDFF}
+.rgrid.list .rcard{flex-direction:row;align-items:stretch}
+.rgrid.list .rband{min-height:0;width:110px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.rgrid.list .rband .ico{font-size:30px}
+.rgrid.list .rband .rsub{position:static;margin-top:6px;font-size:10px}
+.rgrid.list .rband .qc{display:none}
+.rgrid.list .rbody{flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap}
+.rgrid.list .rbody h3{font-size:16px;flex:1;min-width:160px}
+.rgrid.list .tags{order:3}
+.rlinks{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}.lnkB{background:none;border:0;padding:2px 0;font:700 13px Inter,sans-serif;color:var(--pur);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.shp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shp .shb{text-align:center}.shb{white-space:nowrap;border:2px solid #D9C8FF;background:#fff;color:var(--pur);border-radius:999px;padding:6px 12px;font:700 12px Inter,sans-serif;text-decoration:none;cursor:pointer}.shb:hover{background:#F3EDFF}
+.layout>*,#listBox{min-width:0}
+.rprev{border-top:2px solid var(--line);padding:14px 18px;background:#FBF8FF}
+.rprev li{margin-bottom:12px;font-size:15px;line-height:1.5}
+.rprev .ok{color:#1B7F4C;font-weight:700}
+@media (max-width:640px){.fbar{flex-direction:column;align-items:stretch}.fbarL,.fbarR{justify-content:space-between}.rgrid{grid-template-columns:1fr}.rgrid.list .rcard{flex-direction:column}.rgrid.list .rband{width:auto;flex-direction:row}.rgrid.list .rband .rsub{margin-top:0;margin-left:10px}}
+.btnP:focus-visible,.btnG:focus-visible,.chip:focus-visible,.chipOn:focus-visible{outline:3px solid #FFB400;outline-offset:2px}
+.mdl{position:fixed;inset:0;background:rgba(23,20,43,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
+.mdlC{background:#fff;border-radius:22px;max-width:620px;width:100%;padding:20px 22px;box-shadow:0 18px 50px rgba(23,20,43,.3);max-height:88vh;overflow:auto;border:2px solid var(--line)}
+.mdlH{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mdlH h3{font-size:22px;margin:0}
+.mdlX{border:0;background:#F3EDFF;color:var(--pur);border-radius:999px;width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.mdlA{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mdl .rband{border-radius:14px}
+.rcard .rband,.rcard .rbody h3{cursor:pointer}
+.why{display:block;background:#EEF7FF;border:1px solid #BCDCF7;border-radius:8px;padding:6px 10px;margin-top:4px;font-size:13px;color:#17375E}
+</style>
+</head>
+<body>
+<header class="top"><a aria-label="BrainJoy home" href="index.html"><img alt="BrainJoy" src="brainjoy-logo.svg"/></a><span class="sp"></span><a class="nl" href="class-create.html">Create a class</a><a class="nl" href="teacher-studio.html">Teacher Studio</a><a class="nl" href="teacher-studio.html#live-games">Live games</a><a class="nl" href="shared-library.html">Shared quizzes</a><a class="nl" href="signup.html">Adult account</a><a class="create" href="bjcreate.html">Create</a></header>
+<main class="wrap" id="app"><p class="status">Loading…</p></main>
+<script src="quiz-store.js?v=220"></script>
+<script src="ready-made.js?v=2"></script>
+<script src="ready-made-2.js?v=2"></script>
+<script src="ready-made-3.js?v=2"></script>
+<script src="ready-made-4.js?v=2"></script>
+<script src="ready-made-5.js?v=2"></script>
+<script src="ready-made-6.js?v=3"></script>
+<script src="bj-session.js"></script>
+<script src="bj-code-card.js"></script>
+<script>
+(function(){
+"use strict";
+var app=document.getElementById("app");
+var stage=new URLSearchParams(location.search).get("stage")==="1";
+var SB=stage?"https://aeygevgojndyxeurqlvj.supabase.co":"https://kxqjyqohhjkggtqnwubd.supabase.co",KEY=stage?"sb_publishable_XLHToz1SfUIyLDMlQkXgJA_4YG9XajH":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4cWp5cW9oaGprZ2d0cW53dWJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyNjc5OTcsImV4cCI6MjA3NTg0Mzk5N30.5i3FOotMp470xJ3q5eyjxefg2crOEpXFxuW0M1DOCPo",TOKK=stage?"bj_tok_stage":"bj_tok";
+var TOK=null; try{TOK=localStorage.getItem(TOKK)||null}catch(e){}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function saveTok(t){try{t?localStorage.setItem(TOKK,t):localStorage.removeItem(TOKK)}catch(e){}}
+async function http(path,body,auth){var h={"apikey":KEY,"Content-Type":"application/json"};if(auth)h.Authorization="Bearer "+auth;var r=await fetch(SB+path,{method:"POST",headers:h,body:JSON.stringify(body||{})});var j=null;try{j=await r.json()}catch(e){}if(!r.ok){var m=(j&&(j.message||j.msg||j.error_description||j.error))||("Error "+r.status);throw new Error(m)}return j}
+function rpc(fn,args){return http("/rest/v1/rpc/"+fn,args||{},TOK)}
+
+
+
+var tab="ready", items=[], q="", sort="recent", fGrade="", fSubject="";
+function nQ(it){try{return (it.quiz&&it.quiz.questions&&it.quiz.questions.length)||0}catch(e){return 0}}
+function chipsFor(it){var h="";if(it.grade)h+='<span class="tag">'+esc(it.grade)+'</span>';if(it.subject)h+='<span class="tag">'+esc(it.subject)+'</span>';(it.tags||[]).forEach(function(t){h+='<span class="tag">'+esc(t)+'</span>'});return h}
+function shell(inner){
+  app.innerHTML='<div class="layout"><nav class="tnav" aria-label="Teacher areas">'
+  +'<a href="class-teacher.html">Dashboard</a>'
+  +'<a href="class-teacher.html#classes">My classes</a>'
+  +'<a href="assignments.html">Assignments</a>'
+  +'<div class="cap">LIBRARY</div>'
+  +'<a class="on" href="quiz-library.html">Quiz Library &amp; Assign</a>'
+  +'<a href="shared-library.html">Shared quizzes</a>'
+  +'<div class="cap">CREATE</div>'
+  +'<a href="teacher-studio.html">Teacher Studio</a></nav>'
+  +'<div><h1 class="pt">Quiz Library</h1><p class="sub">Your quizzes, saved to your teacher account. Shared quizzes from other teachers live here too.</p>'+inner+'</div></div>';
+}
+function signinView(msg){
+  shell('<div class="card" style="max-width:420px"><b style="font-size:16px">Teacher sign-in</b>'+
+    '<p class="muted">Quiz Library saves quizzes to your teacher account. Sign in to use it.</p>'+
+    '<label class="lab" for="em">EMAIL</label><input class="inpTxt" id="em" type="email" autocomplete="email">'+
+    '<label class="lab" for="pw">PASSWORD</label><input class="inpTxt" id="pw" type="password" autocomplete="current-password">'+
+    '<div style="margin-top:14px"><button class="btnP" id="inBtn">Sign in</button></div>'+
+    '<p class="status '+(msg?"err":"")+'" id="st">'+(msg||"")+'</p></div>');
+  document.getElementById("inBtn").onclick=async function(){
+    var st=document.getElementById("st");st.textContent="Signing in…";st.className="status";
+    try{var j=await http("/auth/v1/token?grant_type=password",{email:document.getElementById("em").value.trim(),password:document.getElementById("pw").value});
+      TOK=j.access_token;saveTok(TOK);loadMine();
+    }catch(e){st.textContent=e.message;st.className="status err"}
+  };
+}
+function headHtml(){
+  return '<div class="row"><input class="inp grow" id="q" type="search" maxlength="120" placeholder="Search quizzes…" value="'+esc(q)+'">'+
+    '<span id="tabReady"></span><span id="tabMine"></span><span id="tabLib"></span><span id="tabShared"></span>'+
+    '<a class="btnP" href="quiz-builder.html" style="text-decoration:none">+ New quiz</a></div>'+
+    '<div class="row" id="sortRow" style="margin-top:-4px"><span class="muted">Sort:</span><span id="sortR"></span><span id="sortT"></span></div>'+
+    '<div class="fchipRow" id="fchips"></div>';
+}
+function tabChips(){
+  function chip(id,label,on){var s=document.getElementById(id);s.innerHTML='<span class="'+(on?"chipOn":"chip")+'">'+label+'</span>';s.firstChild.onclick=function(){tab=id==="tabReady"?"ready":id==="tabMine"?"mine":id==="tabLib"?"lib":"shared";render()}}
+  chip("tabReady","Ready-made",tab==="ready");chip("tabMine","By me",tab==="mine");chip("tabLib","Library",tab==="lib");chip("tabShared","Shared with me",tab==="shared");
+  var sr=document.getElementById("sortR");sr.innerHTML='<span class="'+(sort==="recent"?"chipOn":"chip")+'">Recent</span>';sr.firstChild.onclick=function(){sort="recent";render()};
+  var st2=document.getElementById("sortT");st2.innerHTML='<span class="'+(sort==="title"?"chipOn":"chip")+'">Title A–Z</span>';st2.firstChild.onclick=function(){sort="title";render()};
+  document.getElementById("q").oninput=function(ev){q=ev.target.value;listRender()};
+}
+function render(){
+  var map={tabReady:tab==="ready",tabMine:tab==="mine",tabLib:tab==="lib",tabShared:tab==="shared"};
+  ["tabReady","tabMine","tabLib","tabShared"].forEach(function(id){var s=document.getElementById(id);if(s&&s.firstChild)s.firstChild.className=map[id]?"chipOn":"chip"});
+  var sr=document.getElementById("sortR");if(sr&&sr.firstChild)sr.firstChild.className=sort==="recent"?"chipOn":"chip";
+  var st2=document.getElementById("sortT");if(st2&&st2.firstChild)st2.firstChild.className=sort==="title"?"chipOn":"chip";
+  listRender();
+}
+function matchQ(it){
+  if(fGrade && it.grade!==fGrade)return false;
+  if(fSubject && it.subject!==fSubject)return false;
+  if(!q)return true;var s=(it.title+" "+(it.subject||"")+" "+(it.grade||"")).toLowerCase();return s.indexOf(q.toLowerCase())>=0}
+function renderChips(){
+  var box=document.getElementById("fchips");if(!box)return;
+  if(tab!=="mine"){box.innerHTML="";return}
+  var grades=[],subjects=[];
+  items.forEach(function(it){if(it.grade&&grades.indexOf(it.grade)<0)grades.push(it.grade);if(it.subject&&subjects.indexOf(it.subject)<0)subjects.push(it.subject)});
+  var h="";
+  grades.forEach(function(g){h+='<span class="'+(fGrade===g?"chipOn":"chip")+'" data-g="'+esc(g)+'">'+esc(g)+'</span>'});
+  subjects.forEach(function(u){h+='<span class="'+(fSubject===u?"chipOn":"chip")+'" data-s="'+esc(u)+'">'+esc(u)+'</span>'});
+  if(fGrade||fSubject)h+='<a href="#" id="clrF" style="font-size:12px;color:var(--pur);font-weight:700;margin-left:6px">Clear all</a>';
+  box.innerHTML=h;
+  box.querySelectorAll("[data-g]").forEach(function(c){c.onclick=function(){fGrade=fGrade===c.getAttribute("data-g")?"":c.getAttribute("data-g");renderChips();listRender()}});
+  box.querySelectorAll("[data-s]").forEach(function(c){c.onclick=function(){fSubject=fSubject===c.getAttribute("data-s")?"":c.getAttribute("data-s");renderChips();listRender()}});
+  var cf=document.getElementById("clrF");if(cf)cf.onclick=function(ev){ev.preventDefault();fGrade="";fSubject="";renderChips();listRender()};
+}
+function sortItems(a){a=a.slice();if(sort==="title")a.sort(function(x,y){return x.title.toLowerCase()<y.title.toLowerCase()?-1:1});return a}
+function mineRow(it){
+  var d=document.createElement("div");d.className="card";
+  d.innerHTML='<div class="row" style="margin:0"><div class="grow"><span class="qtitle">'+esc(it.title)+'</span>'+(it.status==="draft"?'<span class="draftBadge">DRAFT</span>':'')+
+    '<div class="muted" style="margin:3px 0">'+nQ(it)+' questions · saved '+new Date(it.updated_at).toLocaleDateString()+(it.based_on_label?' · based on '+esc(it.based_on_label):'')+'</div>'+
+    '<div>'+chipsFor(it)+'</div></div>'+
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btnG" data-v>View</button><button class="btnG" data-e>Edit</button>'+
+    (it.based_on?'<span class="muted" style="font-size:12px">Keeps the original creator\'s credit</span>':'<button class="btnG" data-p>Publish…</button>')+
+    '<button class="btnG" data-ac>Assign to class</button><button class="btnG" data-a>Quick code…</button></div></div>'+
+    '<div class="qview" hidden data-qview></div>'+
+    '<div class="qview" hidden data-edit></div>'+
+    '<div class="qview" hidden data-pub></div>'+
+    '<div class="qview" hidden data-asn></div>';
+  var qv=d.querySelector("[data-qview]"),ev=d.querySelector("[data-edit]"),pb=d.querySelector("[data-pub]");
+  d.querySelector("[data-v]").onclick=function(){
+    if(qv.hidden){var qs=(it.quiz&&it.quiz.questions)||[];var h='<ol style="margin:0;padding-left:20px">';
+      qs.forEach(function(qq){h+='<li><b>'+esc(qq.text||qq.q||"")+'</b>'+(qq.options?'<br><span class="muted">'+qq.options.map(esc).join(" · ")+'</span>':"")+'</li>'});
+      qv.innerHTML=h+"</ol>";qv.hidden=false;ev.hidden=true;pb.hidden=true;d.querySelector("[data-v]").textContent="Hide";
+    }else{qv.hidden=true;d.querySelector("[data-v]").textContent="View"}
+  };
+  d.querySelector("[data-e]").onclick=function(){
+    if(ev.hidden){
+      ev.innerHTML='<label class="lab">DESCRIPTION</label><textarea class="inpTxt" rows="3" data-d>'+esc(it.description||"")+'</textarea>'+
+        '<div style="display:flex;gap:8px;margin-top:10px"><button class="btnP" data-s>Save</button><button class="btnG" data-x>Cancel</button></div><p class="status" data-st></p>';
+      ev.hidden=false;qv.hidden=true;pb.hidden=true;
+      ev.querySelector("[data-x]").onclick=function(){ev.hidden=true};
+      ev.querySelector("[data-s]").onclick=async function(){
+        var st=ev.querySelector("[data-st]");st.className="status";st.textContent="Saving…";
+        try{
+          var upd=await rpc("bj_quiz_update",{p_id:it.id,p_title:it.title,p_quiz:it.quiz,p_description:ev.querySelector("[data-d]").value,p_grade:it.grade||"",p_subject:it.subject||"",p_tags:it.tags||[]});
+          it.description=upd.description;it.updated_at=upd.updated_at;
+          st.className="status ok";st.textContent="Saved.";
+        }catch(e){st.className="status err";st.textContent=e.message}
+      };
+    }else{ev.hidden=true}
+  };
+  d.querySelector("[data-ac]").onclick=function(){try{sessionStorage.setItem("bj_assign_draft",JSON.stringify({title:it.title,subject:it.subject||"",grade:it.grade||"",questions:(it.quiz&&it.quiz.questions)||[]}));location.href="assign.html"}catch(e){alert(e.message)}};
+  var abtn=d.querySelector("[data-a]"),an=d.querySelector("[data-asn]");
+  abtn.onclick=function(){
+    if(an.hidden){
+      an.innerHTML='<b style="font-size:14px">Assign to your class</b>'+
+        '<p class="muted" style="margin:6px 0">Creates a quick code for this quiz. Optional: name the class and set when the quiz opens and closes.</p>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">'+
+        '<div><label class="lab">CLASS (OPTIONAL)</label><select class="inpTxt" data-cls style="min-width:190px"><option value="">Just a code, no class</option></select></div>'+
+        '<div><label class="lab">OR A LABEL (OPTIONAL)</label><input class="inpTxt" data-cl maxlength="80" placeholder="e.g. Grade 4A" style="min-width:150px"></div>'+
+        '<div><label class="lab">OPENS (OPTIONAL)</label><input class="inpTxt" type="datetime-local" data-op></div>'+
+        '<div><label class="lab">CLOSES (OPTIONAL)</label><input class="inpTxt" type="datetime-local" data-cx></div>'+
+        '<button class="btnP" data-make>Create code</button></div>'+
+        '<div data-made></div><p class="status" data-st></p>'+
+        '<div data-existing style="margin-top:10px"></div>';
+      an.hidden=false;qv.hidden=true;ev.hidden=true;pb.hidden=true;
+      var st=an.querySelector("[data-st]"),made=an.querySelector("[data-made]"),ex=an.querySelector("[data-existing]");
+      function renderShares(list){
+        var mine2=(list||[]).filter(function(x){return x.quiz_id===it.id});
+        if(!mine2.length){ex.innerHTML="";return}
+        var h='<b style="font-size:13px">Codes for this quiz</b><div style="margin-top:6px;display:flex;flex-direction:column;gap:6px">';
+        mine2.forEach(function(x){
+          var win=(x.opens_at?new Date(x.opens_at).toLocaleString():"any time")+" → "+(x.closes_at?new Date(x.closes_at).toLocaleString():"no close");
+          h+='<div class="card" style="padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="codeBig">'+esc(x.code)+'</span>'+(x.class_label?'<span class="chip">'+esc(x.class_label)+'</span>':"")+'<span class="muted" style="font-size:12px">'+esc(win)+'</span>'+'<button class="btnG" data-cp="'+esc(x.code)+'" style="padding:6px 10px;font-size:12px">Copy code</button></div>';
+        });
+        ex.innerHTML=h+"</div>";
+        ex.querySelectorAll("[data-cp]").forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(b.getAttribute("data-cp"));b.textContent="Copied";setTimeout(function(){b.textContent="Copy code"},1200)}catch(e){}}});
+      }
+      rpc("bj_share_list",{}).then(renderShares).catch(function(){});
+      rpc("bj_class_list_v2",{}).then(function(cs){var sel=an.querySelector("[data-cls]");(cs||[]).forEach(function(c){var o=document.createElement("option");o.value=c.title;o.textContent=c.title+" (code "+c.join_code+")";sel.appendChild(o)})}).catch(function(){});
+      an.querySelector("[data-make]").onclick=async function(){
+        st.className="status";st.textContent="Creating…";
+        var op=an.querySelector("[data-op]").value,cx=an.querySelector("[data-cx]").value;
+        try{
+          var clv=an.querySelector("[data-cls]").value||an.querySelector("[data-cl]").value.trim();
+          var r=await rpc("bj_share_create",{p_quiz_id:it.id,p_class_label:clv,p_opens_at:op?new Date(op).toISOString():null,p_closes_at:cx?new Date(cx).toISOString():null});
+          st.className="status ok";st.textContent="Code created.";
+          made.innerHTML='<div class="card" style="padding:14px;margin-top:10px;background:#f2ffe9"><div data-qc></div><p class="muted" style="margin:8px 0 0;font-size:12px">Students will enter this code on the BrainJoy student page. That student play page ships with the game-mode batch, so a join link and QR code are not shown yet. Your code is saved and listed below.</p></div>';
+          bjCodeCard(made.querySelector("[data-qc]"),{code:r.code,link:""});
+          rpc("bj_share_list",{}).then(renderShares).catch(function(){});
+        }catch(e){st.className="status err";st.textContent=e.message}
+      };
+    }else{an.hidden=true}
+  };
+  var pbtn=d.querySelector("[data-p]");
+  if(pbtn)pbtn.onclick=function(){
+    if(pb.hidden){
+      pb.innerHTML='<b style="font-size:14px">Publish to the public library</b>'+
+        '<p class="muted" style="margin:6px 0">Anyone will be able to view, copy and edit this quiz for teaching, with credit to you. Free, not for resale. You can withdraw it any time from Shared quizzes. Private stays the default: nothing is public until you publish here.</p>'+
+        '<label class="lab">YOUR PUBLIC CREDIT NAME</label><input class="inpTxt" data-cr maxlength="60" placeholder="e.g. Ms. A">'+
+        '<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px;line-height:1.5"><input type="checkbox" data-c style="margin-top:3px"><span>I confirm this quiz is my own work or work I have permission to share, it contains no personal information about children, and BrainJoy may show it publicly under the credit name I chose until I withdraw it.</span></label>'+
+        '<div style="margin-top:12px"><button class="btnP" data-go disabled>Publish</button></div><p class="status" data-st></p>';
+      pb.hidden=false;qv.hidden=true;ev.hidden=true;
+      var cr=pb.querySelector("[data-cr]"),cb=pb.querySelector("[data-c]"),go=pb.querySelector("[data-go]"),st=pb.querySelector("[data-st]");
+      cb.onchange=function(){go.disabled=!cb.checked||!cr.value.trim()};
+      cr.oninput=function(){go.disabled=!cb.checked||!cr.value.trim()};
+      go.onclick=async function(){
+        var bad=(it.quiz.questions||[]).filter(function(x){return x.type!=="mcq"});
+        if(bad.length){st.className="status err";st.textContent="Publishing supports multiple-choice questions for now. This quiz also uses other question types, so it cannot be published yet.";return}
+        go.disabled=true;st.className="status";st.textContent="Publishing…";
+        try{
+          await rpc("bj_library_submit",{p_quiz:it.quiz.questions,p_title:it.title,p_creator_label:cr.value.trim(),p_consent_confirmed:true,p_description:it.description||"",p_subject:it.subject||"",p_grade:it.grade||"",p_resource_id:null,p_based_on:null});
+          st.className="status ok";st.textContent="Published. Anyone can now copy it with credit to "+cr.value.trim()+". Withdraw any time from Shared quizzes.";
+        }catch(e){st.className="status err";st.textContent=e.message;go.disabled=false}
+      };
+    }else{pb.hidden=true}
+  };
+  return d;
+}
+async function loadLibraryInto(box){
+  box.innerHTML='<p class="empty">Loading public library…</p>';
+  try{
+    var arr=await rpc("bj_library_list",{})||[];
+    if(!arr.length){box.innerHTML='<p class="empty">No shared quizzes yet. When teachers publish quizzes for everyone, they appear here.</p>';return}
+    box.innerHTML="";
+    arr.forEach(function(it){
+      var d=document.createElement("div");d.className="card";
+      d.innerHTML='<div class="row" style="margin:0"><div class="grow"><span class="qtitle">'+esc(it.title)+'</span>'+
+        '<div class="muted" style="margin:3px 0">'+(it.question_count||0)+' questions · Shared by '+esc(it.creator_label||"a teacher")+(it.origin_label?' · adapted from '+esc(it.origin_label):'')+'</div>'+
+        '<div>'+(it.grade?'<span class="tag">'+esc(it.grade)+'</span>':"")+(it.subject?'<span class="tag">'+esc(it.subject)+'</span>':"")+'</div></div>'+
+        '<div style="display:flex;gap:8px"><button class="btnG" data-v>Preview</button><button class="btnP" data-c>Clone</button></div></div>'+
+        '<div class="qview" hidden data-qview></div><p class="status" data-st style="margin:6px 0 0"></p>';
+      var qv=d.querySelector("[data-qview]"),st=d.querySelector("[data-st]");
+      d.querySelector("[data-v]").onclick=async function(){
+        if(qv.hidden){qv.innerHTML='<p class="muted">Loading questions…</p>';qv.hidden=false;
+          try{var full=await rpc("bj_library_get",{p_id:it.id});var qs=(full&&full.quiz)||[];var h='<ol style="margin:0;padding-left:20px">';
+            qs.forEach(function(qq){h+='<li><b>'+esc(qq.text||"")+'</b>'+(qq.options?'<br><span class="muted">'+qq.options.map(esc).join(" · ")+'</span>':"")+'</li>'});
+            qv.innerHTML=h+"</ol>";d.querySelector("[data-v]").textContent="Hide";
+          }catch(e){qv.innerHTML='<p class="status err">'+esc(e.message)+'</p>'}
+        }else{qv.hidden=true;d.querySelector("[data-v]").textContent="Preview"}
+      };
+      d.querySelector("[data-c]").onclick=async function(){
+        var b=d.querySelector("[data-c]");b.disabled=true;st.className="status";st.textContent="Copying to your library…";
+        try{
+          await rpc("bj_quiz_clone",{p_library_id:it.id});
+          st.className="status ok";st.textContent="Copied to your library as a private draft under By me, with credit to "+(it.creator_label||"the creator")+".";
+          items=await rpc("bj_quiz_list",{});
+        }catch(e){st.className="status err";st.textContent=e.message;b.disabled=false}
+      };
+      box.appendChild(d);
+    });
+  }catch(e){box.innerHTML='<p class="empty">The public library is not available on this test copy: '+esc(e.message)+'</p>'}
+}
+var CURR={"chem-atoms": ["Cambridge IGCSE Chemistry (0620)"], "chem-states": ["Cambridge IGCSE Chemistry (0620)"], "chem-bonding": ["Cambridge IGCSE Chemistry (0620)"], "chem-acids": ["Cambridge IGCSE Chemistry (0620)"], "chem-moles": ["Cambridge IGCSE Chemistry (0620)"], "chem-rates": ["Cambridge IGCSE Chemistry (0620)"], "bank-chem-atoms": ["Cambridge IGCSE Chemistry (0620)", "AP Chemistry"], "bank-chem-periodic": ["Cambridge IGCSE Chemistry (0620)", "AP Chemistry"], "bank-chem-bonding": ["Cambridge IGCSE Chemistry (0620)", "AP Chemistry"], "bank-chem-acids": ["Cambridge IGCSE Chemistry (0620)", "AP Chemistry"], "bank-chem-moles": ["Cambridge IGCSE Chemistry (0620)", "AP Chemistry"], "bank-chem-rates": ["Cambridge IGCSE Chemistry (0620)", "AP Chemistry"], "bank-chem-organic": ["Cambridge IGCSE Chemistry (0620)"], "bank-chem-redox": ["AP Chemistry"]},rCur="",rTopic="",rSub="",rGrade="",rLevel="",rSort="",rView="grid";
+var ICON={Chemistry:"🧪",Physics:"⚡",Biology:"🌱",Maths:"➕",English:"📖",Science:"🔬",ICT:"💻",Geography:"🌍",History:"🏛️","Social Studies":"🤝",Business:"💼",Economics:"📈"};
+var COL={Chemistry:"#6B2FD6",Physics:"#1F5FBF",Biology:"#157A55",Maths:"#C2410C",English:"#B4236B",Science:"#0E7490",ICT:"#0369A1",Geography:"#15803D",History:"#92400E","Social Studies":"#7C3AED",Business:"#B45309",Economics:"#BE123C"};
+var COL2={Chemistry:"#4C1D95",Physics:"#1E3A8A",Biology:"#065F46",Maths:"#7C2D12",English:"#831843",Science:"#164E63",ICT:"#0C4A6E",Geography:"#14532D",History:"#451A03","Social Studies":"#4C1D95",Business:"#78350F",Economics:"#881337"};
+function uniq(k){var a=[];(window.BJ_READY||[]).forEach(function(x){if(a.indexOf(x[k])<0)a.push(x[k])});return a}
+function bandBg(s){var c=COL[s]||"#3D0BA6",c2=COL2[s]||"#2A0A6E";
+  return "background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.38) 0 7%,transparent 8.5%),radial-gradient(circle at 64% 88%,rgba(255,255,255,.2) 0 11%,transparent 12%),radial-gradient(circle at 28% 112%,rgba(255,255,255,.15) 0 17%,transparent 18%),linear-gradient(135deg,"+c+","+c2+")"}
+function selOpts(vals,cur,all){var o='<option value="">'+all+'</option>';vals.forEach(function(v){o+='<option value="'+esc(v)+'"'+(cur===v?" selected":"")+'>'+esc(v)+'</option>'});return o}
+function nSelHtml(it){if(it.qs.length<=10)return "";var L=it.qs.length,o="";[5,10,15,20,25,30,40,50].forEach(function(k){if(k<L)o+='<option value="'+k+'"'+(k===10?" selected":"")+'>'+k+' random questions</option>'});o+='<option value="'+L+'">All '+L+' questions</option>';return '<div class="ncnt"><label class="lab2">How many questions?<select class="selP" data-n aria-label="Number of questions">'+o+'</select></label><span class="muted">A fresh random set each time.</span></div>'}
+function readyRender(box){
+  var list=window.BJ_READY||[];
+  var subs=uniq("subject");
+  var h='<h2 class="secT">My folders</h2><div class="foldRow" id="foldRow"></div>';
+  h+='<div class="fbar"><div class="fbarL">'+
+     '<div class="fgrp"><label class="lab2" for="rsSel">Subject</label><select id="rsSel" class="selP">'+selOpts(subs,rSub,"All subjects")+'</select></div>'+
+     '<div class="fgrp"><label class="lab2" for="rcSel">Curriculum</label><select id="rcSel" class="selP">'+selOpts(["Cambridge IGCSE Chemistry (0620)","AP Chemistry"],rCur,"All")+'</select>'+(rCur?'<span class="muted" style="font-size:12px;max-width:220px">Topic-area match only, not an official alignment. Untagged quizzes are hidden.</span>':'')+'</div>'+
+     (rSub?'<div class="fgrp"><label class="lab2" for="rtSel">Topic</label><select id="rtSel" class="selP">'+selOpts((function(){var a=[];list.forEach(function(x){if(x.subject===rSub&&x.topic&&a.indexOf(x.topic)<0)a.push(x.topic)});return a.sort()})(),rTopic,"All topics")+'</select></div>':'')+
+     '<div class="fgrp"><label class="lab2" for="rgSel">Grade</label><select id="rgSel" class="selP">'+selOpts((function(){var a=[];for(var i=1;i<=12;i++)a.push("Grade "+i);return a})(),rGrade,"All grades")+'</select></div>'+
+     '<div class="fgrp"><span class="lab2">Difficulty</span><div class="dchips" role="group" aria-label="Filter by difficulty">'+
+     ["Easy","Medium","Hard"].map(function(v){return '<button type="button" class="'+(rLevel===v?"chipOn":"chip")+'" data-fl="'+v+'" aria-pressed="'+(rLevel===v)+'">'+v+'</button>'}).join("")+'</div></div></div>'+
+     '<div class="fbarR"><div class="fgrp"><span class="lab2">Sort</span><div class="dchips" role="group" aria-label="Sort quizzes">'+
+     '<button type="button" class="'+(rSort?"chip":"chipOn")+'" data-sr="" aria-pressed="'+(!rSort)+'">Recent</button>'+
+     '<button type="button" class="'+(rSort==="az"?"chipOn":"chip")+'" data-sr="az" aria-pressed="'+(rSort==="az")+'">Title A-Z</button></div></div>'+
+     '<div class="fgrp"><span class="lab2">View</span><div class="vTog" role="group" aria-label="Change view">'+
+     '<button type="button" data-vw="grid" class="'+(rView==="grid"?"on":"")+'" title="Grid view" aria-label="Grid view">▦</button>'+
+     '<button type="button" data-vw="list" class="'+(rView==="list"?"on":"")+'" title="List view" aria-label="List view">☰</button></div></div></div></div>';
+  var arr=list.filter(function(x){
+    if(rSub&&x.subject!==rSub)return false;if(rTopic&&x.topic!==rTopic)return false;if(rCur&&(CURR[x.id]||[]).indexOf(rCur)<0)return false;if(rGrade&&x.grade!==rGrade)return false;if(rLevel&&x.level!==rLevel)return false;
+    if(!q)return true;return (x.title+" "+x.subject+" "+(x.topic||"")+" "+x.grade+" "+x.level).toLowerCase().indexOf(q.toLowerCase())>=0});
+  if(rSort==="az")arr=arr.slice().sort(function(a,b){return a.title<b.title?-1:a.title>b.title?1:0});else arr=arr.slice().sort(function(a,b){return (b.bank?1:0)-(a.bank?1:0)});
+  h+=arr.length?'<div class="rgrid'+(rView==="list"?" list":"")+'" id="rgrid"></div>':'<p class="empty">No ready-made quizzes match. Clear a filter or change the search.</p>';
+  box.innerHTML=h;
+  var fr=document.getElementById("foldRow");
+  subs.forEach(function(s){
+    var n=list.filter(function(x){return x.subject===s}).length;
+    var f=document.createElement("button");f.type="button";f.className="fold"+(rSub===s?" on":"");f.setAttribute("aria-pressed",rSub===s);
+    f.innerHTML='<span class="fico" style="'+bandBg(s)+'" aria-hidden="true">'+(ICON[s]||"📚")+'</span><span><span class="fname">'+esc(s)+'</span><br><span class="fcount">'+n+' quizzes</span></span>';
+    f.onclick=function(){rSub=rSub===s?"":s;readyRender(box)};
+    fr.appendChild(f)});
+  var ss=document.getElementById("rsSel");if(ss)ss.onchange=function(){rSub=ss.value;rTopic="";readyRender(box)};var cs=document.getElementById("rcSel");if(cs)cs.onchange=function(){rCur=cs.value;readyRender(box)};var ts=document.getElementById("rtSel");if(ts)ts.onchange=function(){rTopic=ts.value;readyRender(box)};
+  var gs=document.getElementById("rgSel");if(gs)gs.onchange=function(){rGrade=gs.value;readyRender(box)};
+  box.querySelectorAll("[data-fl]").forEach(function(b){b.onclick=function(){rLevel=rLevel===b.getAttribute("data-fl")?"":b.getAttribute("data-fl");readyRender(box)}});
+  box.querySelectorAll("[data-sr]").forEach(function(b){b.onclick=function(){rSort=b.getAttribute("data-sr");readyRender(box)}});
+  box.querySelectorAll("[data-vw]").forEach(function(b){b.onclick=function(){rView=b.getAttribute("data-vw");readyRender(box)}});
+  var grid=document.getElementById("rgrid");if(!grid)return;
+
+  function openRm(it,curN,pickSub,mapQ){
+    var ov=document.createElement("div");ov.className="mdl";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",it.title);
+    ov.innerHTML='<div class="mdlC"><div class="mdlH"><h3>'+esc(it.title)+'</h3><button type="button" class="mdlX" aria-label="Close">&times;</button></div>'+
+      '<div class="rband" style="'+bandBg(it.subject)+'"><span class="ico" aria-hidden="true">'+(ICON[it.subject]||"\ud83d\udcda")+'</span><span class="qc">'+it.qs.length+(it.bank?' in bank':' questions')+'</span><span class="rsub">'+esc(it.subject)+'</span></div>'+
+      '<div class="tags" style="margin-top:10px"><span class="tag" style="background:'+(COL[it.subject]||"#3D0BA6")+'">'+esc(it.subject)+'</span><span class="tag t2">'+esc(it.grade)+'</span><span class="tag t3">'+esc(it.level)+'</span></div>'+
+      '<div class="mdlA"><button type="button" class="btnJ" data-m-asg>Assign to class</button><button type="button" class="btnG2" data-m-cln>Clone to my quizzes</button><button type="button" class="lnkB" data-m-rev>Review (shows answers)</button></div>'+
+      (it.qs.length>10?'<p class="muted" style="font-size:12px;margin:8px 0 0">Assign and Clone use the number of questions chosen on the card.</p>':'')+
+      '<div class="rprev" hidden data-m-prev style="max-height:300px;overflow:auto;margin-top:12px"></div><p class="status" data-m-st role="status" style="margin:8px 0 0"></p></div>';
+    document.body.appendChild(ov);
+    function close(){ov.remove();document.removeEventListener("keydown",onKey)}
+    function onKey(e){if(e.key==="Escape")close()}
+    document.addEventListener("keydown",onKey);
+    ov.addEventListener("click",function(e){if(e.target===ov)close()});
+    ov.querySelector(".mdlX").onclick=close;
+    var mst=ov.querySelector("[data-m-st]"),mpv=ov.querySelector("[data-m-prev]");
+    ov.querySelector("[data-m-asg]").onclick=function(){try{sessionStorage.setItem("bj_assign_draft",JSON.stringify({title:it.title,subject:it.subject||"",grade:it.grade||"",questions:mapQ(curN()<it.qs.length?pickSub(curN()):it.qs)}));location.href="assign.html"}catch(e){mst.className="status err";mst.textContent=e.message}};
+    ov.querySelector("[data-m-cln]").onclick=async function(ev){var b=ev.currentTarget;b.disabled=true;mst.className="status";mst.textContent="Saving to your account\u2026";
+      var qz={title:it.title,questions:mapQ(curN()<it.qs.length?pickSub(curN()):it.qs)};
+      try{var full=JSON.parse(bjQuizStore.exportQuiz(bjQuizStore.validateQuiz(qz)));
+        await rpc("bj_quiz_create",{p_title:String(it.title||"Quiz").slice(0,160),p_quiz:full,p_grade:String(it.grade||"").slice(0,40),p_subject:String(it.subject||"").slice(0,60)});
+        mst.className="status ok";mst.textContent="Saved to your account (By me).";b.textContent="Saved";try{items=await rpc("bj_quiz_list",{})}catch(_){}
+      }catch(e){mst.className="status err";mst.textContent=e.message;b.disabled=false}};
+    ov.querySelector("[data-m-rev]").onclick=function(ev){var b=ev.currentTarget;
+      if(mpv.hidden){var o='<ol style="margin:0;padding-left:22px">';it.qs.forEach(function(x){o+='<li><b>'+esc(x.text)+'</b><br><span class="muted">'+x.options.map(function(t,i){return i===x.correct?'<span class="ok">'+esc(t)+' (correct)</span>':esc(t)}).join(" &middot; ")+'</span>'+(x.explain?'<br><span class="why">Why: '+esc(x.explain)+'</span>':'')+'</li>'});
+        mpv.innerHTML=o+'</ol>';mpv.hidden=false;b.textContent="Hide answers"}else{mpv.hidden=true;b.textContent="Review (shows answers)"}};
+  }
+  arr.forEach(function(it){
+    var d=document.createElement("article");d.className="rcard";
+    d.innerHTML='<div class="rband" style="'+bandBg(it.subject)+'"><span class="ico" aria-hidden="true">'+(ICON[it.subject]||"📚")+'</span><span class="qc">'+it.qs.length+(it.bank?' in bank':' questions')+'</span><span class="rsub">'+esc(it.subject)+'</span></div>'+
+      '<div class="rbody"><div class="tags"><span class="tag" style="background:'+(COL[it.subject]||"#3D0BA6")+'">'+esc(it.subject)+'</span><span class="tag t2">'+esc(it.grade)+'</span><span class="tag t3">'+esc(it.level)+'</span></div>'+
+      '<h3>'+esc(it.title)+'</h3>'+'<p class="meta" data-meta></p>'+nSelHtml(it)+
+      '<div class="ract"><button type="button" class="btnJ" data-add>Add to my quizzes</button><button type="button" class="btnG2" data-asg>Assign to class</button></div>'+
+      '<div class="rlinks"><button type="button" class="lnkB" data-pv aria-expanded="false">Teacher preview (shows answers)</button><button type="button" class="lnkB" data-sh aria-expanded="false">Share</button></div>'+
+      '<div class="shp" hidden data-shp></div>'+
+      '<p class="status" data-st style="margin:0" role="status"></p></div><div class="rprev" hidden data-prev></div>';
+    var pv=d.querySelector("[data-prev]"),st=d.querySelector("[data-st]");
+    d.querySelector("[data-pv]").onclick=function(ev){var b=ev.currentTarget;
+      if(pv.hidden){var o='<ol style="margin:0;padding-left:22px">';
+        it.qs.forEach(function(x){o+='<li><b>'+esc(x.text)+'</b><br><span class="muted">'+x.options.map(function(t,i){return i===x.correct?'<span class="ok">'+esc(t)+' (correct)</span>':esc(t)}).join(" &middot; ")+'</span>'+(x.explain?'<br><span class="why">Why: '+esc(x.explain)+'</span>':'')+'</li>'});
+        pv.innerHTML=o+'</ol>';pv.hidden=false;b.textContent="Hide answers";b.setAttribute("aria-expanded","true")}
+      else{pv.hidden=true;b.textContent="Teacher preview (shows answers)";b.setAttribute("aria-expanded","false")}};
+    var nSel=d.querySelector("[data-n]");function curN(){return nSel?parseInt(nSel.value,10):it.qs.length}
+    function pickSub(k){var a=it.qs.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,k)}
+    function mapQ(arr){return arr.map(function(x){var q2={type:"mcq",text:x.text,options:x.options.slice(),correct:x.correct};if(x.explain)q2.explain=x.explain;return q2})}
+    function quizObj(){return {title:it.title,questions:mapQ(it.qs)}}
+    var linkP=null;function getLink(){var k=curN();if(!linkP)linkP=bjQuizStore.encodeShare(bjQuizStore.validateQuiz(quizObj()));return linkP.then(function(t){var u=new URL("quiz-play.html",location.href);u.searchParams.set("mode","practice");if(k<it.qs.length)u.searchParams.set("n",String(k));u.hash="s="+t;return u.href})}
+    var shp=d.querySelector("[data-shp]");function setMeta(){var k=curN(),m=Math.max(1,Math.round(k*0.5)),u=it.updated?" \u00b7 Updated "+new Date(it.updated+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";d.querySelector("[data-meta]").textContent="About "+m+" min"+u}setMeta();if(nSel)nSel.onchange=function(){setMeta();shp.hidden=true;d.querySelector("[data-sh]").setAttribute("aria-expanded","false")};
+    d.querySelector("[data-sh]").onclick=async function(ev){var b=ev.currentTarget;
+      if(!shp.hidden){shp.hidden=true;b.setAttribute("aria-expanded","false");return}
+      try{var u=await getLink();var msg="Try this BrainJoy quiz: "+it.title;var e=encodeURIComponent;
+        shp.innerHTML='<a class="shb" target="_blank" rel="noopener" href="https://wa.me/?text='+e(msg+" "+u)+'">WhatsApp</a>'+
+          '<a class="shb" target="_blank" rel="noopener" href="https://classroom.google.com/share?url='+e(u)+'&title='+e(msg)+'">Google Classroom</a>'+
+          '<a class="shb" target="_blank" rel="noopener" href="https://teams.microsoft.com/share?href='+e(u)+'&msgText='+e(msg)+'">Teams</a>'+
+          '<button type="button" class="shb" data-cp>Copy link</button>';
+        shp.hidden=false;b.setAttribute("aria-expanded","true");
+        shp.querySelector("[data-cp]").onclick=async function(ev2){var c=ev2.currentTarget;try{await navigator.clipboard.writeText(u);c.textContent="Copied"}catch(_){window.prompt("Copy this link",u)}};
+      }catch(e){st.className="status err";st.textContent=e.message}};
+    d.querySelector("[data-asg]").onclick=function(){try{sessionStorage.setItem("bj_assign_draft",JSON.stringify({title:it.title,subject:it.subject||"",grade:it.grade||"",questions:mapQ(curN()<it.qs.length?pickSub(curN()):it.qs)}));location.href="assign.html"}catch(e){st.className="status err";st.textContent=e.message}};
+    d.querySelector(".rband").title="Open details";d.querySelector(".rband").onclick=function(){openRm(it,curN,pickSub,mapQ)};var h3t=d.querySelector("h3");h3t.onclick=function(){openRm(it,curN,pickSub,mapQ)};
+    d.querySelector("[data-add]").onclick=async function(ev){var b=ev.currentTarget;b.disabled=true;st.className="status";st.textContent="Saving to your account…";
+      var qz={title:it.title,questions:mapQ(curN()<it.qs.length?pickSub(curN()):it.qs)};
+      try{
+        var full=JSON.parse(bjQuizStore.exportQuiz(bjQuizStore.validateQuiz(qz)));
+        await rpc("bj_quiz_create",{p_title:String(it.title||"Quiz").slice(0,160),p_quiz:full,p_grade:String(it.grade||"").slice(0,40),p_subject:String(it.subject||"").slice(0,60)});
+        st.className="status ok";st.innerHTML="Saved to your account (By me). <a href=\"#\" class=\"lnkB\" data-go>Open By me</a>";
+        var go=st.querySelector("[data-go]");go.onclick=function(e2){e2.preventDefault();tab="mine";render();window.scrollTo({top:0,behavior:"smooth"})};
+        b.textContent="Saved";
+        try{items=await rpc("bj_quiz_list",{})}catch(_){}
+      }catch(e){
+        try{await bjQuizStore.saveQuiz(qz);st.className="status err";st.textContent="Could not save to your account ("+e.message+"). Saved in this browser instead, under \u201CQuizzes saved in this browser\u201D on the By me tab.";browserSection()}
+        catch(e2){st.className="status err";st.textContent=e2.message}
+        b.disabled=false}};
+    grid.appendChild(d)});
+}
+function listRender(){
+  var box=document.getElementById("listBox");if(!box)return;
+  if(tab==="ready"){readyRender(box);var fc=document.getElementById("fchips");if(fc)fc.innerHTML="";var srw=document.getElementById("sortRow");if(srw)srw.style.display="none";return}
+  var srw2=document.getElementById("sortRow");if(srw2)srw2.style.display=""
+  if(tab==="mine"){
+    var arr=sortItems(items.filter(matchQ));
+    box.innerHTML=arr.length?"":'<p class="empty">No quizzes in your account yet. Save one from the list below, or make a new quiz.</p>';
+    arr.forEach(function(it){box.appendChild(mineRow(it))});
+    renderChips();
+  }else if(tab==="lib"){loadLibraryInto(box)}
+  else{box.innerHTML='<p class="empty">Nothing shared with you yet. Sharing with other teachers arrives in step 3.</p>'}
+}
+async function browserSection(){
+  var sec=document.getElementById("browserBox");
+  try{
+    if(!window.bjQuizStore){sec.innerHTML='<p class="empty">Could not read this browser\'s quiz storage.</p>';return}
+    var qs=await bjQuizStore.listQuizzes();
+    if(!qs.length){sec.innerHTML='<p class="empty">No quizzes are saved in this browser.</p>';return}
+    sec.innerHTML="";
+    qs.forEach(function(qq){
+      var d=document.createElement("div");d.className="card";
+      d.innerHTML='<div class="row" style="margin:0"><div class="grow"><span class="qtitle">'+esc(qq.title)+'</span>'+
+        '<div class="muted" style="margin:3px 0">'+(qq.questions?qq.questions.length:0)+' questions · in this browser only</div></div>'+
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input class="metaInp" placeholder="Grade" maxlength="40"><input class="metaInp" placeholder="Subject" maxlength="60"><button class="btnG">Save to my library</button></div></div><p class="status" style="margin:6px 0 0"></p>';
+      var btn=d.querySelector("button"),msg=d.querySelector(".status");
+      btn.onclick=async function(){
+        btn.disabled=true;msg.className="status";msg.textContent="Saving to your account…";
+        try{
+          var full=JSON.parse(bjQuizStore.exportQuiz(qq));
+          var gi=d.querySelectorAll(".metaInp");
+          await rpc("bj_quiz_create",{p_title:String(full.title||qq.title||"Quiz").slice(0,160),p_quiz:full,p_grade:String((gi[0]&&gi[0].value)||qq.grade||"").slice(0,40),p_subject:String((gi[1]&&gi[1].value)||qq.subject||"").slice(0,60)});
+          msg.className="status ok";msg.textContent="Saved to your account. It now shows under By me.";
+          items=await rpc("bj_quiz_list",{});if(tab==="mine")listRender();
+        }catch(e){msg.className="status err";msg.textContent=e.message;btn.disabled=false}
+      };
+      sec.appendChild(d);
+    });
+  }catch(e){sec.innerHTML='<p class="empty">Could not read this browser\'s storage: '+esc(e.message)+'</p>'}
+}
+async function loadMine(){
+  shell(headHtml()+'<div id="listBox"><p class="empty">Loading your quizzes…</p></div>'+
+    '<h2 style="font-family:Fraunces,Georgia,serif;font-size:20px;margin:26px 0 8px">Quizzes saved in this browser</h2>'+
+    '<p class="muted" style="margin:0 0 10px">These live only on this device. Save any of them to your account to use them in the Quiz Library.</p><div id="browserBox"></div>'+
+    '<p class="status" id="topSt"></p>');
+  tabChips();
+  try{
+    items=await rpc("bj_quiz_list",{});
+  }catch(e){
+    if(/permission denied|JWT|token|login required/i.test(e.message)){saveTok(null);TOK=null;signinView("Please sign in again.");return}
+    document.getElementById("topSt").textContent=e.message;document.getElementById("topSt").className="status err";
+  }
+  listRender();
+  browserSection();
+}
+if(TOK){loadMine()}else{signinView("")}
+})();
+</script>
+</body>
+</html>

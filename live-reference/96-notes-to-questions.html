@@ -1,0 +1,89 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/notes-to-questions.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes to question drafts: rule-based helper | BrainJoy</title>
+<meta name="description" content="Paste your notes and get editable fill-in-the-blank question drafts, then copy or download the list. Rule-based, not AI. Check every question. Free, nothing is uploaded.">
+<link rel="canonical" href="https://brainjoy.site/notes-to-questions.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy"><meta property="og:title" content="Notes to question drafts | BrainJoy"><meta property="og:description" content="Turn pasted notes into editable question drafts. Rule-based, runs in your browser.">
+<meta property="og:url" content="https://brainjoy.site/notes-to-questions.html"><meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:18px}h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}h2{color:#4a1a7a;font-size:21px;margin:22px 0 6px}
+.badge{display:inline-block;background:#fff4e5;border:1px solid #d98b2b;color:#6b3f00;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.warn{background:#fff8ec;border:1px solid #f0d9a8;border-radius:8px;padding:10px 12px;margin:12px 0}
+textarea{width:100%;min-height:200px;font:inherit;padding:10px;border:1px solid #cdb9e6;border-radius:8px}
+button,.btn{font:inherit;padding:11px 18px;border-radius:9px;border:1px solid #7024b7;background:#7024b7;color:#fff;font-weight:700;cursor:pointer;margin:8px 8px 0 0;min-height:44px;text-decoration:none;display:inline-block}button.alt{background:#f6f0ff;color:#4a1a7a}
+#msg{margin-top:10px;padding:8px 10px;border-radius:8px;background:#f6f0ff;min-height:40px}
+.dq{border:1px solid #e3d6f2;border-radius:10px;background:#fff;padding:10px 12px;margin:12px 0}.dq.off{opacity:.55}
+.dq textarea{min-height:100px}.dq input[type=text]{width:100%;font:inherit;padding:8px;border:1px solid #cdb9e6;border-radius:8px;margin-top:4px}
+.opt{display:flex;gap:8px;align-items:center;margin-top:6px}.opt input[type=radio]{flex:0 0 auto}
+.tagq{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:#f0e6ff;color:#4a1a7a;margin-right:6px}.tagq.tf{background:#ffe9e9;color:#8a1c1c}
+.src{font-size:13px;color:#5d5670;margin-top:6px}
+.note{font-size:14px;color:#5d5670}label{font-weight:600}
+</style></head><body>
+<header><a href="bjcreate.html">&larr; Quiz creator</a><a href="resource-library.html">Library</a></header>
+<main>
+<h1>Notes to question drafts</h1>
+<p><span class="badge">Rule-based helper, not AI</span></p>
+<div class="warn"><b>Read this first.</b> This tool follows simple rules. It hides one key word or number in a sentence from your notes and shows the hidden word as the answer. It does not understand the topic. Many drafts will be poor, and some sentences are skipped. The answers may be unimportant words, or other words could also fit. These are <b>drafts to edit</b>, not reliable test questions. Check every question before you use it with students.</div>
+<h2>1. Paste your notes</h2>
+<label for="notes">Your notes (plain text, at least about 40 words, up to 6,000 characters)</label>
+<textarea id="notes" maxlength="6000" placeholder="Example: Photosynthesis happens in the chloroplasts of plant cells. Plants take in carbon dioxide and water. Light energy from the Sun is absorbed by chlorophyll. The process makes glucose and releases oxygen."></textarea>
+
+<button id="go" type="button">Make drafts</button><button id="ex" type="button" class="alt">Use example notes</button><button id="clr" type="button" class="alt">Clear</button>
+<div id="msg" role="status" aria-live="polite">Nothing is uploaded. Your notes stay in this browser tab.</div>
+<h2>2. Edit the drafts</h2>
+<p class="note">Tick the questions you want to keep. Change any text.</p>
+<div id="out"></div>
+<div id="actions" hidden><button id="dl" type="button">Download list (text file)</button><button id="cp" type="button" class="alt">Copy list</button></div>
+<div id="how" hidden><h2>3. Use them</h2><p>Copy or download the list and paste it into your own worksheet, slides or the <a href="bjcreate.html">quiz creator</a> (type each question and answer there yourself). Nothing is saved by this page.</p></div>
+<h2>What the tool does and does not do</h2>
+<ul><li>It picks sentences of 6 to 40 words and blanks one number, name or longer word.</li><li>It does not write wrong answers. Multiple choice needs wrong answers that make sense, and simple rules cannot judge that.</li><li>It cannot check facts. If your notes are wrong, the questions will be wrong.</li><li>Short, messy or list-style notes give few or no drafts.</li></ul>
+<p class="note">Nothing you paste is sent anywhere or saved. Reloading the page clears it.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var STOP=('the a an and or but if then than that this these those with from into onto over under about after before while when where which who whom whose what why how is are was were be been being am do does did have has had can could will would shall should may might must of in on at to for by as it its they them their there here not no yes also very more most some any each other such only just so we you your our he she his her i our us one two than because during between through using used use make makes made called known known').split(' ');
+var STOPSET={};STOP.forEach(function(w){STOPSET[w]=1});
+var EX='Photosynthesis happens in the chloroplasts of plant cells. Plants take in carbon dioxide through tiny pores called stomata. Light energy from the Sun is absorbed by a green pigment called chlorophyll. The process makes glucose and releases oxygen into the air. Respiration happens in the mitochondria of both plant and animal cells. Water moves from the soil into the roots by osmosis. Plants store spare glucose as starch in the leaves. About 21% of the air is oxygen and 78% is nitrogen and 1% is argon and other gases.';
+var drafts=[];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function sentences(t){var s=t.replace(/\r/g,'').replace(/([.!?])\s+/g,'$1\n').split(/\n+/).map(function(x){return x.replace(/\s+/g,' ').trim()}).filter(Boolean);var seen={},out=[];s.forEach(function(x){var w=x.split(' ').length;var k=x.toLowerCase();if(w>=6&&w<=40&&/[a-zA-Z]/.test(x)&&!seen[k]){seen[k]=1;out.push(x)}});return out}
+function cands(s){var out=[];var re=/\b\d+(?:[.,]\d+)?%?/g,m;while((m=re.exec(s))){out.push({t:m[0],k:'n',i:m.index})}
+var wre=/[A-Za-z][A-Za-z'-]{3,}/g;while((m=wre.exec(s))){var w=m[0],lw=w.toLowerCase();if(STOPSET[lw])continue;var cap=/^[A-Z]/.test(w)&&m.index>0;if(w.length>=6||cap)out.push({t:w,k:'w',i:m.index,cap:cap})}return out}
+function wc(w){w=w.toLowerCase();if(/ing$/.test(w))return'ing';if(/(ed)$/.test(w))return'ed';if(/ly$/.test(w))return'ly';if(/(tion|sion|ment|ity|ness|ism|ology)$/.test(w))return'abs';if(/[^s]s$/.test(w))return'pl';return'base'}
+function pick(cs){var n=cs.filter(function(c){return c.k==='n'});if(n.length)return n[0];var cl=cs.filter(function(c){return c.k==='w'});if(!cl.length)return null;cl.sort(function(a,b){return b.t.length-a.t.length});return cl[0]}
+function build(text,wantTF){var ss=sentences(text),res=[];
+ss.forEach(function(x){if(res.length>=20)return;var a=pick(cands(x));if(!a)return;
+var q=x.slice(0,a.i)+'_____'+x.slice(a.i+a.t.length);res.push({kind:'cloze',q:'Fill in the blank: '+q,ans:a.t,src:x,on:true})});
+return {res:res,ss:ss.length}}
+function render(){var o=$('out');o.innerHTML='';drafts.forEach(function(d,i){var box=document.createElement('div');box.className='dq'+(d.on?'':' off');
+var h=document.createElement('div');var ck=document.createElement('input');ck.type='checkbox';ck.checked=d.on;ck.id='k'+i;ck.setAttribute('aria-label','Keep question '+(i+1));ck.onchange=function(){d.on=ck.checked;box.className='dq'+(d.on?'':' off')};
+var lb=document.createElement('label');lb.htmlFor='k'+i;lb.textContent=' Keep question '+(i+1)+' ';var tg=document.createElement('span');tg.className='tagq';tg.textContent='Fill-in-the-blank draft';h.appendChild(ck);h.appendChild(lb);h.appendChild(tg);box.appendChild(h);
+var ta=document.createElement('textarea');ta.value=d.q;ta.setAttribute('aria-label','Question '+(i+1)+' text');ta.oninput=function(){d.q=ta.value};box.appendChild(ta);
+var t=document.createElement('input');t.type='text';t.value=d.ans;t.maxLength=120;t.setAttribute('aria-label','Answer for question '+(i+1));t.oninput=function(){d.ans=t.value};box.appendChild(t);
+var sc=document.createElement('div');sc.className='src';sc.textContent='From your notes: '+d.src;box.appendChild(sc);o.appendChild(box)});
+$('actions').hidden=!drafts.length;$('how').hidden=!drafts.length}
+function esc(s){s=String(s).replace(/\s+/g,' ').trim();if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csv(){var n=0,bad=[],lines=[];drafts.forEach(function(d,i){if(!d.on)return;var q=d.q.trim(),an=String(d.ans).trim();if(!q){bad.push('Question '+(i+1)+' has no text');return}if(!an){bad.push('Question '+(i+1)+' has no answer');return}n++;lines.push(n+'. '+q.replace(/\s+/g,' ')+'\n   Answer: '+an.replace(/\s+/g,' '))});return{text:lines.join('\n\n')+'\n',n:n,bad:bad}}
+function msg(t){$('msg').textContent=t}
+$('go').onclick=function(){var t=$('notes').value.trim();var words=t?t.split(/\s+/).length:0;drafts=[];render();
+if(words<40){msg('Too short: '+words+' words. Paste at least about 40 words, a few full sentences, so there is enough to work with.');return}
+if(t.length>6000){msg('Too long. Please paste 6,000 characters or fewer.');return}
+var b=build(t,false);drafts=b.res;render();
+if(!drafts.length)msg('No usable drafts. I found '+b.ss+' sentence(s) of 6 to 40 words, but could not pick a number or longer word to hide. Try longer notes with full sentences and specific key terms.');
+else msg('Made '+drafts.length+' draft question(s) from '+b.ss+' sentences. Read and edit each one, and untick any you do not want.')};
+$('ex').onclick=function(){$('notes').value=EX;msg('Example notes loaded. Press Make drafts.')};
+$('clr').onclick=function(){$('notes').value='';drafts=[];render();msg('Cleared.')};
+$('dl').onclick=function(){var c=csv();if(c.bad.length){msg('Fix first: '+c.bad.join('; ')+'.');return}if(!c.n){msg('No questions are ticked. Tick at least one.');return}
+var blob=new Blob([c.text],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='brainjoy-question-drafts.txt';document.body.appendChild(a);a.click();a.remove();msg('Downloaded '+c.n+' question(s). Copy them into your own worksheet or into the quiz creator by hand.')};
+$('cp').onclick=function(){var c=csv();if(c.bad.length){msg('Fix first: '+c.bad.join('; ')+'.');return}if(!c.n){msg('No questions are ticked. Tick at least one.');return}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c.text).then(function(){msg('Copied '+c.n+' question(s) as text.')},function(){msg('Copy was blocked by the browser. Use Download instead.')})}else msg('Copy is not available here. Use Download instead.')};
+window._n2q={build:build,csv:csv,drafts:function(){return drafts},setDrafts:function(d){drafts=d}};
+})();
+</script></body></html>
