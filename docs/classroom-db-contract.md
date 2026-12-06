@@ -145,12 +145,21 @@ Owner only. Removes the learner from the group; they stay in the class.
 ### 2.8 Teacher profile persistence
 
 `bj_teacher_profile_get()` -> jsonb `{ full_name, teaching }`
-Signed-in adult account only. Returns the caller's display name and teaching details object (`teaching` keys: `subjects, grades, curriculum, focus, homeTab, density`; all strings, any may be empty).
+Signed-in adult account only. Returns the caller's display name and teaching details object (`teaching` keys: `subjects, grades, curriculum, focus, homeTab, density, photoPath, timetablePath, timetableName, timetableType`; all strings, any may be empty).
 
 `bj_teacher_profile_save(p_full_name text, p_teaching jsonb)` -> jsonb `{ saved: true }`
 Signed-in adult account only. Upserts the caller's own row in `public.profiles`: display name (max 120 chars stored) and teaching details (max ~16 KB; keys outside the whitelist above are dropped). Creates the profile row if it does not exist yet.
 
 Notes: per-account access only; there is no way to read another teacher's profile. The portal keeps a browser-local copy for offline use and syncs on save and on sign-in (an empty server profile is migrated up from the browser once).
+
+### 2.9 Teacher media storage (photo + timetable)
+
+Private Supabase Storage bucket `teacher-media` (not public). Each signed-in teacher can read, write, update and delete only objects under their own path prefix `<their-auth-uid>/...` (owner-only RLS on `storage.objects`). Used by the portal for:
+
+- `avatar.jpg` - the resized teacher profile photo (<= 320 px JPEG). Path stored in `teaching.photoPath`.
+- `timetable` - the uploaded school timetable file (PDF/JPG/PNG/WebP, <= 1 MB). Path in `teaching.timetablePath`; original name/type in `timetableName`/`timetableType`.
+
+Access from the portal goes through `BJ_TEACHER_DB.storage.upload/download` (no direct URLs; the bucket is private, so objects never get public links). The portal also keeps a browser-local copy; on sign-in, missing local media is restored from the bucket. Removing the timetable clears the profile refs; the orphaned object is harmless.
 
 ## 3. Table reference (read-only context; do NOT query directly)
 
