@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard - BrainJoy</title>
+<link rel="icon" type="image/svg+xml" href="brainjoy-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#3D0BA6;--teal:#19C3B1;--coral:#FF7A59;--amber:#FFC53D;--cream:#FFF8EE;--ink:#17142B}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.btd-top{display:flex;align-items:center;gap:14px;padding:12px 22px;background:#fff;border-bottom:1px solid #eadcf8;flex-wrap:wrap}
+.btd-top img{height:34px}
+.btd-top .btd-brand{font-family:'Baloo 2',cursive;font-weight:800;font-size:18px;color:var(--purple)}
+.btd-top .btd-space{flex:1}
+.btd-top .btd-user{font-size:12.5px;color:#6b6290}
+.btd-top a.btd-home{font-size:12.5px;font-weight:600;color:var(--purple);text-decoration:none;border:1.5px solid var(--purple);border-radius:999px;padding:6px 14px}
+.btd-top a.btd-home:hover{background:var(--purple);color:#fff}
+.btd-wrap{max-width:1180px;margin:0 auto;padding:22px}
+.btd-banner{display:flex;align-items:center;gap:22px;background:linear-gradient(110deg,#3D0BA6,#5b2bd6 60%,#7a48ee);color:#fff;border-radius:22px;padding:30px 34px;margin-bottom:18px;flex-wrap:wrap}
+.btd-banner h1{font-family:'Baloo 2',cursive;font-size:32px;font-weight:800;line-height:1.1}
+.btd-banner p{margin-top:6px;font-size:13.5px;color:#e3d8ff;max-width:560px}
+.btd-banner-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btd-btn{border:none;border-radius:999px;padding:11px 20px;font-family:Poppins,sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btd-btn-amber{background:var(--amber);color:var(--ink)}
+.btd-btn-amber:hover{filter:brightness(1.05)}
+.btd-btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+.btd-btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btd-brain{margin-left:auto;flex:none;width:112px;height:112px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.btd-brain img{width:86px;height:86px;object-fit:contain}
+.btd-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:start}
+.btd-col{display:flex;flex-direction:column;gap:14px}
+.btd-chart-row{display:flex;gap:14px;align-items:flex-end;padding:6px 4px 2px;min-height:130px}
+.btd-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.btd-bar .btd-bar-val{font-size:11px;font-weight:600;color:#6b6290}
+.btd-bar .btd-bar-rect{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:var(--purple)}
+.btd-bar:nth-child(even) .btd-bar-rect{background:var(--amber)}
+.btd-bar .btd-bar-lab{font-size:10.5px;color:#8b84ad;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btd-mini{display:flex;gap:8px;align-items:flex-end;height:64px;margin-top:8px}
+.btd-mini span{flex:1;border-radius:6px 6px 2px 2px;background:var(--teal);min-height:6px}
+.btd-foot{margin:26px 0 10px;text-align:center;font-size:12px;color:#8b84ad}
+.btd-signin{max-width:520px;margin:60px auto;background:#fff;border:1px solid #eadcf8;border-radius:18px;padding:34px;text-align:center}
+.btd-signin h2{font-family:'Baloo 2',cursive;color:var(--purple);margin-bottom:10px}
+.btd-signin p{font-size:13.5px;color:#6b6290;margin-bottom:18px}
+.btd-signin a{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;border-radius:999px;padding:11px 24px;font-weight:700;font-size:13.5px}
+@media(max-width:860px){.btd-grid{grid-template-columns:1fr}.btd-brain{margin-left:0}}
+
+.btd-unused-welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:23px 25px;margin-bottom:13px;border:1px solid #eadcf8;border-radius:18px;background:linear-gradient(115deg,#f3e5f5,#fff0f6 58%,#fff8e5)}
+.bth-dash-welcome small{font-size:10px;font-weight:900;letter-spacing:.12em;color:#7027c5}
+.bth-dash-welcome h2{margin:6px 0;color:#4d168f;font-size:clamp(23px,3vw,32px)}
+.bth-dash-welcome p{margin:0;color:#766b88;font-size:11px}
+.bth-dash-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+.bth-dash-stat{padding:15px}
+.bth-dash-stathead{display:flex;align-items:center;gap:8px;color:#766b88}
+.bth-dash-stathead span{font-size:19px}
+.bth-dash-stathead small{font-size:10px;font-weight:750}
+.bth-dash-stat>strong{display:block;font-size:27px;color:#4d168f;margin:8px 0 1px}
+.bth-dash-stat>p{font-size:9px;color:#766b88;margin:0;line-height:1.4}
+.bth-dash-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bth-dash-card{min-width:0}
+.bth-dash-cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.bth-dash-cardhead h3{margin:0 0 4px}
+.bth-dash-cardhead p{margin:0 0 10px;font-size:9px;color:#766b88;line-height:1.45}
+.bth-dash-cardhead .bth-btn{margin-top:0;white-space:nowrap}
+.bth-dash-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #f0e9f7}
+.bth-dash-row:first-of-type{border-top:0}
+.bth-dash-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f6effb;flex:none}
+.bth-dash-row>div{min-width:0}
+.bth-dash-row b{display:block;font-size:10px;color:#4d168f;overflow-wrap:anywhere}
+.bth-dash-row small{display:block;margin-top:3px;font-size:9px;color:#766b88;line-height:1.4}
+.bth-dash-average{font-size:26px;font-weight:850;color:#7027c5;margin:2px 0 8px}
+.bth-dash-average small{font-size:9px;font-weight:600;color:#766b88;margin-left:7px}
+.bth-dash-activity{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0e9f7;font-size:10px;color:#625d76}
+.bth-dash-activity b{color:#4d168f}
+.bth-dash-upload{padding:12px;border:1px solid #eadcf8;border-radius:12px;background:#fdfaff}
+.bth-dash-upload b,.bth-dash-upload small{display:block}
+.bth-dash-upload b{font-size:11px;color:#4d168f}
+.bth-dash-upload small,.bth-dash-upload p{font-size:9px;color:#766b88;line-height:1.5}
+.bth-dash-tools{margin-top:12px}
+.bth-dash-tools>p{font-size:10px;color:#766b88;margin:4px 0 12px}
+.bth-dash-quickgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bth-dash-quick{display:grid;grid-template-columns:34px 1fr;column-gap:9px;align-items:center;text-align:left;padding:12px;border:1px solid #eadcf8;border-radius:12px;background:#fff;color:#4d168f;cursor:pointer}
+.bth-dash-quick:hover{background:#fdfaff;border-color:#d8c4f1}
+.bth-dash-quick span{grid-row:span 2;font-size:22px}
+.bth-dash-quick b{font-size:10px}
+.bth-dash-quick small{font-size:8px;color:#766b88;line-height:1.4}
+.bth-dash-foot{font-size:9px;color:#766b88;line-height:1.55;margin:12px 2px}
+@media(max-width:850px){.bth-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bth-dash-quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.btd-unused-welcome{align-items:flex-start;flex-direction:column;padding:17px}.bth-dash-layout{grid-template-columns:1fr}.bth-dash-quickgrid{grid-template-columns:1fr 1fr}}
+
+.bth-dash{padding:0}
+</style>
+</head>
+<body>
+<header class="btd-top">
+  <img src="brainjoy-logo.svg" alt="BrainJoy">
+  <span class="btd-brand">Teacher Dashboard</span>
+  <span class="btd-space"></span>
+  <span class="btd-user" id="btd-user"></span>
+  <a class="btd-home" href="teacher-portal-home.html">Teacher home</a>
+</header>
+<main class="btd-wrap" id="btd-main">
+  <section class="btd-banner">
+    <div>
+      <h1 id="btd-greeting">Good day</h1>
+      <p>Your teaching dashboard: today's timetable, active classes, assignments and student performance in one calm space.</p>
+      <div class="btd-banner-actions">
+        <a class="btd-btn btd-btn-amber" href="teacher-portal-home.html">Plan a lesson</a>
+        <button class="btd-btn btd-btn-ghost" id="btd-refresh" type="button">Refresh dashboard</button>
+      </div>
+    </div>
+    <div class="btd-brain"><img src="brainjoy-character.svg" alt=""></div>
+  </section>
+  <div class="bth-dash" id="btd-dash"></div>
+  <div class="btd-foot">BrainJoy Teacher Dashboard</div>
+</main>
+<script src="assets/vendor/supabase-2.45.4.min.js"></script>
+<script src="platform/app/config.js"></script>
+<script>
+(function(){
+'use strict';
+const $=(s,el)=> (el||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const K='brainjoy.teacher.hub.v1';
+let d={};
+try{d=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){d={}}
+const lessons=d.lessons||[],classesLocal=d.classes||[],timetable=d.timetable||[];
+const dashEl=$('#btd-dash');
+let remoteDashboard={classes:[],assignments:[],results:[]};
+function db(){
+  if(!window.supabase||!window.BRAINJOY_CONFIG||!window.BRAINJOY_CONFIG.url)return null;
+  if(!window.__btdb)window.__btdb=window.supabase.createClient(window.BRAINJOY_CONFIG.url,window.BRAINJOY_CONFIG.anonKey);
+  return window.__btdb;
+}
+function session(){const c=db();return c?c.__session||null:null}
+function cls(c,extra){return c+(extra?' '+extra:'')}
+function dashCard(k,t,meta,inner,wide){
+  return '<article class="'+cls('bth-card bth-dash-card',k==='wide'?'bth-dash-wide':'')+'">'
+    +'<div class="bth-card-head"><div><h4>'+esc(t)+'</h4><p>'+esc(meta)+'</p></div></div>'
+    +'<div class="bth-dash-list">'+inner+'</div></article>';
+}
+function dashRow(t,m,status,extra){
+  return '<div class="'+cls('bth-dash-row',extra||'')+'"><div class="bth-dash-copy"><strong>'+esc(t)+'</strong><p>'+esc(m)+'</p></div>'
+    +(status?'<span class="'+cls('bth-dash-chip',status.tone)+'">'+esc(status.label)+'</span>':'')+'</div>';
+}
+function dashEmpty(t,m){return '<div class="bth-dash-empty"><strong>'+esc(t)+'</strong><p>'+esc(m)+'</p></div>'}
+function perfTone(pct){return pct>=80?'good':pct>=50?'warn':'bad'}
+function classAccent(i){return ['purple','teal','coral','amber'][i%4]}
+function statusForEntry(e){
+  const now=new Date();const hm=n=>{const p=String(n||'').split(':');return p.length>=2?(+p[0])*60+(+p[1]):null};
+  const s=hm(e.start),en=hm(e.end),cur=now.getHours()*60+now.getMinutes();
+  if(s!=null&&en!=null){if(cur>=s&&cur<=en)return{label:'Now',tone:'good'};if(cur>en)return{label:'Done',tone:''};if(s-cur<=45&&s>cur)return{label:'Next',tone:'warn'}}
+  return null;
+}
+function render(){
+  const now=new Date();
+  const hour=now.getHours();
+  const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  const profName=(d.profile&&d.profile.name)||'';
+  const first=profName?profName.split(' ')[0]:'teacher';
+  $('#btd-greeting').textContent=greet+', '+first;
+  const dueSoon=(remoteDashboard.assignments||[]).filter(x=>x.due&&new Date(x.due).getTime()<=now.getTime()+3*864e5);
+  const openAssign=(remoteDashboard.assignments||[]).filter(x=>x.status!=='closed');
+  const scored=(remoteDashboard.results||[]).filter(x=>x.score!=null&&x.total);
+  const avg=scored.length?Math.round(scored.reduce((s,x)=>s+(+x.score||0)/(+x.total||1),0)/scored.length*100):null;
+  const day=now.toLocaleDateString('en-US',{weekday:'long'});
+  const todayRows=timetable.filter(x=>x.day===day);
+  const upcoming=lessons.slice(0,3);
+  const latestResults=(remoteDashboard.results||[]).slice(0,3);
+  const activeClasses=(remoteDashboard.classes||[]).filter(c=>!c.archived_at&&!c.archived);
+  const ttInner=todayRows.length
+    ?todayRows.map(e=>dashRow((e.start?e.start+' ':'')+(e.title||'Lesson'),[e.start,e.end].filter(Boolean).join(' - ')+(e.room?' · '+e.room:''),statusForEntry(e))).join('')
+    :dashEmpty('Nothing scheduled today','Timetable entries you save in Teacher home appear here for today.');
+  const notifInner=dueSoon.length
+    ?dueSoon.slice(0,4).map(x=>dashRow(x.title||'Assignment','Due '+x.due,{label:'Due soon',tone:'warn'})).join('')
+    :dashEmpty('No urgent deadlines','Assignments due in the next three days appear here.');
+  const lessonsInner=upcoming.length
+    ?upcoming.map(l=>dashRow(l.title||'Untitled lesson',l.meta||'Lesson plan',{label:'Plan',tone:''})).join('')
+    :dashEmpty('No lesson plans yet','Plans you build in Teacher home appear here.');
+  const tools=[['Assignments','Create and track class work','teacher-portal-home.html'],['Groups','Group learners for activities','teacher-portal-home.html'],['Reports','Export class and review reports','teacher-portal-home.html'],['Communities','Join teacher communities','teacher-portal-home.html']];
+  const toolsInner='<div class="bth-dash-tools">'+tools.map(t=>'<a class="bth-dash-tool" href="'+t[2]+'"><strong>'+esc(t[0])+'</strong><span>'+esc(t[1])+'</span></a>').join('')+'</div>';
+  const classesInner=activeClasses.length
+    ?activeClasses.slice(0,6).map((c,i)=>dashRow(c.title||'Class',[c.subject,c.grade].filter(Boolean).join(' · ')||'Class',{label:'Active',tone:'good'},'bth-dash-class-'+classAccent(i))).join('')
+    :dashEmpty('No active classes yet','Create a class in Teacher home to see it here.');
+  const pendInner=openAssign.length
+    ?openAssign.slice(0,4).map(x=>dashRow(x.title||'Assignment','Due '+(x.due||'not set'),{label:'Open',tone:'warn'})).join('')
+    :dashEmpty('No pending assignments','Assignments you create appear here while open.');
+  const subsInner=latestResults.length
+    ?latestResults.map(x=>{const pct=x.total?Math.round((+x.score||0)/(+x.total||1)*100):null;return dashRow((x.nickname||'Learner')+' · '+(x.assignment_title||'Assignment'),x.score+'/'+x.total+(x.submitted_at?' · submitted '+x.submitted_at:''),pct==null?null:{label:pct+'%',tone:perfTone(pct)})}).join('')
+    :dashEmpty('No submissions yet','Student work appears here as soon as learners submit it.');
+  const chartRows=scored.slice(0,8).reverse();
+  const chartInner=chartRows.length
+    ?'<div class="btd-chart-row">'+chartRows.map((x,i)=>{const pct=Math.max(4,Math.round((+x.score||0)/(+x.total||1)*100));return '<div class="btd-bar" title="'+esc((x.nickname||'Learner')+' - '+(x.assignment_title||'Assignment')+': '+pct+'%')+'"><span class="btd-bar-val">'+pct+'%</span><div class="btd-bar-rect" style="height:'+Math.round(pct*1.1)+'px"></div><span class="btd-bar-lab">'+esc((x.nickname||'Learner').slice(0,8))+'</span></div>'}).join('')+'</div>'
+    :dashEmpty('No scored work yet','The performance chart appears when BrainJoy has scored submissions.');
+  const act=[['Lesson plans',lessons.length],['Classes',activeClasses.length],['Open assignments',openAssign.length],['Submissions',(remoteDashboard.results||[]).length],['Resources',(d.resources||[]).length]];
+  const maxAct=Math.max(1,...act.map(a=>a[1]));
+  const actInner=act.map(a=>dashRow(a[0],a[1]+' total',{label:String(a[1]),tone:'good'})).join('')
+    +'<div class="btd-mini">'+act.map(a=>'<span style="height:'+Math.max(8,Math.round(a[1]/maxAct*64))+'px" title="'+esc(a[0]+': '+a[1])+'"></span>').join('')+'</div>';
+  dashEl.innerHTML=
+    '<div class="btd-grid"><div class="btd-col">'
+    +dashCard('timetable',"Today's timetable",day+(avg==null?'':' · class average '+avg+'%'),ttInner)
+    +dashCard('lessons','Upcoming lessons','Newest lesson plans',lessonsInner)
+    +dashCard('classes','Active classes','From your BrainJoy classes',classesInner)
+    +dashCard('wide','Recent student performance','Latest scored submissions, percent correct',chartInner)
+    +'</div><div class="btd-col">'
+    +dashCard('notices','Notifications','Due in the next three days',notifInner)
+    +dashCard('tools','Quick-access tools','Open Teacher home tools',toolsInner)
+    +dashCard('assignments','Pending assignments','Open across your classes',pendInner)
+    +dashCard('submissions','Student submissions','Latest work received',subsInner)
+    +dashCard('activity','Teaching activity','Live totals across your space',actInner)
+    +'</div></div>';
+}
+async function loadDashboard(){
+  const c=db();
+  if(!c)return;
+  try{
+    const {data,error}=await c.auth.getSession?await c.auth.getSession():{data:null};
+    const sess=data&&data.session;
+    if(!sess){renderSignedOut();return}
+    $('#btd-user').textContent=sess.user.email||'';
+    const r=await c.rpc('bj_dashboard');
+    if(r.error)throw r.error;
+    remoteDashboard=r.data||{classes:[],assignments:[],results:[]};
+    render();
+  }catch(err){
+    dashEl.innerHTML=dashEmpty('Dashboard unavailable',(err&&err.message)||'Could not load dashboard data.');
+  }
+}
+function renderSignedOut(){
+  $('#btd-main').innerHTML='<div class="btd-signin"><h2>Sign in to BrainJoy</h2><p>The teacher dashboard shows your live classes, assignments and submissions, so it needs your BrainJoy teacher account.</p><a href="teacher-portal-home.html">Open Teacher home and sign in</a></div>';
+}
+$('#btd-refresh').addEventListener('click',function(){loadDashboard()});
+loadDashboard();
+})();
+</script>
+</body>
+</html>
