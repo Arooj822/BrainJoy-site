@@ -161,6 +161,36 @@ Private Supabase Storage bucket `teacher-media` (not public). Each signed-in tea
 
 Access from the portal goes through `BJ_TEACHER_DB.storage.upload/download` (no direct URLs; the bucket is private, so objects never get public links). The portal also keeps a browser-local copy; on sign-in, missing local media is restored from the bucket. Removing the timetable clears the profile refs; the orphaned object is harmless.
 
+## 2.10 Teacher Communities (LIVE)
+
+Communities let teachers discover each other and talk by subject, grade and curriculum. Five tables (all in `brainjoy`, RLS enabled, NO direct client access - everything goes through the functions below, exactly like `bj_group_*`):
+
+- `communities`: `id, name, summary, subject, grades, curriculum, visibility ('public'|'private'), created_by, archived_at, created_at`
+- `community_members`: `community_id, user_id, role ('admin'|'member'), status ('active'|'pending'|'invited'), display_name, requested_at, joined_at`
+- `community_invitations`: `id, community_id, invited_user_id, invited_email, invited_by, status ('pending'|'accepted'|'declined'|'revoked'), created_at`
+- `community_posts`: `id, community_id, author_id, body text (max 4000), removed_at, created_at`
+- `community_reports`: `id, post_id, reporter_id, reason, created_at`
+
+Who can do what (enforced inside the functions):
+
+- Only BrainJoy admins (a row in `brainjoy.admins`) create, edit, archive, restore or delete communities, approve/deny join requests, invite by email, and see the report inbox. Community creators are added as community `admin` members automatically.
+- Any signed-in teacher sees public communities in discovery and can join them instantly. Joining a private community creates a `pending` request an admin approves or denies; an outstanding invitation turns a join into instant acceptance.
+- Members can leave at any time, read and write posts in communities they belong to, and report posts. Private community posts, members and details are visible to active members only.
+- A post author can remove their own post; BrainJoy admins can remove any post. Reports go to the admin inbox.
+- Privacy: no teacher directory exists. Members see only `display_name` + `role` of fellow members. Emails are never returned; invitation by email is resolved server-side.
+
+Functions (all `public.bj_community_*`, authenticated role only):
+
+- `bj_community_list()` -> `{mine[], discover[], invitations[], is_admin}`; each community row: `id, name, summary, subject, grades, curriculum, visibility, archived, member_count, membership_status (active|pending|invited|null), my_role`
+- `bj_community_suggested()` -> public communities the caller has not joined, ranked by overlap with the caller's profile subjects/curriculum/grades (same shape as list rows)
+- `bj_community_join(p_community_id)` -> `{status: 'active'|'pending'}`; `bj_community_leave(p_community_id)`; `bj_community_respond_invite(p_community_id, p_accept bool)`
+- `bj_community_members(p_community_id)` -> `user_id, display_name, role, joined_at` (active members; callers must be active members or BrainJoy admins)
+- `bj_community_posts(p_community_id)` -> `id, body, created_at, author_display_name, is_mine, reported_by_me`, newest first, removed posts excluded
+- `bj_community_post_add(p_community_id, p_body)`; `bj_community_post_remove(p_post_id)`; `bj_community_post_report(p_post_id, p_reason)`; `bj_community_reports()` (admin inbox: post excerpt, community name, reporter display name, reason, date)
+- Admin: `bj_community_create(p_name, p_summary, p_subject, p_grades, p_curriculum, p_visibility)`, `bj_community_update(...same + p_community_id)`, `bj_community_archive(p_community_id, p_unarchive bool)`, `bj_community_delete(p_community_id)`, `bj_community_pending(p_community_id)`, `bj_community_approve(p_community_id, p_user_id)`, `bj_community_deny(p_community_id, p_user_id)`, `bj_community_invite(p_community_id, p_email)` -> `{outcome: 'added'|'invited'|'already_member'}`
+
+Portal wiring: every `bj_community_*` name is allowlisted in `BJ_TEACHER_DB.rpc`. New community functions must be added to that allowlist AND to this section before portal code calls them.
+
 ## 3. Table reference (read-only context; do NOT query directly)
 
 - `brainjoy.classes`: `id uuid, owner_id uuid, title text, join_code text, created_at timestamptz, subject text, grade text, standards text[], start_date date, end_date date, tags text[], picture text, archived_at timestamptz` (null = active; set = archived, hidden from active lists)
@@ -168,6 +198,7 @@ Access from the portal goes through `BJ_TEACHER_DB.storage.upload/download` (no 
 - `brainjoy.assignments`: `id uuid, class_id uuid, title text, questions jsonb, created_at timestamptz, closed boolean, open_at timestamptz, due_at timestamptz`
 - `brainjoy.attempts`: `assignment_id uuid, student_id uuid, answers jsonb, score int, total int, submitted_at timestamptz` (one row per student per assignment)
 - `public.profiles`: `id uuid, email text, full_name text, avatar_url text, role text, created_at timestamptz, teaching jsonb` (teacher/adult profiles; the only profile table; `teaching` holds the section 2.8 teaching details)
+- `brainjoy.communities` / `community_members` / `community_invitations` / `community_posts` / `community_reports`: teacher communities (section 2.10); RLS enabled, no direct access - use the `bj_community_*` functions
 - `brainjoy.groups`: `id uuid, class_id uuid, name text, note text, created_at timestamptz` (a group of learners inside one class; RLS enabled, no direct access - use the `bj_group_*` functions)
 
 ## 4. Coming (NOT available yet - do not code against these)
