@@ -120,13 +120,36 @@ These return rows of `public.bj_quizzes`:
 
 `bj_quizzes` columns: `id, owner, title, description, quiz (jsonb), grade, subject, tags, status, based_on, based_on_label, created_at, updated_at`.
 
+### 2.7 Groups (learners within a class)
+
+Groups organize the students of one class (reading group, table team, ...). A group belongs to exactly one class; a learner can be in at most one group per class (nullable `brainjoy.members.group_id`). All functions are owner-of-the-class only and carry no student data beyond the group name/note.
+
+`bj_group_create(p_class uuid, p_name text, p_note text default '')` -> jsonb `{ id, class_id, name }`
+Owner only. Name 1-40 chars (trimmed), note max 200 chars, max 20 groups per class.
+
+`bj_group_list(p_class uuid)` -> jsonb array of `{ id, name, note, created_at, members }`
+Owner only. `members` is the current learner count. Ordered by creation time; empty array when the class has no groups.
+
+`bj_group_rename(p_group uuid, p_name text, p_note text default null)` -> jsonb `{ id, updated: true }`
+Owner only. Name 1-40 chars; `p_note` null keeps the current note, pass `''` to clear it.
+
+`bj_group_delete(p_group uuid)` -> jsonb `{ id, deleted: true, members_unassigned }`
+Owner only. Learners in the group are unassigned (stay in the class); only the group is removed.
+
+`bj_group_assign(p_group uuid, p_student uuid)` -> jsonb `{ group_id, student_id, assigned: true }`
+Owner only. The student must already be a member of the group's class (`Student is not in this class` otherwise). Re-assigning moves the learner from their previous group.
+
+`bj_group_unassign(p_group uuid, p_student uuid)` -> jsonb `{ group_id, student_id, assigned: false }`
+Owner only. Removes the learner from the group; they stay in the class.
+
 ## 3. Table reference (read-only context; do NOT query directly)
 
 - `brainjoy.classes`: `id uuid, owner_id uuid, title text, join_code text, created_at timestamptz, subject text, grade text, standards text[], start_date date, end_date date, tags text[], picture text, archived_at timestamptz` (null = active; set = archived, hidden from active lists)
-- `brainjoy.members`: `class_id uuid, student_id uuid, joined_at timestamptz, nickname text` (composite membership; one row per student per class)
+- `brainjoy.members`: `class_id uuid, student_id uuid, joined_at timestamptz, nickname text, group_id uuid` (composite membership; one row per student per class; `group_id` null = not in a group)
 - `brainjoy.assignments`: `id uuid, class_id uuid, title text, questions jsonb, created_at timestamptz, closed boolean, open_at timestamptz, due_at timestamptz`
 - `brainjoy.attempts`: `assignment_id uuid, student_id uuid, answers jsonb, score int, total int, submitted_at timestamptz` (one row per student per assignment)
 - `public.profiles`: `id uuid, email text, full_name text, avatar_url text, role text, created_at timestamptz` (teacher/adult profiles; the only profile table)
+- `brainjoy.groups`: `id uuid, class_id uuid, name text, note text, created_at timestamptz` (a group of learners inside one class; RLS enabled, no direct access - use the `bj_group_*` functions)
 
 ## 4. Coming (NOT available yet - do not code against these)
 
