@@ -349,6 +349,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 #home section[id],#home .section[id]{scroll-margin-top:76px}
 @media(max-width:600px){.teacher-main-nav{gap:6px}.teacher-main-nav a{font-size:11px;padding:8px 10px}}
 </style>
+<style>
+/* bjnav-wide v1: spread Teacher Portal nav tabs evenly across full width, larger font (user-requested Dec 6) */
+.teacher-main-nav{width:100%;gap:10px;justify-content:space-between}
+.teacher-main-nav a{flex:1 1 0;justify-content:center;text-align:center;font-size:15px;padding:12px 8px;white-space:nowrap}
+@media(max-width:900px){.teacher-main-nav a{flex:1 1 30%;font-size:13px;padding:10px 8px;white-space:normal}}
+@media(max-width:600px){.teacher-main-nav a{font-size:12px}}
+</style>
 <section class="hero" id="overview"><div><h1>Your classroom, your creativity. ✨</h1><p>Here’s what’s happening in your teaching space.</p></div><div class="heroart"><img src="assets/happy-brain.png" alt="BrainJoy smiling brain mascot" loading="eager"></div></section>
 <section class="visual-showcase" aria-label="Explore BrainJoy teaching tools">
  <article class="visual-tile studio">
