@@ -37,13 +37,22 @@ Creates a plain class owned by the caller. Limits: 30 classes per teacher, 10 ne
 `bj_class_create_v2(p_title text, p_subject text default '', p_grade text default '', p_standards text[] default '{}', p_start_date date default null, p_end_date date default null, p_tags text[] default '{}', p_picture text default '')` -> jsonb `{ id, join_code, title, ... }`
 Creates a class with full metadata. Same 30/10 limits. Validates: title required (max 80 chars stored), end date after start date, max 10 standards, max 10 tags. The join code is a fresh 6-character uppercase code.
 
-`bj_class_list_v2()` -> jsonb array of full class rows (all columns of `brainjoy.classes`), newest first, owned by the caller.
+`bj_class_list_v2()` -> jsonb array of full class rows (all columns of `brainjoy.classes`, including `archived_at`), newest first, owned by the caller. Use `archived_at` to split active vs archived counts; null means active.
+
+`bj_class_update(p_class uuid, p_title text default null, p_subject text default null, p_grade text default null, p_standards text[] default null, p_start_date date default null, p_end_date date default null, p_tags text[] default null, p_picture text default null)` -> jsonb `{ id, updated: true }`
+Owner only (`Class not available` otherwise). Every argument left null keeps its current value. Same validations as `bj_class_create_v2`: non-empty title (max 80 chars stored), max 10 standards, max 10 tags, end date after start date.
+
+`bj_class_archive(p_class uuid)` -> jsonb `{ id, archived: true }`
+Owner only. Sets `archived_at` (idempotent; already-archived is a no-op). Refuses (`This class has live-game links. Remove those first.`) while any live-game session is linked to one of its assignments, same guard as `bj_delete_class`. An archived class keeps its members, assignments and attempts; hide it from active lists in the UI.
+
+`bj_class_restore(p_class uuid)` -> jsonb `{ id, archived: false }`
+Owner only. Clears `archived_at`.
 
 `bj_class_roster(p_class uuid)` -> jsonb `{ class_id, members: [ { student_id, nickname, joined_at, submitted_assignments: [assignment_id, ...] } ] }`
 Owner only (`Class not available` otherwise). Members ordered by join time.
 
 `bj_delete_class(p_class uuid)` -> jsonb `{ deleted: true, members_removed, attempts_removed }`
-Owner only. HARD DELETE: removes the class, its memberships, its assignments and those assignments' attempts. Refuses (`This class has live-game links. Remove those first.`) while any live-game session is linked to one of its assignments. There is no soft delete or archive today - see section 4.
+Owner only. HARD DELETE: removes the class, its memberships, its assignments and those assignments' attempts. Refuses (`This class has live-game links. Remove those first.`) while any live-game session is linked to one of its assignments. Prefer `bj_class_archive` when the class should merely be hidden.
 
 `bj_rotate_class_code(p_id uuid)` -> text (the new join code)
 Owner only. Invalidates the old code immediately.
@@ -113,7 +122,7 @@ These return rows of `public.bj_quizzes`:
 
 ## 3. Table reference (read-only context; do NOT query directly)
 
-- `brainjoy.classes`: `id uuid, owner_id uuid, title text, join_code text, created_at timestamptz, subject text, grade text, standards text[], start_date date, end_date date, tags text[], picture text`
+- `brainjoy.classes`: `id uuid, owner_id uuid, title text, join_code text, created_at timestamptz, subject text, grade text, standards text[], start_date date, end_date date, tags text[], picture text, archived_at timestamptz` (null = active; set = archived, hidden from active lists)
 - `brainjoy.members`: `class_id uuid, student_id uuid, joined_at timestamptz, nickname text` (composite membership; one row per student per class)
 - `brainjoy.assignments`: `id uuid, class_id uuid, title text, questions jsonb, created_at timestamptz, closed boolean, open_at timestamptz, due_at timestamptz`
 - `brainjoy.attempts`: `assignment_id uuid, student_id uuid, answers jsonb, score int, total int, submitted_at timestamptz` (one row per student per assignment)
@@ -123,8 +132,6 @@ These return rows of `public.bj_quizzes`:
 
 The following capabilities do not exist in the production database today. They are planned but require the owner's explicit approval before any live database change. Treat them as "coming":
 
-- Class update/rename: no function to edit title, subject, grade, dates, tags or picture after creation. (Planned: `bj_class_update`.)
-- Class archive/restore: no `archived` flag on `brainjoy.classes` and no archive/restore functions. (Planned: `archived_at` column plus `bj_class_archive` / `bj_class_restore`; dashboard counts would then separate active vs archived.) Until then, do not emulate archive with delete - `bj_delete_class` is a hard delete.
 - Assignment edit: no function to change an assignment's title or questions after publish. (Planned: `bj_assignment_update`.)
 - Assignment delete (standalone): only possible today by deleting the whole class. (Planned: `bj_delete_assignment`.)
 - Member nickname edit: no function to change a student's nickname after joining. (Planned: `bj_member_rename`.)
