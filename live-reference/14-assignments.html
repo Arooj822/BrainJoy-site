@@ -1,0 +1,89 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/assignments.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignments | BrainJoy</title>
+<link rel="icon" href="favicon.ico"><meta name="robots" content="noindex">
+<style>
+:root{--pur:#3D0BA6;--ink:#17142B;--line:#E8DCC6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:var(--ink);line-height:1.5}
+header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:var(--pur)}header a{color:var(--pur);text-decoration:none}
+.wrap{max-width:1720px;margin:0 auto;padding:22px clamp(14px,3vw,44px) 70px}
+h1{font-family:Fraunces,Georgia,serif;font-size:32px;margin:6px 0 4px}.sub{color:#6b6478;font-size:14px;margin:0 0 16px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.tnav{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 0 var(--line)}
+.tnav a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+.tnav a.on{background:#EFE6FF;color:var(--pur);font-weight:800}.tnav .cap{font-size:11px;font-weight:800;color:#9a8fb5;letter-spacing:.08em;margin:10px 4px 4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:700 13px Inter,sans-serif;cursor:pointer}.tab.on{background:var(--pur);border-color:var(--pur);color:#fff}
+select,input[type=datetime-local],input[type=search]{padding:9px 12px;border:2px solid var(--line);border-radius:12px;font:600 14px Inter,sans-serif;background:#fff;max-width:100%}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#6b6478;text-align:left;padding:12px 14px;border-bottom:2px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid #F0E6D2;font-size:14px;vertical-align:middle}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800}.s-open{background:#DDF6E8;color:#146C3B}.s-not{background:#FFF0C7;color:#8A5A00}.s-closed{background:#ECE6F7;color:#4A3A7A}
+.btn{border:2px solid #D9C8FF;background:#fff;color:var(--pur);border-radius:999px;padding:6px 14px;font:800 13px Inter,sans-serif;cursor:pointer;margin:2px 4px 2px 0}.btn:hover{background:#F3EDFF}.btnP{background:var(--pur);color:#fff;border-color:var(--pur)}
+.status{margin:10px 0;font-size:14px}.err{color:#B3261E}.ok{color:#1B7F4C}.empty{padding:26px;text-align:center;color:#6b6478}
+.panel{padding:16px 18px;background:#FBF7FF;border-top:2px solid var(--line)}.panel h3{margin:0 0 8px;font-size:16px}
+.bar2{height:10px;border-radius:6px;background:#EFE6FF;overflow:hidden;min-width:120px}.bar2>i{display:block;height:100%;background:#2BB6A5}
+.muted{color:#6b6478;font-size:13px}.lab{font-size:12px;font-weight:700;color:#6b6478;display:block;margin:6px 0 3px}
+.pgrid{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:16px 12px 60px}}
+</style></head><body>
+<header><a href="index.html">BrainJoy</a> &middot; Teacher portal</header>
+<main class="wrap"><div class="layout"><nav class="tnav" aria-label="Teacher areas">
+<a href="class-teacher.html">Dashboard</a><a href="class-teacher.html#classes">My classes</a><a class="on" href="assignments.html">Assignments</a>
+<div class="cap">LIBRARY</div><a href="quiz-library.html">Quiz Library &amp; Assign</a><a href="shared-library.html">Shared quizzes</a><div class="cap">CREATE</div><a href="teacher-studio.html">Teacher Studio</a></nav>
+<div><h1>Assignments</h1><p class="sub">Every quiz you have assigned. Set when it opens and closes, close it early, and see results by question.</p>
+<div id="box"><p class="empty">Loading&hellip;</p></div></div></div></main>
+<script>
+var stage=new URLSearchParams(location.search).get("stage")==="1";
+var SB=stage?"https://aeygevgojndyxeurqlvj.supabase.co":"https://kxqjyqohhjkggtqnwubd.supabase.co";
+var KEY=stage?"sb_publishable_XLHToz1SfUIyLDMlQkXgJA_4YG9XajH":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4cWp5cW9oaGprZ2d0cW53dWJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyNjc5OTcsImV4cCI6MjA3NTg0Mzk5N30.5i3FOotMp470xJ3q5eyjxefg2crOEpXFxuW0M1DOCPo";
+var TOKK=stage?"bj_tok_stage":"bj_tok",TOK=null;try{TOK=localStorage.getItem(TOKK)}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+async function rpc(fn,args){var r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+TOK},body:JSON.stringify(args||{})});var j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.msg))||("Error "+r.status));return j}
+var D=null,tab="all",cls="",open={};
+function fmt(d){return d?new Date(d).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"Not set"}
+function stat(a){var n=Date.now();if(a.closed)return"closed";if(a.open_at&&new Date(a.open_at)>n)return"not";if(a.due_at&&new Date(a.due_at)<n)return"closed";return"open"}
+var LBL={open:"Open",not:"Not open yet",closed:"Closed"};
+function localVal(d){if(!d)return"";var x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)}
+function rowsFor(){var cn={};(D.classes||[]).forEach(function(c){cn[c.id]=c});return(D.assignments||[]).filter(function(a){return cn[a.class_id]&&cn[a.class_id].owner}).filter(function(a){return(!cls||a.class_id===cls)&&(tab==="all"||stat(a)===tab)}).sort(function(x,y){return String(y.created_at||"").localeCompare(String(x.created_at||""))}).map(function(a){return{a:a,c:cn[a.class_id]}})}
+function view(){
+  var own=(D.classes||[]).filter(function(c){return c.owner});
+  var h='<div class="bar">'+[["all","All"],["not","Not open"],["open","Open"],["closed","Closed"]].map(function(t){return'<button type="button" class="tab'+(tab===t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+
+   '<select id="cf" aria-label="Class"><option value="">All classes</option>'+own.map(function(c){return'<option value="'+esc(c.id)+'"'+(cls===c.id?" selected":"")+'>'+esc(c.title)+'</option>'}).join("")+'</select></div>';
+  var rs=rowsFor();
+  if(!rs.length){h+='<div class="card"><p class="empty">'+((D.assignments||[]).length?"No assignments match this filter.":"Nothing assigned yet. Open the Quiz Library, pick a quiz and assign it to a class.")+'</p></div>'}
+  else{h+='<div class="card"><table><thead><tr><th>Assignment</th><th>Class</th><th>Status</th><th>Opens</th><th>Closes</th><th>Submitted</th><th>Average</th><th></th></tr></thead><tbody>';
+   rs.forEach(function(r){var a=r.a,res=(D.results||[]).filter(function(x){return x.assignment_id===a.id}),n=res.length,m=a.members;var av=n?Math.round(res.reduce(function(s,x){return s+(x.total?x.score/x.total:0)},0)/n*100)+"%":"-";var s=stat(a);
+    h+='<tr><td><b>'+esc(a.title)+'</b><div class="muted">'+(a.n_questions||"?")+' questions</div></td><td>'+esc(r.c.title)+'</td><td><span class="pill s-'+s+'">'+LBL[s]+'</span></td><td>'+fmt(a.open_at)+'</td><td>'+fmt(a.due_at)+'</td><td>'+n+(m!=null?' of '+m:'')+'</td><td>'+av+'</td><td style="white-space:nowrap"><button class="btn" data-r="'+a.id+'">Results</button><button class="btn" data-d="'+a.id+'">Dates</button><button class="btn" data-c="'+a.id+'" data-v="'+(a.closed?0:1)+'">'+(a.closed?"Reopen":"Close now")+'</button></td></tr>';
+    if(open[a.id])h+='<tr><td colspan="8" class="panel" id="p_'+a.id+'"></td></tr>'});
+   h+='</tbody></table></div>'}
+  h+='<p class="status" id="st" role="status"></p>';$("box").innerHTML=h;
+  document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){tab=b.dataset.t;view()}});
+  $("cf").onchange=function(e){cls=e.target.value;view()};
+  document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=async function(){try{await rpc("bj_close_assignment",{p_id:b.dataset.c,p_closed:b.dataset.v==="1"});await load("Updated.")}catch(e){say(e.message,1)}}});
+  document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){toggle(b.dataset.r,"r")}});
+  document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){toggle(b.dataset.d,"d")}});
+  Object.keys(open).forEach(function(id){if($("p_"+id))fill(id)});
+}
+function say(m,bad){var s=$("st");if(s){s.textContent=m;s.className="status "+(bad?"err":"ok")}}
+function toggle(id,k){if(open[id]===k){delete open[id]}else open[id]=k;view()}
+function fill(id){var a=D.assignments.filter(function(x){return x.id===id})[0],p=$("p_"+id);if(open[id]==="d"){
+  p.innerHTML='<h3>When is it open?</h3><div class="pgrid"><div><label class="lab" for="o_'+id+'">Opens</label><input type="datetime-local" id="o_'+id+'" value="'+localVal(a.open_at)+'"></div><div><label class="lab" for="e_'+id+'">Closes</label><input type="datetime-local" id="e_'+id+'" value="'+localVal(a.due_at)+'"></div><button class="btn btnP" id="sv_'+id+'">Save dates</button><button class="btn" id="cl_'+id+'">Always open</button></div><p class="muted">It opens and closes by itself at these times (your device time). Leave both empty for always open. Students who finished keep their result.</p>';
+  function save(o,e){return rpc("bj_set_assignment_dates",{p_id:id,p_open:o,p_due:e}).then(function(){return load("Dates saved.")}).catch(function(er){say(er.message,1)})}
+  $("sv_"+id).onclick=function(){var o=$("o_"+id).value,e=$("e_"+id).value;save(o?new Date(o).toISOString():null,e?new Date(e).toISOString():null)};
+  $("cl_"+id).onclick=function(){save(null,null)};return}
+  p.innerHTML='<p class="muted">Loading results&hellip;</p>';
+  rpc("bj_assignment_results",{p_id:id}).then(function(r){var qs=r.questions||[],at=r.attempts||[],n=at.length;
+   var h='<h3>Results by question</h3>';if(!n){p.innerHTML=h+'<p class="muted">No one has submitted yet.</p>';return}
+   h+='<table><thead><tr><th>#</th><th>Question</th><th>Correct</th><th></th></tr></thead><tbody>';
+   qs.forEach(function(q,i){var ok=0;at.forEach(function(x){var an=(x.answers||[])[i];if(q.type==="mcq"||q.type==="tf"){if(JSON.stringify(an)===JSON.stringify(q.correct))ok++}else if(q.type==="short"){if(typeof an==="string"&&an.trim().toLowerCase()===String(q.answer||"").trim().toLowerCase())ok++}});
+    var pc=Math.round(ok/n*100);h+='<tr><td>'+(i+1)+'</td><td>'+esc(q.text)+'</td><td>'+ok+' of '+n+' ('+pc+'%)</td><td><div class="bar2"><i style="width:'+pc+'%"></i></div></td></tr>'});
+   h+='</tbody></table><h3 style="margin-top:16px">Students</h3><table><thead><tr><th>Nickname</th><th>Score</th><th>Submitted</th></tr></thead><tbody>'+at.map(function(x){return'<tr><td>'+esc(x.nickname||"(none)")+'</td><td>'+x.score+' / '+x.total+'</td><td>'+fmt(x.submitted_at)+'</td></tr>'}).join("")+'</tbody></table>';
+   p.innerHTML=h}).catch(function(e){p.innerHTML='<p class="status err">'+esc(e.message)+'</p>'})}
+async function load(msg){try{D=await rpc("bj_dashboard");view();if(msg)say(msg)}catch(e){$("box").innerHTML='<div class="card"><p class="empty">'+esc(/JWT|token|permission|Sign in/i.test(e.message)?"Please sign in on the Quiz Library first, then come back.":e.message)+' <a href="quiz-library.html'+(stage?"?stage=1":"")+'">Open Quiz Library</a></p></div>'}}
+if(TOK)load();else $("box").innerHTML='<div class="card"><p class="empty">Please sign in on the <a href="quiz-library.html'+(stage?"?stage=1":"")+'">Quiz Library</a> first, then come back here.</p></div>';
+</script></body></html>

@@ -1,0 +1,67 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/colour-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour mixing lab: light and paint | BrainJoy</title>
+<meta name="description" content="Mix red, green and blue light, or an idealised cyan, magenta and yellow paint model, and see the result and its colour code. Includes challenges. Free, no account.">
+<link rel="canonical" href="https://brainjoy.site/colour-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy"><meta property="og:title" content="Colour mixing lab | BrainJoy"><meta property="og:description" content="Explore additive and subtractive colour mixing. Free, no account.">
+<meta property="og:url" content="https://brainjoy.site/colour-lab.html"><meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:18px}h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}h2{color:#4a1a7a;font-size:21px;margin:22px 0 6px}
+.badge{display:inline-block;background:#f0e6ff;border:1px solid #cdb9e6;color:#4a1a7a;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.panel{background:#fff;border:1px solid #e3d6f2;border-radius:12px;padding:12px;margin:12px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{font:inherit;padding:10px 14px;border-radius:9px;border:1px solid #cdb9e6;background:#fff;color:#4a1a7a;font-weight:700;cursor:pointer;min-height:44px}.tabs button[aria-pressed=true]{background:#7024b7;color:#fff;border-color:#7024b7}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.row label{flex:0 0 130px;font-weight:600}.row input{flex:1 1 160px;min-width:0}.row output{min-width:56px;font-weight:700}
+#sw{height:150px;border-radius:12px;border:2px solid #333;margin:10px 0}
+.info{font-weight:700}.info code{background:#f6f0ff;padding:2px 6px;border-radius:6px}
+#nm{margin-top:6px;padding:8px 10px;background:#fff8ec;border:1px solid #f0d9a8;border-radius:8px}
+button.go{font:inherit;padding:10px 14px;border-radius:9px;border:1px solid #7024b7;background:#7024b7;color:#fff;font-weight:700;cursor:pointer;min-height:44px;margin:6px 8px 0 0}button.alt{background:#f6f0ff;color:#4a1a7a}
+#ch{margin-top:8px;padding:8px 10px;border-radius:8px;min-height:44px;background:#f6f0ff}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #e3d6f2;padding:6px 8px;text-align:left}
+.note{font-size:14px;color:#5d5670}
+</style></head><body>
+<header><a href="hub-arts.html">&larr; Arts hub</a><a href="simulations.html">Simulations</a></header>
+<main>
+<h1>Colour mixing lab</h1>
+<p><span class="badge">Simulated lab, original BrainJoy code</span></p>
+<p>Colours mix in two different ways. <b>Light</b> adds: screens start dark and add red, green and blue. <b>Paint and ink</b> subtract: they start on white paper and each colour absorbs some light. Pick a mode and move the sliders.</p>
+<div class="panel">
+<div class="tabs" role="group" aria-label="Mixing mode"><button id="mA" type="button" aria-pressed="true">Light (red, green, blue)</button><button id="mS" type="button" aria-pressed="false">Ink model (cyan, magenta, yellow)</button></div>
+<div class="row"><label id="l1" for="a">Red</label><input id="a" type="range" min="0" max="255" value="255"><output id="ao"></output></div>
+<div class="row"><label id="l2" for="b">Green</label><input id="b" type="range" min="0" max="255" value="255"><output id="bo"></output></div>
+<div class="row"><label id="l3" for="c">Blue</label><input id="c" type="range" min="0" max="255" value="0"><output id="co"></output></div>
+<div id="sw" role="img" aria-label="Mixed colour"></div>
+<div class="info">Screen colour code: <code id="hx"></code> Red <span id="rr"></span>, Green <span id="gg"></span>, Blue <span id="bb"></span></div>
+<div id="nm" role="status" aria-live="polite"></div>
+</div>
+<h2>Challenge</h2>
+<div class="panel"><p id="ct"></p><button class="go" id="cc" type="button">Check my mix</button><button class="go alt" id="cn" type="button">New challenge</button><div id="ch" role="status" aria-live="polite"></div></div>
+<h2>What to notice</h2>
+<table><tr><th>Mode</th><th>Mix</th><th>Result</th></tr>
+<tr><td>Light</td><td>Red + green</td><td>Yellow</td></tr><tr><td>Light</td><td>Green + blue</td><td>Cyan</td></tr><tr><td>Light</td><td>Red + blue</td><td>Magenta</td></tr><tr><td>Light</td><td>Red + green + blue</td><td>White</td></tr>
+<tr><td>Ink model</td><td>Cyan + magenta</td><td>Blue</td></tr><tr><td>Ink model</td><td>Magenta + yellow</td><td>Red</td></tr><tr><td>Ink model</td><td>Cyan + yellow</td><td>Green</td></tr><tr><td>Ink model</td><td>All three</td><td>Very dark (black)</td></tr></table>
+<p class="note">This is a simplified screen model. The ink mode follows the cyan, magenta and yellow (CMY) inks used in printing, turned into the amount of light each one absorbs. Art lessons often teach paint with red, yellow and blue as the primary colours instead, so the two systems give different answers; this lab does not model that. Real inks are not perfect: printing sources report that cyan, magenta and yellow inks together give a dark brown rather than true black, which is why printers add a separate black ink. Real paints vary. Your screen also shows colours slightly differently from other screens. Nothing is saved or sent anywhere.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var mode='A';
+function vals(){var a=+$('a').value,b=+$('b').value,c=+$('c').value;return mode==='A'?[a,b,c]:[255-a,255-b,255-c]}
+function hex(n){var s=n.toString(16);return s.length<2?'0'+s:s}
+function name(r,g,b){var mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<40)return 'black or almost black';if(mn>215)return 'white or almost white';if(mx-mn<30)return mx>150?'light grey':'grey';
+var t=60,R=r>mx-t&&mx-mn>=t?1:0,G=g>mx-t&&mx-mn>=t?1:0,B=b>mx-t&&mx-mn>=t?1:0;
+if(R&&G&&!B)return 'yellow';if(G&&B&&!R)return 'cyan';if(R&&B&&!G)return 'magenta';if(R&&!G&&!B)return 'red';if(G&&!R&&!B)return 'green';if(B&&!R&&!G)return 'blue';return 'a mixed colour'}
+function upd(){var v=vals();$('sw').style.background='rgb('+v[0]+','+v[1]+','+v[2]+')';$('hx').textContent='#'+hex(v[0])+hex(v[1])+hex(v[2]);$('rr').textContent=v[0];$('gg').textContent=v[1];$('bb').textContent=v[2];
+$('ao').textContent=$('a').value;$('bo').textContent=$('b').value;$('co').textContent=$('c').value;$('nm').textContent='This looks like '+name(v[0],v[1],v[2])+'.'}
+function setMode(m){mode=m;$('mA').setAttribute('aria-pressed',m==='A');$('mS').setAttribute('aria-pressed',m==='S');
+if(m==='A'){$('l1').textContent='Red';$('l2').textContent='Green';$('l3').textContent='Blue';$('a').value=0;$('b').value=0;$('c').value=0}
+else{$('l1').textContent='Cyan';$('l2').textContent='Magenta';$('l3').textContent='Yellow';$('a').value=0;$('b').value=0;$('c').value=0}
+upd();newCh()}
+var CH=[['A','yellow','Using light, make yellow.'],['A','cyan','Using light, make cyan.'],['A','magenta','Using light, make magenta.'],['A','white or almost white','Using light, make white.'],['S','blue','Using the ink model, make blue.'],['S','red','Using the ink model, make red.'],['S','green','Using the ink model, make green.'],['S','black or almost black','Using the ink model, make black.']];
+var cur=null;function newCh(){var pool=CH.filter(function(c){return c[0]===mode});var n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(n===cur&&pool.length>1);cur=n;$('ct').textContent=n[2];$('ch').textContent=''}
+$('cc').onclick=function(){var v=vals();var got=name(v[0],v[1],v[2]);$('ch').textContent=got===cur[1]?'Correct. Your mix looks '+got+'.':'Not yet. Your mix looks like '+got+', and the target is '+cur[1]+'. Try changing one slider at a time.'};
+$('cn').onclick=newCh;$('mA').onclick=function(){setMode('A')};$('mS').onclick=function(){setMode('S')};['a','b','c'].forEach(function(i){$(i).oninput=upd});window._bjc={vals:vals,name:name,set:function(a,b,c){$('a').value=a;$('b').value=b;$('c').value=c;upd()},cur:function(){return cur}};setMode('A')})();
+</script></body></html>

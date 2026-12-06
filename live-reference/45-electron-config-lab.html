@@ -1,0 +1,131 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/electron-config-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Electron configuration builder: orbital box diagrams | BrainJoy</title>
+<meta name="description" content="Place electrons into orbital boxes for atoms 1 to 36 and get told when a placement breaks the Aufbau principle, the Pauli exclusion principle or Hund&#x27;s rule. Free.">
+<link rel="canonical" href="https://brainjoy.site/electron-config-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Electron configuration builder: orbital box diagrams | BrainJoy">
+<meta property="og:description" content="Place electrons into orbital boxes for atoms 1 to 36 and get told when a placement breaks the Aufbau principle, the Pauli exclusion principle or Hund&#x27;s rule. Free.">
+<meta property="og:url" content="https://brainjoy.site/electron-config-lab.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Electron configuration builder: orbital box diagrams", "url": "https://brainjoy.site/electron-config-lab.html", "description": "Place electrons into orbital boxes for atoms 1 to 36 and get told when a placement breaks the Aufbau principle, the Pauli exclusion principle or Hund's rule. Free.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#faf8ff;color:#1a1a2e;line-height:1.45}
+header{background:linear-gradient(135deg,#4a148c,#7b2ff7);color:#fff;padding:14px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header a{color:#fff;font-weight:600;text-decoration:none;margin-right:12px}main{max-width:980px;margin:0 auto;padding:20px}
+h1{margin:6px 0;font-size:1.7rem;color:#4a148c}.note{background:#fff;border:1px solid #e1d6ff;border-radius:12px;padding:12px 14px;margin:10px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:12px 0}label{display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:4px}
+select,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #b79cf0;background:#fff;color:#1a1a2e}button{cursor:pointer;font-weight:600}button.primary{background:#6a0dad;color:#fff;border-color:#6a0dad}button:focus-visible,select:focus-visible{outline:3px solid #ffb400}
+#ladder{display:flex;flex-direction:column;gap:8px;margin:14px 0}.sub{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e1d6ff;border-radius:12px;padding:8px 10px}
+.sub .nm{width:46px;font-weight:700;color:#4a148c}.box{width:54px;height:54px;border:2px solid #6a0dad;border-radius:8px;background:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1a1a2e}
+.box:hover{background:#f1e8ff}.box[data-n="2"]{background:#e8f5e9}.box[data-n="1"]{background:#fff8e1}.cnt{margin-left:auto;font-size:.85rem;color:#555}
+#msg{min-height:3.2em;padding:10px 14px;border-radius:12px;background:#fff;border:2px solid #ddd;font-weight:600}#msg.warn{border-color:#e65100;background:#fff3e0}#msg.ok{border-color:#2e7d32;background:#e8f5e9}
+#cfg{font-size:1.25rem;font-weight:700;letter-spacing:.3px;margin:8px 0}.sup{font-size:.7em;vertical-align:super}
+.tip{font-size:.9rem;color:#555}
+@media(max-width:560px){.box{width:44px;height:44px}.sub{flex-wrap:wrap}h1{font-size:1.35rem}}
+html.bj-dark body{background:#120e20;color:#ece8f7}html.bj-dark h1{color:#e9ddff}html.bj-dark .note,html.bj-dark .sub,html.bj-dark #msg{background:#221b3a;border-color:#4a3d78;color:#ece8f7}
+html.bj-dark .box{background:#1d1730;color:#ece8f7;border-color:#9a5cff}html.bj-dark .box[data-n="2"]{background:#16301a}html.bj-dark .box[data-n="1"]{background:#3a2e10}html.bj-dark select,html.bj-dark button{background:#221b3a;color:#ece8f7;border-color:#4a3d78}html.bj-dark button.primary{background:#7b2ff7}html.bj-dark .sub .nm{color:#d3a6ff}html.bj-dark .tip,html.bj-dark .cnt{color:#b9b0d1}
+html.bj-dark #msg.warn{background:#3a2410}html.bj-dark #msg.ok{background:#16301a}
+</style></head><body>
+<header><a href="index.html">BrainJoy home</a><a href="simulations.html">All simulations</a><a href="resource-library.html">Resource library</a></header>
+<main>
+<h1>Electron configuration builder</h1>
+<p>Place electrons into orbital boxes for atoms 1 to 36 (hydrogen to krypton). The page tells you when a placement breaks the Aufbau principle, the Pauli exclusion principle or Hund's rule. It works in your browser only. Nothing is saved or sent.</p>
+<div class="note"><strong>How to use:</strong> click a box to add an electron. The first electron in a box points up, the second points down. Use "Undo last" to take one back. Boxes in each row are the orbitals of that subshell (s has 1, p has 3, d has 5). Rows run in filling order from top to bottom.</div>
+<div class="row"><label>Element<select id="el" aria-label="Choose an element"></select></label>
+<button id="undo">Undo last</button><button id="clear">Clear</button><button id="check" class="primary">Check my answer</button><button id="show">Show correct configuration</button></div>
+<div id="msg" role="status" aria-live="polite">Choose an element, then place its electrons.</div>
+<div id="ladder" aria-label="Orbital energy ladder"></div>
+<div>Your configuration: <span id="cfg"></span></div>
+<div>Electrons placed: <span id="count">0</span> of <span id="need">1</span></div>
+<p class="tip" id="order"></p>
+<div class="note" id="exc" hidden><strong>Exception element.</strong> Chromium and copper are known exceptions. The simple filling order predicts 4s2 for both, but the observed ground states are 3d5 4s1 (Cr) and 3d10 4s1 (Cu), as listed by NIST. This lab accepts the observed configuration. The simple rules above do not predict these two, so treat them as exceptions to learn.</div>
+</main>
+<script>
+(function(){
+var NAMES="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr".split(" ");
+var FULL="Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton".split(" ");
+var SUBS=[["1s",1],["2s",1],["2p",3],["3s",1],["3p",3],["4s",1],["3d",5],["4p",3]];
+var state=[],hist=[],Z=1;
+function cap(i){return SUBS[i][1]*2}
+function target(z){var left=z,t=SUBS.map(function(){return 0});for(var i=0;i<SUBS.length&&left>0;i++){var n=Math.min(left,cap(i));t[i]=n;left-=n}
+ if(z==24){t[5]=1;t[6]=5}if(z==29){t[5]=1;t[6]=10}
+ return t}
+function subIdx(name){for(var i=0;i<SUBS.length;i++)if(SUBS[i][0]==name)return i}
+var $=function(i){return document.getElementById(i)};
+function reset(){state=SUBS.map(function(s){var a=[];for(var k=0;k<s[1];k++)a.push(0);return a});hist=[]}
+function total(i){return state[i].reduce(function(a,b){return a+b},0)}
+function all(){var n=0;for(var i=0;i<state.length;i++)n+=total(i);return n}
+function say(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
+function render(){var L=$("ladder");while(L.firstChild)L.removeChild(L.firstChild);
+ SUBS.forEach(function(s,i){var row=document.createElement("div");row.className="sub";var nm=document.createElement("span");nm.className="nm";nm.textContent=s[0];row.appendChild(nm);
+  state[i].forEach(function(v,k){var b=document.createElement("button");b.type="button";b.className="box";b.setAttribute("data-n",v);b.setAttribute("aria-label",s[0]+" orbital "+(k+1)+", "+v+" electrons");b.textContent=v==0?"":v==1?"\u2191":"\u2191\u2193";b.addEventListener("click",function(){place(i,k)});row.appendChild(b)});
+  var c=document.createElement("span");c.className="cnt";c.textContent=total(i)+" / "+cap(i);row.appendChild(c);L.appendChild(row)});
+ var cfg=$("cfg");while(cfg.firstChild)cfg.removeChild(cfg.firstChild);var any=false;
+ SUBS.slice().sort(function(a,b){var an=+a[0][0],bn=+b[0][0];return an-bn||"spd".indexOf(a[0][1])-"spd".indexOf(b[0][1])}).forEach(function(s){var n=total(subIdx(s[0]));if(n){any=true;cfg.appendChild(document.createTextNode(s[0]));var u=document.createElement("span");u.className="sup";u.textContent=n;cfg.appendChild(u);cfg.appendChild(document.createTextNode(" "))}});
+ if(!any)cfg.textContent="(empty)";$("count").textContent=all();$("need").textContent=Z}
+function place(i,k){var box=state[i][k];
+ if(all()>=Z){say("All "+Z+" electrons of "+FULL[Z-1]+" are already placed. Use Undo last to move one.","warn");return}
+ if(box>=2){say("Pauli exclusion principle: an orbital holds at most 2 electrons, with opposite spins.","warn");return}
+ var msgs=[],t=target(Z);
+ if(box==1){var empty=state[i].some(function(v){return v==0});if(empty)msgs.push("Hund's rule: put one electron in each "+SUBS[i][0]+" orbital (all pointing up) before pairing any.")}
+ for(var j=0;j<SUBS.length;j++){if(j!=i&&t[j]>total(j)&&beforeOrder(j,i)&&t[i]>=0&&total(j)<t[j]){msgs.push("Aufbau principle: fill "+SUBS[j][0]+" before "+SUBS[i][0]+" (lower energy first).");break}}
+ if(total(i)>=t[i]&&!msgs.length)msgs.push("The ground-state configuration of "+FULL[Z-1]+" has only "+t[i]+" electron"+(t[i]==1?"":"s")+" in "+SUBS[i][0]+". This placement is not the ground state.");
+ state[i][k]=box+1;hist.push([i,k]);render();
+ if(msgs.length)say(msgs[0],"warn");else say("Placed in "+SUBS[i][0]+". No rule broken so far.","ok")}
+function beforeOrder(a,b){return a<b}
+function undo(){var h=hist.pop();if(!h){say("Nothing to undo.");return}state[h[0]][h[1]]--;render();say("Removed the last electron.")}
+function check(){var n=all();if(n<Z){say("You have placed "+n+" of "+Z+" electrons. Place the rest, then check.","warn");return}
+ var t=target(Z),bad=[];for(var i=0;i<SUBS.length;i++)if(total(i)!=t[i])bad.push(SUBS[i][0]+" should have "+t[i]+", you have "+total(i));
+ var hund=[];for(var i=0;i<SUBS.length;i++){var s=state[i];if(s.length>1){var paired=s.some(function(v){return v==2}),empty=s.some(function(v){return v==0});if(paired&&empty)hund.push(SUBS[i][0])}}
+ if(bad.length)say("Not the ground state yet: "+bad.join("; ")+".","warn");
+ else if(hund.length)say("Right number of electrons in each subshell, but "+hund.join(", ")+" breaks Hund's rule: spread electrons over empty orbitals before pairing.","warn");
+ else say("This matches the ground-state configuration of "+FULL[Z-1]+" and follows the Pauli exclusion principle and Hund's rule.","ok")}
+function show(){reset();var t=target(Z);for(var i=0;i<SUBS.length;i++){var n=t[i],bx=state[i].length;for(var k=0;k<bx&&n>0;k++){state[i][k]=1;n--}for(var k=0;k<bx&&n>0;k++){state[i][k]=2;n--}}render();say("Showing the ground-state configuration of "+FULL[Z-1]+". Try clearing it and rebuilding it yourself.","ok")}
+function pick(){Z=+$("el").value;reset();$("exc").hidden=!(Z==24||Z==29);var o=$("order");o.textContent="Filling order: 1s \u2192 2s \u2192 2p \u2192 3s \u2192 3p \u2192 4s \u2192 3d \u2192 4p";render();say("Place the "+Z+" electron"+(Z==1?"":"s")+" of "+FULL[Z-1]+".")}
+var sel=$("el");NAMES.forEach(function(n,i){var o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+" - "+FULL[i]+" ("+n+")";sel.appendChild(o)});
+sel.addEventListener("change",pick);$("undo").addEventListener("click",undo);$("clear").addEventListener("click",function(){reset();render();say("Cleared.")});$("check").addEventListener("click",check);$("show").addEventListener("click",show);
+try{if(localStorage.getItem("bjTheme")==="dark")document.documentElement.classList.add("bj-dark")}catch(e){}
+pick();
+})();
+</script><style id="bjDkIn">
+.bjdk-btn{position:fixed;right:14px;bottom:14px;z-index:9999;font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #8b7bc4;background:#fff;color:#3b1a73;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media print{.bjdk-btn{display:none!important}}
+@media screen{
+html.bj-dark{color-scheme:dark}
+html.bj-dark body{background:#120e20!important;color:#ece8f7!important}
+html.bj-dark .bjd-s{background-color:#1d1730!important;background-image:none!important}
+html.bj-dark .bjd-t{background-color:#2a2148!important;background-image:none!important}
+html.bj-dark .bjd-f{color:#ece8f7!important}
+html.bj-dark .bjd-m{color:#b9b0d1!important}
+html.bj-dark .bjd-b{border-color:#4a3d78!important}
+html.bj-dark a.bjd-l,html.bj-dark a:not([class]){color:#d2b4ff!important}
+html.bj-dark input,html.bj-dark select,html.bj-dark textarea{background:#1d1730!important;color:#ece8f7!important;border-color:#4a3d78!important}
+html.bj-dark .bjdk-btn{background:#2a2148;color:#ece8f7;border-color:#6a58a8}
+}
+</style>
+<button type="button" class="bjdk-btn" id="bjdkBtn" aria-pressed="false">Dark Mode</button>
+<script id="bjdkJs">(function(){var d=document.documentElement,b=document.getElementById('bjdkBtn');
+function rgba(s){var m=(s||'').match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]}
+function lum(m){return(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}
+function cls(root){var els=[root].concat([].slice.call(root.querySelectorAll('*')));els.forEach(function(e){if(e.nodeType!==1)return;if(e.id==='bjdkBtn'||e.tagName==='SCRIPT'||e.tagName==='STYLE'||e.tagName==='IMG'||e.tagName==='svg'||e.closest('svg'))return;var cs=getComputedStyle(e),bg=rgba(cs.backgroundColor),a=bg.length>3?bg[3]:1;
+if(a>0.5){var L=lum(bg);if(L>0.88)e.classList.add('bjd-s');else if(L>0.6)e.classList.add('bjd-t')}var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>-1){var cl=bi.match(/rgba?\([^)]*\)/g)||[];if(cl.length){var tot=0;cl.forEach(function(x){tot+=lum(rgba(x))});if(tot/cl.length>0.75)e.classList.add('bjd-s')}}
+var f=rgba(cs.color),fl=lum(f);if(fl<0.45){e.classList.add(fl<0.3?'bjd-f':'bjd-m')}
+if(e.tagName==='A'&&fl<0.45)e.classList.add('bjd-l');
+var bc=rgba(cs.borderTopColor);if(parseFloat(cs.borderTopWidth)>0&&lum(bc)>0.6)e.classList.add('bjd-b')})}
+function set(on,save){d.classList.toggle('bj-dark',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Light Mode':'Dark Mode';if(save){try{localStorage.setItem('bjTheme',on?'dark':'light')}catch(e){}}}
+cls(document.body);var t,q=[];new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)q.push(n)})});clearTimeout(t);t=setTimeout(function(){var z=q.splice(0);z.forEach(cls)},60)}).observe(document.body,{childList:true,subtree:true});
+try{if(localStorage.getItem('bjTheme')==='dark')set(true,false)}catch(e){}
+b.addEventListener('click',function(){set(!d.classList.contains('bj-dark'),true)});})();</script>
+<style>.bjf{background:#FFF1E3;border-top:1px solid #F0D9C2;color:#17142B;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;margin:48px 0 0;padding:36px 20px 76px;text-align:left}.bjf *{box-sizing:border-box}.bjf-in{max-width:1100px;margin:0 auto}.bjf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.bjf h2{font-size:17px;margin:0 0 12px;color:#3D0BA6;font-family:Fraunces,Georgia,serif;font-weight:700}.bjf p{margin:0;font-size:15px;line-height:1.55;color:#3a3555}.bjf ul{list-style:none;margin:0;padding:0}.bjf li{margin:0 0 8px;font-size:15px;line-height:1.4}.bjf a{color:#3D0BA6;text-decoration:none;font-weight:600}.bjf a:hover,.bjf a:focus{text-decoration:underline}.bjf .cs{color:#5b5575}.bjf .soon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#EDE4FF;color:#3D0BA6;font-size:12px;font-weight:700}.bjf-b{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid #F0D9C2;font-size:14px;color:#5b5575;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}@media(max-width:900px){.bjf-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.bjf-grid{grid-template-columns:1fr}.bjf{padding:28px 18px 76px}}html.bj-dark .bjf{background:#1d1730;border-color:#4a3d78}html.bj-dark .bjf h2,html.bj-dark .bjf a{color:#d2b4ff!important}html.bj-dark .bjf p,html.bj-dark .bjf li,html.bj-dark .bjf-b,html.bj-dark .bjf .cs{color:#ece8f7!important}</style><footer class="bjf" aria-label="Site footer"><div class="bjf-in"><div class="bjf-grid">
+<div><h2>Our Mission</h2><p>Learning that sparks joy, not stress. BrainJoy is being built for students and teachers across all subjects, with free starter resources open now and more planned, one step at a time.</p></div>
+<nav aria-label="Live now"><h2>Live Now</h2><ul><li><a href="latest-posts.html">Latest posts</a></li><li><a href="scholarships.html">Scholarships</a></li><li><a href="ap-chemistry/">AP Chemistry topics</a></li><li><a href="resource-library.html">Library</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="subjects.html">Subjects</a></li><li><a href="about.html">About BrainJoy</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
+<div><h2>Coming Soon</h2><ul><li class="cs">Student platform</li><li class="cs"><a href="teacher-dashboard.html">Teacher dashboard</a></li><li class="cs">Parent portal</li><li class="cs">Newsletter</li></ul></div>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="contact.html">Help / Contact</a></li><li><a href="suggest-a-resource.html">Suggest a resource</a></li><li><a href="whats-ready.html">What's ready</a></li><li><a href="teacher-quick-start.html">Teacher quick start</a></li><li><a href="teacher-studio.html">Teacher Studio</a></li><li><a href="student-studio.html">Student Studio</a></li><li><a href="parent-studio.html">Parent Studio</a></li><li><a href="admin-studio.html">Admin Studio</a></li></ul></div>
+</div><div class="bjf-b"><span>&copy; 2026 BrainJoy &middot; brainjoy.site</span><span>Contact: <a href="mailto:info@brainjoy.site">info@brainjoy.site</a></span></div></div></footer><style>.bjf nav{display:block!important;gap:0!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important}.bjf ul{display:block!important}.bjf li{display:list-item!important;list-style:none!important}.bjf *{font-family:inherit}header .bjm-btn{margin-left:auto}</style><script src="bj-menu.js" defer></script></body></html>

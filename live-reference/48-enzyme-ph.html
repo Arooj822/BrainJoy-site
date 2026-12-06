@@ -1,0 +1,271 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/enzyme-ph.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enzyme activity and pH simulation | BrainJoy</title>
+<meta name="description" content="See why enzymes work best at a particular pH with an interactive simulation.">
+<link rel="canonical" href="https://brainjoy.site/enzyme-ph.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Enzyme activity and pH simulation | BrainJoy">
+<meta property="og:description" content="See why enzymes work best at a particular pH with an interactive simulation.">
+<meta property="og:url" content="https://brainjoy.site/enzyme-ph.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Enzyme activity and pH simulation", "url": "https://brainjoy.site/enzyme-ph.html", "description": "See why enzymes work best at a particular pH with an interactive simulation.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+
+<link rel="icon" href="brainjoy-character.svg" type="image/svg+xml">
+<meta name="theme-color" content="#6a0dad" />
+<link href="assets/vendor/fonts-0.css" rel="stylesheet">
+<link rel="stylesheet" href="sim-styles.css" />
+<style>
+  .enzyme-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:14px; }
+  .enzyme-btn { padding:12px 10px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:#fff; font-family:var(--font-body); font-weight:600; font-size:.85rem; cursor:pointer; transition:.2s; text-align:left; }
+  .enzyme-btn small { display:block; font-weight:500; color:var(--text-muted); margin-top:2px; }
+  .enzyme-btn:hover { border-color:var(--purple-light); transform:translateY(-2px); }
+  .enzyme-btn.active { border-color:var(--purple); background:var(--purple-50); box-shadow:var(--shadow-sm); }
+  .tube-stage { display:flex; gap:34px; justify-content:center; align-items:flex-end; flex-wrap:wrap; margin:24px 0 6px; }
+  .test-tube { width:70px; height:190px; border:4px solid var(--slate); border-top:none; border-radius:0 0 34px 34px; position:relative; overflow:hidden; background:rgba(255,255,255,.6); }
+  .tube-liquid { position:absolute; bottom:0; left:0; right:0; height:62%; background:linear-gradient(180deg,#bae6fd,#7dd3fc); transition:filter .5s; }
+  .bubble { position:absolute; bottom:8px; border-radius:50%; background:rgba(255,255,255,.9); animation:rise linear infinite; }
+  @keyframes rise { from { transform:translateY(0); opacity:.9; } to { transform:translateY(-120px); opacity:0; } }
+  .stage-label { text-align:center; margin-top:10px; font-weight:600; font-size:.9rem; }
+  .activity-bar-wrap { margin-top:18px; }
+  .activity-bar { height:26px; border-radius:999px; background:var(--purple-100); overflow:hidden; }
+  .activity-fill { height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--teal),var(--teal-light)); transition:width .5s; }
+  .status-line { font-family:var(--font-display); font-weight:700; font-size:1.15rem; margin-top:12px; min-height:1.6em; }
+</style>
+<link rel="stylesheet" href="assets/vendor/fonts-2.css"><style id="bjtheme">.bjh{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:200;font-family:'Inter',sans-serif;line-height:1.5}.bjh img{height:44px;width:auto;display:block;border-radius:0;max-width:none}.bjh .hl{display:flex;gap:6px 18px;flex-wrap:wrap}.bjh .hl a{color:#3D0BA6;font-weight:600;text-decoration:none;font-size:15px;padding:10px 2px;min-height:20px;position:static}.bjh .hl a:hover{text-decoration:underline}.bjh .hl a::after{display:none}:root{--purple:#3D0BA6;--purple-light:#5C3DEB;--purple-dark:#2B0878;--purple-50:#F5F0FF;--bg:#FFF9F0;--border:#F0E3CF;--font-display:'Fraunces',serif;--font-body:'Inter',sans-serif}body{background:radial-gradient(900px 500px at 85% 0,#FFE8C9 0,transparent 60%),radial-gradient(700px 420px at 0 40%,#FFD9D0 0,transparent 60%),#FFF9F0;min-height:100vh}</style></head>
+<body>
+
+<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>
+
+<header class="sim-hero">
+  <div class="hero-blob"></div>
+  <p class="eyebrow">Biology &amp; Chemistry Sim &middot; Enzymes</p>
+  <h1>Why enzymes are <span class="gradient-text">picky about pH.</span></h1>
+  <p class="hero-sub">Choose an enzyme, slide the pH, and watch the reaction speed up near its optimum — and stall when the enzyme denatures.</p>
+</header>
+
+<div class="sim-wrap">
+  <div class="sim-lab">
+
+    <div class="panel apparatus-panel">
+      <div style="width:100%;">
+        <h2>Reaction Chamber</h2>
+        <p class="panel-note">Bubble speed = reaction rate. The curve shows activity across the whole pH range; the marker is your current pH.</p>
+      </div>
+
+      <div class="tube-stage">
+        <div>
+          <div class="test-tube"><div class="tube-liquid" id="tubeLiquid"></div><div id="bubbleLayer" style="position:absolute;inset:0;"></div></div>
+          <div class="stage-label" id="tubeLabel">Reaction rate</div>
+        </div>
+        <svg width="340" height="220" viewBox="0 0 340 220" aria-label="Activity versus pH curve">
+          <line x1="34" y1="190" x2="330" y2="190" stroke="#5a5a6e" stroke-width="2"/>
+          <line x1="34" y1="190" x2="34" y2="14" stroke="#5a5a6e" stroke-width="2"/>
+          <g id="curveLabels" font-size="10" fill="#5a5a6e" font-family="Poppins,sans-serif"></g>
+          <path id="curvePath" fill="none" stroke="#6a0dad" stroke-width="3" stroke-linecap="round"/>
+          <circle id="curveMarker" r="7" fill="#00bfa5" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="activity-bar-wrap">
+        <div class="meter-label" style="margin-bottom:6px;">Enzyme activity</div>
+        <div class="activity-bar"><div class="activity-fill" id="activityFill"></div></div>
+      </div>
+      <div class="status-line" id="statusLine"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Controls</h2>
+      <p class="panel-note">Pepsin digests protein in your stomach. Amylase works in your mouth. Trypsin works in the small intestine. Catalase protects your cells.</p>
+
+      <h3 style="font-family:var(--font-display); font-weight:700; font-size:1.0rem;">Enzyme</h3>
+      <div class="enzyme-grid" id="enzymeGrid"></div>
+
+      <div class="custom-slider-wrap" style="margin-top:20px;">
+        <label for="phSlider">pH of environment <span class="val" id="phLabel">2.0</span></label>
+        <input type="range" id="phSlider" min="0" max="14" step="0.1" value="2.0">
+      </div>
+
+      <div class="readouts" style="margin-top:18px;">
+        <div class="readout">
+          <div class="meter-label">Optimum pH</div>
+          <div class="meter-display" id="optDisplay" style="font-size:1.5rem;">2.0</div>
+        </div>
+        <div class="readout">
+          <div class="meter-label">Activity now</div>
+          <div class="meter-display" id="actDisplay" style="font-size:1.5rem;">100%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:26px;" id="predictPanel">
+    <h2>Predict, then check</h2>
+    <p class="panel-note" id="predQ"></p>
+    <div id="predBtns" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+    <div id="predOut" role="status" style="margin-top:12px;font-weight:600"></div>
+    <button type="button" id="predNext" style="margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid #94a3b8;background:#fff;cursor:pointer">New question</button>
+  </div>
+
+  <div class="callouts">
+    <div class="callout">
+      <h3>Why the peak?</h3>
+      <p>An enzyme's active site is held in shape by ionic bonds and hydrogen bonds. At the <strong>optimum pH</strong> that shape fits its substrate perfectly. Move the pH and the charges on amino acids change, warping the active site — so the reaction slows.</p>
+    </div>
+    <div class="callout">
+      <h3>Denaturation</h3>
+      <p>Far enough from the optimum, the enzyme's shape unravels — it is <strong>denatured</strong>, and for many enzymes this change cannot be undone. Pepsin is built for stomach acid (optimum about pH 1.5 to 2) and slowly loses its shape in neutral conditions, while salivary amylase (optimum ~pH 7) keeps working for a while after swallowing and only denatures as the stomach's acid takes over.</p>
+    </div>
+    <div class="callout">
+      <h3>Sources and limits</h3>
+      <p>Optimum pH values used for the model: pepsin 2.0, an illustrative choice: it is inside the StatPearls range but above the Worthington range, so reported values differ between sources (<a href="https://www.ncbi.nlm.nih.gov/books/NBK544242/" target="_blank" rel="noopener noreferrer">NCBI StatPearls</a> gives 2 to 3, <a href="https://www.worthington-biochem.com/tools-resources/intro-to-enzymes/effects-ph" target="_blank" rel="noopener noreferrer">Worthington</a> gives 1.5 to 1.6); salivary amylase 6.8 (NCBI StatPearls, 6.7 to 7.0, salivary amylase in the mouth); trypsin 8.0 (Worthington, 7.8 to 8.7); catalase 7.0 (Worthington). The bell-shaped curves are a smooth model drawn around each optimum, not measured data. Real enzymes differ in curve width and shape, and temperature, substrate and species also change them, so a "winner" here is a result of this model only.</p>
+    </div>
+    <div class="callout">
+      <h3>Real bodies, real pH zones</h3>
+      <p>Your digestive tract is a pH assembly line: mouth ~7, stomach ~2, small intestine ~8. Each enzyme evolved for its own zone, which is why digestion happens in stages instead of all at once.</p>
+    </div>
+  </div>
+</div>
+
+<style>.bjf{background:#FFF1E3;border-top:1px solid #F0D9C2;color:#17142B;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;margin:48px 0 0;padding:36px 20px 76px;text-align:left}.bjf *{box-sizing:border-box}.bjf-in{max-width:1100px;margin:0 auto}.bjf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.bjf h2{font-size:17px;margin:0 0 12px;color:#3D0BA6;font-family:Fraunces,Georgia,serif;font-weight:700}.bjf p{margin:0;font-size:15px;line-height:1.55;color:#3a3555}.bjf ul{list-style:none;margin:0;padding:0}.bjf li{margin:0 0 8px;font-size:15px;line-height:1.4}.bjf a{color:#3D0BA6;text-decoration:none;font-weight:600}.bjf a:hover,.bjf a:focus{text-decoration:underline}.bjf .cs{color:#5b5575}.bjf .soon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#EDE4FF;color:#3D0BA6;font-size:12px;font-weight:700}.bjf-b{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid #F0D9C2;font-size:14px;color:#5b5575;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}@media(max-width:900px){.bjf-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.bjf-grid{grid-template-columns:1fr}.bjf{padding:28px 18px 76px}}html.bj-dark .bjf{background:#1d1730;border-color:#4a3d78}html.bj-dark .bjf h2,html.bj-dark .bjf a{color:#d2b4ff!important}html.bj-dark .bjf p,html.bj-dark .bjf li,html.bj-dark .bjf-b,html.bj-dark .bjf .cs{color:#ece8f7!important}</style><footer class="bjf" aria-label="Site footer"><div class="bjf-in"><div class="bjf-grid">
+<div><h2>Our Mission</h2><p>Learning that sparks joy, not stress. BrainJoy is being built for students and teachers across all subjects, with free starter resources open now and more planned, one step at a time.</p></div>
+<nav aria-label="Live now"><h2>Live Now</h2><ul><li><a href="latest-posts.html">Latest posts</a></li><li><a href="scholarships.html">Scholarships</a></li><li><a href="ap-chemistry/">AP Chemistry topics</a></li><li><a href="resource-library.html">Library</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="subjects.html">Subjects</a></li><li><a href="about.html">About BrainJoy</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
+<div><h2>Coming Soon</h2><ul><li class="cs">Student platform</li><li class="cs"><a href="teacher-dashboard.html">Teacher dashboard</a></li><li class="cs">Parent portal</li><li class="cs">Newsletter</li></ul></div>
+<nav aria-label="Support"><h2>Support</h2><ul><li><a href="contact.html">Help / Contact</a></li><li><a href="suggest-a-resource.html">Suggest a resource</a></li><li><a href="whats-ready.html">What's ready</a></li><li><a href="teacher-quick-start.html">Teacher quick start</a></li><li><a href="teacher-studio.html">Teacher Studio</a></li><li><a href="student-studio.html">Student Studio</a></li><li><a href="parent-studio.html">Parent Studio</a></li><li><a href="admin-studio.html">Admin Studio</a></li></ul></div>
+</div><div class="bjf-b"><span>&copy; 2026 BrainJoy &middot; brainjoy.site</span><span>Contact: <a href="mailto:info@brainjoy.site">info@brainjoy.site</a></span></div></div></footer>
+
+<p style="max-width:900px;margin:20px auto;padding:16px">Simplified teaching model: the smooth activity curves and bubble counts are illustrative, not experimental measurements. Low model activity does not by itself prove permanent denaturation.</p>
+<script>
+const ENZYMES = [
+  { name:'Pepsin', where:'stomach', opt:2.0, sigma:1.4 },
+  { name:'Salivary amylase', where:'mouth', opt:6.8, sigma:1.2 },
+  { name:'Catalase', where:'cells', opt:7.0, sigma:1.8 },
+  { name:'Trypsin', where:'small intestine', opt:8.0, sigma:1.3 }
+];
+
+let enzyme = ENZYMES[0];
+let ph = 2.0;
+let bubbles = [];
+
+const phSlider = document.getElementById('phSlider');
+const phLabel = document.getElementById('phLabel');
+const optDisplay = document.getElementById('optDisplay');
+const actDisplay = document.getElementById('actDisplay');
+const statusLine = document.getElementById('statusLine');
+const activityFill = document.getElementById('activityFill');
+const bubbleLayer = document.getElementById('bubbleLayer');
+const curvePath = document.getElementById('curvePath');
+const curveMarker = document.getElementById('curveMarker');
+
+const X0 = 34, X1 = 330, Y0 = 190, Y1 = 24;
+const px = v => X0 + (v / 14) * (X1 - X0);
+const py = a => Y0 - a * (Y0 - Y1);
+
+(function drawAxes(){
+  const g = document.getElementById('curveLabels');
+  for (let v = 0; v <= 14; v += 2) {
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x', px(v) - 4); t.setAttribute('y', 205); t.textContent = v;
+    g.appendChild(t);
+  }
+  const t2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t2.setAttribute('x', 8); t2.setAttribute('y', 20); t2.textContent = 'Activity';
+  g.appendChild(t2);
+})();
+
+function activityAt(v, e) {
+  const d = (v - e.opt) / e.sigma;
+  return Math.exp(-0.5 * d * d);
+}
+
+function drawCurve() {
+  let d = '';
+  for (let v = 0; v <= 14.001; v += 0.2) {
+    d += (d ? ' L' : 'M') + px(v).toFixed(1) + ' ' + py(activityAt(v, enzyme)).toFixed(1);
+  }
+  curvePath.setAttribute('d', d);
+}
+
+function renderBubbles(activity) {
+  const target = Math.round(activity * 8);
+  while (bubbles.length < target) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 4 + Math.random() * 7;
+    b.style.width = size + 'px'; b.style.height = size + 'px';
+    b.style.left = (8 + Math.random() * 46) + 'px';
+    b.style.animationDuration = (0.8 + Math.random() * 1.2) + 's';
+    bubbleLayer.appendChild(b);
+    bubbles.push(b);
+  }
+  while (bubbles.length > target) {
+    const b = bubbles.pop();
+    b.remove();
+  }
+  // speed up bubbles with activity
+  bubbles.forEach(b => {
+    const base = parseFloat(b.dataset.dur || (b.dataset.dur = 0.8 + Math.random() * 1.2));
+    b.style.animationDuration = (base / Math.max(activity, 0.15)) + 's';
+  });
+}
+
+function render() {
+  const a = activityAt(ph, enzyme);
+  phLabel.textContent = ph.toFixed(1);
+  optDisplay.textContent = enzyme.opt.toFixed(1);
+  actDisplay.textContent = Math.round(a * 100) + '%';
+  activityFill.style.width = (a * 100) + '%';
+
+  curveMarker.setAttribute('cx', px(ph));
+  curveMarker.setAttribute('cy', py(a));
+
+  renderBubbles(a);
+
+  if (a > 0.85) { statusLine.textContent = 'Near the optimum — ' + enzyme.name + ' is working at full speed.'; statusLine.style.color = '#00796b'; }
+  else if (a > 0.4) { statusLine.textContent = 'Model activity is below the optimum.'; statusLine.style.color = 'var(--text-secondary)'; }
+  else if (a > 0.1) { statusLine.textContent = 'Low activity in this simplified model.'; statusLine.style.color = '#b45309'; }
+  else { statusLine.textContent = 'Very low model activity. ' + enzyme.name + ' is far from its model optimum at pH ' + ph.toFixed(1) + '.'; statusLine.style.color = '#b91c1c'; }
+}
+
+const grid = document.getElementById('enzymeGrid');
+ENZYMES.forEach((e, i) => {
+  const b = document.createElement('button');
+  b.className = 'enzyme-btn' + (i === 0 ? ' active' : '');
+  b.innerHTML = e.name + '<small>' + e.where + ' · optimum pH ' + e.opt.toFixed(1) + '</small>';
+  b.onclick = () => {
+    enzyme = e;
+    document.querySelectorAll('.enzyme-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    drawCurve();
+    render();
+  };
+  grid.appendChild(b);
+});
+
+phSlider.oninput = () => { ph = parseFloat(phSlider.value); render(); };
+
+drawCurve();
+render();
+let qPh=null;
+function newQ(){const opts=[1.5,3,4.5,5.5,7.5,9,10];qPh=opts[Math.floor(Math.random()*opts.length)];
+ document.getElementById('predQ').textContent='In this model, which enzyme is most active at pH '+qPh.toFixed(1)+'?';
+ document.getElementById('predOut').textContent='';
+ const box=document.getElementById('predBtns');box.replaceChildren();
+ ENZYMES.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e.name;b.style.cssText='padding:10px 16px;border-radius:10px;border:1px solid #7c3aed;background:#f5f3ff;color:#4c1d95;cursor:pointer;font-size:1rem';
+  b.onclick=()=>{const acts=ENZYMES.map(x=>[x,activityAt(qPh,x)]).sort((a,c)=>c[1]-a[1]);const best=acts[0][0];
+   document.getElementById('predOut').textContent=(e===best?'Correct. ':'Not this one. ')+best.name+' has the highest model activity ('+Math.round(acts[0][1]*100)+'%) at pH '+qPh.toFixed(1)+' in this model, where every curve is the same kind of bell shape centred on its optimum ('+best.opt.toFixed(1)+'). Real enzymes have differently shaped curves, so this ranking is not a general rule. '+e.name+' is at '+Math.round(activityAt(qPh,e)*100)+'%. All values are from a simplified curve.';};
+  box.appendChild(b);});}
+document.getElementById('predNext').onclick=newQ;newQ();
+window.__ep={activityAt:activityAt,ENZYMES:ENZYMES,get qPh(){return qPh;}};
+</script>
+<script src="bj-menu.js" defer></script></body>
+</html>

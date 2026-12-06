@@ -1,0 +1,339 @@
+# Live reference copies - READ ONLY
+
+The live site https://brainjoy.site serves the pages listed below from a protected release layer (see `.github/workflows/2-wf366.yml`).
+They do not appear as editable source files elsewhere in this repo, which can make them look "missing". They are not missing: they are live and protected.
+
+Rules:
+- The files in this folder are exact copies of what the live site serves, for visibility only.
+- Edits to files in this folder do NOT go live. The release layer is authoritative and overwrites the site on every deploy.
+- Do not delete this folder or its files.
+- To change one of these pages, the change must be made in the release layer (owner process), not here.
+
+Note: `index.html` at repo root is NOT the live homepage. The live homepage copy is `live-reference/index.html`.
+`teacher-portal-home.html` IS live source (repo root) - the release layer only injects the brand style into it at deploy time.
+
+## Pages served from the release layer (reference copy in this folder)
+- `accounting-equation.html` -> https://brainjoy.site/accounting-equation.html
+- `accuracy-play.html` -> https://brainjoy.site/accuracy-play.html
+- `achievements.html` -> https://brainjoy.site/achievements.html
+- `admin-studio.html` -> https://brainjoy.site/admin-studio.html
+- `angle-lab.html` -> https://brainjoy.site/angle-lab.html
+- `ap-chemistry/topic-2.html` -> https://brainjoy.site/ap-chemistry/topic-2.html
+- `ap-chemistry/topic-3.html` -> https://brainjoy.site/ap-chemistry/topic-3.html
+- `assign.html` -> https://brainjoy.site/assign.html
+- `assignments.html` -> https://brainjoy.site/assignments.html
+- `binary-lab.html` -> https://brainjoy.site/binary-lab.html
+- `bjcreate.html` -> https://brainjoy.site/bjcreate.html
+- `bjhome.html` -> https://brainjoy.site/bjhome.html
+- `bjjoin.html` -> https://brainjoy.site/bjjoin.html
+- `bjlive-demo-run.html` -> https://brainjoy.site/bjlive-demo-run.html
+- `bjlive-demo.html` -> https://brainjoy.site/bjlive-demo.html
+- `bjlive.html` -> https://brainjoy.site/bjlive.html
+- `bjplay.html` -> https://brainjoy.site/bjplay.html
+- `bjquiz.html` -> https://brainjoy.site/bjquiz.html
+- `bjreports.html` -> https://brainjoy.site/bjreports.html
+- `bjreset.html` -> https://brainjoy.site/bjreset.html
+- `breakeven-lab.html` -> https://brainjoy.site/breakeven-lab.html
+- `chart-lab.html` -> https://brainjoy.site/chart-lab.html
+- `chemistry-guides.html` -> https://brainjoy.site/chemistry-guides.html
+- `chill-art-play.html` -> https://brainjoy.site/chill-art-play.html
+- `circuit-lab.html` -> https://brainjoy.site/circuit-lab.html
+- `class-create.html` -> https://brainjoy.site/class-create.html
+- `class-join.html` -> https://brainjoy.site/class-join.html
+- `class-show.html` -> https://brainjoy.site/class-show.html
+- `class-teacher.html` -> https://brainjoy.site/class-teacher.html
+- `classroom-copy.html` -> https://brainjoy.site/classroom-copy.html
+- `classroom-tools.html` -> https://brainjoy.site/classroom-tools.html
+- `collections.html` -> https://brainjoy.site/collections.html
+- `colour-lab.html` -> https://brainjoy.site/colour-lab.html
+- `computing-quizzes.html` -> https://brainjoy.site/computing-quizzes.html
+- `confidence-play.html` -> https://brainjoy.site/confidence-play.html
+- `coordinate-lab.html` -> https://brainjoy.site/coordinate-lab.html
+- `curriculum-guide.html` -> https://brainjoy.site/curriculum-guide.html
+- `curriculums.html` -> https://brainjoy.site/curriculums.html
+- `drawing-studio.html` -> https://brainjoy.site/drawing-studio.html
+- `electron-config-lab.html` -> https://brainjoy.site/electron-config-lab.html
+- `elements-of-art.html` -> https://brainjoy.site/elements-of-art.html
+- `engineering-basics.html` -> https://brainjoy.site/engineering-basics.html
+- `enzyme-ph.html` -> https://brainjoy.site/enzyme-ph.html
+- `feature-checklist.html` -> https://brainjoy.site/feature-checklist.html
+- `figurative-language.html` -> https://brainjoy.site/figurative-language.html
+- `flashcards.html` -> https://brainjoy.site/flashcards.html
+- `for-teachers.html` -> https://brainjoy.site/for-teachers.html
+- `fraction-lab.html` -> https://brainjoy.site/fraction-lab.html
+- `game-modes.html` -> https://brainjoy.site/game-modes.html
+- `googleeae3017c3197aded.html` -> https://brainjoy.site/googleeae3017c3197aded.html
+- `guide-atomic-structure.html` -> https://brainjoy.site/guide-atomic-structure.html
+- `guide-balancing-equations.html` -> https://brainjoy.site/guide-balancing-equations.html
+- `guide-chemical-bonding.html` -> https://brainjoy.site/guide-chemical-bonding.html
+- `guide-chemical-equilibrium.html` -> https://brainjoy.site/guide-chemical-equilibrium.html
+- `guide-electron-configuration.html` -> https://brainjoy.site/guide-electron-configuration.html
+- `guide-enthalpy-thermochemistry.html` -> https://brainjoy.site/guide-enthalpy-thermochemistry.html
+- `guide-gas-laws.html` -> https://brainjoy.site/guide-gas-laws.html
+- `guide-molarity-dilution.html` -> https://brainjoy.site/guide-molarity-dilution.html
+- `guide-mole-concept.html` -> https://brainjoy.site/guide-mole-concept.html
+- `guide-ph-and-acids.html` -> https://brainjoy.site/guide-ph-and-acids.html
+- `guide-reaction-rates.html` -> https://brainjoy.site/guide-reaction-rates.html
+- `guide-redox-oxidation-numbers.html` -> https://brainjoy.site/guide-redox-oxidation-numbers.html
+- `guide-stoichiometry.html` -> https://brainjoy.site/guide-stoichiometry.html
+- `guide-titration.html` -> https://brainjoy.site/guide-titration.html
+- `home-classic.html` -> https://brainjoy.site/home-classic.html
+- `hub-accounting.html` -> https://brainjoy.site/hub-accounting.html
+- `hub-arts.html` -> https://brainjoy.site/hub-arts.html
+- `hub-business.html` -> https://brainjoy.site/hub-business.html
+- `hub-computing.html` -> https://brainjoy.site/hub-computing.html
+- `hub-engineering.html` -> https://brainjoy.site/hub-engineering.html
+- `hub-english.html` -> https://brainjoy.site/hub-english.html
+- `hub-humanities.html` -> https://brainjoy.site/hub-humanities.html
+- `hub-law.html` -> https://brainjoy.site/hub-law.html
+- `hub-maths.html` -> https://brainjoy.site/hub-maths.html
+- `hub-pe.html` -> https://brainjoy.site/hub-pe.html
+- `hub-psychology.html` -> https://brainjoy.site/hub-psychology.html
+- `hub-science.html` -> https://brainjoy.site/hub-science.html
+- `index-preview.html` -> https://brainjoy.site/index-preview.html
+- `interactive-worksheet.html` -> https://brainjoy.site/interactive-worksheet.html
+- `latest-posts.html` -> https://brainjoy.site/latest-posts.html
+- `law-basics.html` -> https://brainjoy.site/law-basics.html
+- `learning-worlds.html` -> https://brainjoy.site/learning-worlds.html
+- `legacy-home.html` -> https://brainjoy.site/legacy-home.html
+- `lesson-library.html` -> https://brainjoy.site/lesson-library.html
+- `lesson-planner.html` -> https://brainjoy.site/lesson-planner.html
+- `lesson-present.html` -> https://brainjoy.site/lesson-present.html
+- `lesson-run.html` -> https://brainjoy.site/lesson-run.html
+- `lesson-studio.html` -> https://brainjoy.site/lesson-studio.html
+- `live-game.html` -> https://brainjoy.site/live-game.html
+- `logic-lab.html` -> https://brainjoy.site/logic-lab.html
+- `notes-to-questions.html` -> https://brainjoy.site/notes-to-questions.html
+- `orbit-lab.html` -> https://brainjoy.site/orbit-lab.html
+- `parent-studio.html` -> https://brainjoy.site/parent-studio.html
+- `pe-basics.html` -> https://brainjoy.site/pe-basics.html
+- `ph-scale-litmus.html` -> https://brainjoy.site/ph-scale-litmus.html
+- `plans.html` -> https://brainjoy.site/plans.html
+- `platform/app-stg/classroom.html` -> https://brainjoy.site/platform/app-stg/classroom.html
+- `platform/app-stg/student.html` -> https://brainjoy.site/platform/app-stg/student.html
+- `platform/app-stg/teacher.html` -> https://brainjoy.site/platform/app-stg/teacher.html
+- `platform/app/classroom.html` -> https://brainjoy.site/platform/app/classroom.html
+- `platform/app/typed-author.html` -> https://brainjoy.site/platform/app/typed-author.html
+- `platform/app/typed-bank.html` -> https://brainjoy.site/platform/app/typed-bank.html
+- `platform/app/types-preview.html` -> https://brainjoy.site/platform/app/types-preview.html
+- `portals-staging.html` -> https://brainjoy.site/portals-staging.html
+- `portals.html` -> https://brainjoy.site/portals.html
+- `practice-results.html` -> https://brainjoy.site/practice-results.html
+- `practice.html` -> https://brainjoy.site/practice.html
+- `probability-lab.html` -> https://brainjoy.site/probability-lab.html
+- `projectile-lab.html` -> https://brainjoy.site/projectile-lab.html
+- `psychology-methods.html` -> https://brainjoy.site/psychology-methods.html
+- `question-bank.html` -> https://brainjoy.site/question-bank.html
+- `questions.html` -> https://brainjoy.site/questions.html
+- `quiz-builder.html` -> https://brainjoy.site/quiz-builder.html
+- `quiz-library.html` -> https://brainjoy.site/quiz-library.html
+- `quiz-play.html` -> https://brainjoy.site/quiz-play.html
+- `quiz-study.html` -> https://brainjoy.site/quiz-study.html
+- `reading-lab.html` -> https://brainjoy.site/reading-lab.html
+- `rectangle-lab.html` -> https://brainjoy.site/rectangle-lab.html
+- `reference-sheets.html` -> https://brainjoy.site/reference-sheets.html
+- `reflection-lab.html` -> https://brainjoy.site/reflection-lab.html
+- `resources/atomic-structure-sample.html` -> https://brainjoy.site/resources/atomic-structure-sample.html
+- `resources/fractions-mission-preview.html` -> https://brainjoy.site/resources/fractions-mission-preview.html
+- `resources/fractions-mission.html` -> https://brainjoy.site/resources/fractions-mission.html
+- `resources/lamp-at-gull-point.html` -> https://brainjoy.site/resources/lamp-at-gull-point.html
+- `resources/particle-detectives-student.html` -> https://brainjoy.site/resources/particle-detectives-student.html
+- `resources/particle-detectives-teacher.html` -> https://brainjoy.site/resources/particle-detectives-teacher.html
+- `resources/particle-detectives.html` -> https://brainjoy.site/resources/particle-detectives.html
+- `review-game.html` -> https://brainjoy.site/review-game.html
+- `robot-run-play.html` -> https://brainjoy.site/robot-run-play.html
+- `search.html` -> https://brainjoy.site/search.html
+- `sentence-lab.html` -> https://brainjoy.site/sentence-lab.html
+- `shared-library.html` -> https://brainjoy.site/shared-library.html
+- `signup.html` -> https://brainjoy.site/signup.html
+- `sorting-lab.html` -> https://brainjoy.site/sorting-lab.html
+- `source-analysis.html` -> https://brainjoy.site/source-analysis.html
+- `starter-quizzes.html` -> https://brainjoy.site/starter-quizzes.html
+- `student-dashboard.html` -> https://brainjoy.site/student-dashboard.html
+- `student-join.html` -> https://brainjoy.site/student-join.html
+- `student-studio.html` -> https://brainjoy.site/student-studio.html
+- `study-tips.html` -> https://brainjoy.site/study-tips.html
+- `subjects.html` -> https://brainjoy.site/subjects.html
+- `suggest-a-resource.html` -> https://brainjoy.site/suggest-a-resource.html
+- `teach-profile-staging.html` -> https://brainjoy.site/teach-profile-staging.html
+- `teach-profile.html` -> https://brainjoy.site/teach-profile.html
+- `teacher-dashboard.html` -> https://brainjoy.site/teacher-dashboard.html
+- `teacher-quick-start.html` -> https://brainjoy.site/teacher-quick-start.html
+- `teacher-studio.html` -> https://brainjoy.site/teacher-studio.html
+- `team-challenge.html` -> https://brainjoy.site/team-challenge.html
+- `team-tiles-play.html` -> https://brainjoy.site/team-tiles-play.html
+- `terms.html` -> https://brainjoy.site/terms.html
+- `titration-lab.html` -> https://brainjoy.site/titration-lab.html
+- `tower-climb-play.html` -> https://brainjoy.site/tower-climb-play.html
+- `unplugged-play.html` -> https://brainjoy.site/unplugged-play.html
+- `video-studio.html` -> https://brainjoy.site/video-studio.html
+- `whats-ready.html` -> https://brainjoy.site/whats-ready.html
+- `why-brainjoy.html` -> https://brainjoy.site/why-brainjoy.html
+- `worksheet.html` -> https://brainjoy.site/worksheet.html
+- `index.html` (live homepage) -> https://brainjoy.site/  (copy: `live-reference/index.html`)
+
+## Also release-layer-served (scripts, styles, assets - copies not included)
+- `accuracy-play.js`
+- `achievement-rules.js`
+- `achievements.css`
+- `achievements.js`
+- `assets/jelly/boy-afro.webp`
+- `assets/jelly/boy-blond.webp`
+- `assets/jelly/boy-cap.webp`
+- `assets/jelly/boy-glasses.webp`
+- `assets/jelly/boy-wavy.webp`
+- `assets/jelly/girl-glasses-braids.webp`
+- `assets/jelly/girl-pigtails.webp`
+- `assets/jelly/girl-ponytail-star.webp`
+- `assets/jelly/girl-purple-hijab.webp`
+- `assets/jelly/girl-teal-hijab.webp`
+- `assets/jelly/glossy-robot.webp`
+- `assets/jelly/jelly-alien.webp`
+- `assets/jelly/jelly-cat.webp`
+- `assets/jelly/jelly-fox.webp`
+- `assets/jelly/lab-flask.webp`
+- `assets/jelly/prof-owl.webp`
+- `assets/pics/hero-learning.svg`
+- `assets/pics/how-teach.svg`
+- `assets/pics/live-play.svg`
+- `assets/pics/subjects-world.svg`
+- `assets/pics/trust-safe.svg`
+- `assets/showcase/flashcards.png`
+- `assets/showcase/quiz-game.png`
+- `assets/showcase/teaching-workspace.png`
+- `assets/vendor/pdfjs/LICENSE`
+- `assets/vendor/pdfjs/pdf.min.mjs`
+- `assets/vendor/pdfjs/pdf.renderer.min.mjs`
+- `assets/vendor/pdfjs/pdf.worker.min.mjs`
+- `assets/vendor/qrcode-generator-2.0.4.js`
+- `assets/worlds/adventure.webp`
+- `assets/worlds/city.webp`
+- `assets/worlds/galaxy.webp`
+- `assets/worlds/garden.webp`
+- `assets/worlds/kingdom.webp`
+- `assets/worlds/ocean.webp`
+- `assets/worlds/park.webp`
+- `assets/worlds/reward-bridge.webp`
+- `assets/worlds/reward-camp.webp`
+- `assets/worlds/reward-castle.webp`
+- `assets/worlds/reward-cave.webp`
+- `assets/worlds/reward-chest.webp`
+- `assets/worlds/reward-dome.webp`
+- `assets/worlds/reward-fish.webp`
+- `assets/worlds/reward-flowers.webp`
+- `assets/worlds/reward-house.webp`
+- `assets/worlds/reward-molecule.webp`
+- `assets/worlds/reward-planet.webp`
+- `assets/worlds/reward-rocket.webp`
+- `assets/worlds/reward-satellite.webp`
+- `assets/worlds/reward-tree.webp`
+- `assets/worlds/reward-turtle.webp`
+- `assets/worlds/reward-wheel.webp`
+- `assets/worlds/science.webp`
+- `bj-code-card.js`
+- `bj-docread.js`
+- `bj-docwrite.js`
+- `bj-menu.js`
+- `bj-session.js`
+- `bjlive-mock.js`
+- `bjlive.css`
+- `bjlive.js`
+- `bjreports.js`
+- `bjreset.js`
+- `brainjoy-apple-touch.png`
+- `brainjoy-character.svg`
+- `brainjoy-icon.png`
+- `brainjoy-logo-lime.svg`
+- `brainjoy-logo.svg`
+- `brainjoy-og.png`
+- `buddy.js`
+- `chill-art-play.js`
+- `class-common.js`
+- `classroom-copy.css`
+- `classroom-copy.js`
+- `collections.js`
+- `confidence-play.js`
+- `drawing-canvas.js`
+- `drawing-store.js`
+- `drawing-studio.js`
+- `game-modes.css`
+- `game-modes.js`
+- `game-ui.js`
+- `guides.css`
+- `home-music.js`
+- `home-workflows.css`
+- `interactive-worksheet.js`
+- `learning-worlds.css`
+- `learning-worlds.js`
+- `legacy-entry.js`
+- `lesson-docexport.js`
+- `lesson-docimport.js`
+- `lesson-library.js`
+- `lesson-planner.js`
+- `lesson-present.js`
+- `lesson-run.js`
+- `lesson-store.js`
+- `lesson-studio.css`
+- `lesson-studio.js`
+- `live-fun.js`
+- `live-game.js`
+- `pdf-slides.js`
+- `platform/app-stg/class-common-stg.js`
+- `platform/app-stg/classroom.css`
+- `platform/app-stg/classroom.js`
+- `platform/app-stg/config.js`
+- `platform/app/classroom.css`
+- `platform/app/classroom.js`
+- `platform/app/config.js`
+- `platform/app/feedback.css`
+- `platform/app/i18n-core.js`
+- `platform/app/notices.css`
+- `platform/app/question-bank-v2-core.js`
+- `platform/app/question-destinations.js`
+- `platform/app/question-types-core.js`
+- `platform/app/typed-author-config.js`
+- `platform/app/typed-author-i18n.js`
+- `platform/app/typed-author.css`
+- `platform/app/typed-author.js`
+- `platform/app/typed-bank-config.js`
+- `platform/app/typed-bank-i18n.js`
+- `platform/app/typed-bank.js`
+- `platform/app/typed-set-core.js`
+- `platform/app/types-preview-config.js`
+- `platform/app/types-preview.js`
+- `practice-results.js`
+- `progress.js`
+- `question-bank.js`
+- `question-response.css`
+- `question-response.js`
+- `quiz-store.js`
+- `quiz-study.js`
+- `ready-made-2.js`
+- `ready-made-3.js`
+- `ready-made-4.js`
+- `ready-made-5.js`
+- `ready-made-6.js`
+- `ready-made.js`
+- `review-game.js`
+- `robot-run-play.js`
+- `search-index.json`
+- `search.js`
+- `shared-library.js`
+- `shortcuts.css`
+- `signup.js`
+- `slide-library.js`
+- `slide-results.js`
+- `slide-store.js`
+- `slider-input.js`
+- `solo-reports.js`
+- `teaching-workspace.css`
+- `teaching-workspace.js`
+- `team-tiles-play.js`
+- `tower-climb-play.js`
+- `unplugged-play.js`
+- `video-store.js`
+- `video-studio.js`
+- `worksheet.js`
+- `world-art.js`
+- `world-game.js`
+- `world-store.js`

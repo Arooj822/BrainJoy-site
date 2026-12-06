@@ -1,0 +1,73 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/breakeven-lab.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-even lab: costs, revenue and profit | BrainJoy</title>
+<meta name="description" content="Change price, fixed costs and unit cost and watch the break-even point move on a chart. A free simulated Business lab with practice questions. No account.">
+<link rel="canonical" href="https://brainjoy.site/breakeven-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy"><meta property="og:title" content="Break-even lab | BrainJoy"><meta property="og:description" content="Explore break-even with sliders and a live chart. Free, no account.">
+<meta property="og:url" content="https://brainjoy.site/breakeven-lab.html"><meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:18px}h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}h2{color:#4a1a7a;font-size:21px;margin:22px 0 6px}
+.badge{display:inline-block;background:#f0e6ff;border:1px solid #cdb9e6;color:#4a1a7a;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.panel{background:#fff;border:1px solid #e3d6f2;border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.row label{flex:0 0 190px;font-weight:600}.row input[type=range]{flex:1 1 180px;min-width:0}.row output{min-width:70px;font-weight:700}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.out div{background:#f6f0ff;border-radius:8px;padding:8px 10px;font-weight:700}.out small{display:block;font-weight:400;color:#5d5670}
+#res{margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff8ec;border:1px solid #f0d9a8}
+svg{width:100%;height:auto;background:#fbf9ff;border-radius:8px}
+details{margin:8px 0;padding:8px 10px;border:1px solid #e3d6f2;border-radius:8px;background:#fff}summary{cursor:pointer;font-weight:600}
+.note{font-size:14px;color:#5d5670}
+</style></head><body>
+<header><a href="hub-business.html">&larr; Business hub</a><a href="simulations.html">Simulations</a></header>
+<main>
+<h1>Break-even lab</h1>
+<p><span class="badge">Simulated lab, original BrainJoy code</span></p>
+<p>A small business has fixed costs it pays whatever it sells, and a cost for each unit it makes. The <b>break-even point</b> is the number of units where revenue equals total cost. Move the sliders and watch the lines.</p>
+<div class="panel">
+<div class="row"><label for="p">Selling price per unit</label><input id="p" type="range" min="1" max="50" step="1" value="12"><output id="po"></output></div>
+<div class="row"><label for="v">Variable cost per unit</label><input id="v" type="range" min="0" max="40" step="1" value="5"><output id="vo"></output></div>
+<div class="row"><label for="f">Fixed costs</label><input id="f" type="range" min="0" max="2000" step="50" value="700"><output id="fo"></output></div>
+<div class="row"><label for="q">Units sold</label><input id="q" type="range" min="0" max="400" step="5" value="150"><output id="qo"></output></div>
+<svg id="ch" viewBox="0 0 600 300" role="img" aria-label="Chart of revenue and total cost against units sold"></svg>
+<div class="out"><div id="be"></div><div id="rev"></div><div id="tc"></div><div id="pr"></div></div>
+<div id="res" role="status" aria-live="polite"></div>
+</div>
+<h2>How it works</h2>
+<p>Contribution per unit = price - variable cost. Break-even units = fixed costs / contribution per unit. Profit = revenue - total cost, where total cost = fixed costs + variable cost per unit x units. If the price is not above the variable cost and there are fixed costs, there is no break-even point, because each sale loses money or adds nothing. With no fixed costs, a price equal to the unit cost breaks even at every quantity, and a price below it breaks even only at zero sales.</p>
+<h2>Practice</h2>
+<details><summary>1. Fixed costs are 600, price is 10, variable cost is 4. What is the break-even number of units?</summary><p>Contribution = 10 - 4 = 6. Break-even = 600 / 6 = <b>100 units</b>. Set the sliders to check.</p></details>
+<details><summary>2. Same business sells 150 units. What is the profit?</summary><p>Revenue = 150 x 10 = 1500. Total cost = 600 + 150 x 4 = 1200. Profit = <b>300</b>. The margin of safety is 150 - 100 = 50 units.</p></details>
+<details><summary>3. The owner raises the price to 12. What happens to break-even?</summary><p>Contribution = 12 - 4 = 8, so break-even = 600 / 8 = <b>75 units</b>. A higher price lowers break-even, though real customers may buy fewer units.</p></details>
+<details><summary>4. Fixed costs rise to 900 at price 10 and variable cost 4. Break-even?</summary><p>900 / 6 = <b>150 units</b>. Higher fixed costs raise break-even.</p></details>
+<p class="note">This is a simplified model for learning. It assumes one product, a constant price and a constant cost per unit, and it ignores tax, discounts and changes in demand. Numbers are made up. Nothing is saved or sent anywhere.</p>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function m(x){return '$'+(Math.round(x*100)/100).toLocaleString()}
+function upd(){var p=+$('p').value,v=+$('v').value,f=+$('f').value,q=+$('q').value;
+$('po').textContent=m(p);$('vo').textContent=m(v);$('fo').textContent=m(f);$('qo').textContent=q+' units';
+var c=p-v,be=c>0?f/c:null,rev=p*q,tc=f+v*q,pr=rev-tc;
+$('be').innerHTML='Break-even<small>'+(be===null?(f===0?(p===v?'every quantity (profit is always $0)':'0 units only (every sale adds to the loss)'):'none (price not above unit cost)'):(f===0?'0 units':(be%1===0?be+' units':'about '+(Math.round(be*100)/100)+', so '+Math.ceil(be)+' whole units')))+'</small>';
+$('rev').innerHTML='Revenue<small>'+m(rev)+'</small>';$('tc').innerHTML='Total cost<small>'+m(tc)+'</small>';$('pr').innerHTML='Profit<small>'+(pr<0?'loss of '+m(-pr):m(pr))+'</small>';
+var r;if(be===null){if(f===0&&p===v)r='With no fixed costs and a price equal to the unit cost, revenue equals total cost at every quantity, so the business breaks even whatever it sells (profit stays at $0).';else if(f===0)r=(q===0?'With no sales there is no cost and no revenue, so the business breaks even only at 0 units. ':'')+'The price is below the unit cost, so every unit sold adds to the loss. The business breaks even only by selling nothing.';else r='Each unit sells for no more than it costs to make, so selling more never reaches break-even.'}
+else if(q>=be)r='You sell '+q+' units, which is '+Math.floor(q-be)+' more than break-even ('+Math.ceil(be)+'). The business makes a profit of '+m(pr)+'.';
+else r='You sell '+q+' units, which is '+Math.ceil(be-q)+' short of break-even ('+Math.ceil(be)+'). The business makes a loss of '+m(-pr)+'.';
+if(be!==null&&be>400)r+=' Break-even is at '+Math.ceil(be)+' units, beyond the 400 units shown on the chart.';
+if(be!==null&&Math.abs(q-be)<0.5)r='Selling '+q+' units is about the break-even point: revenue equals total cost.';
+$('res').textContent=r;
+var X=400,ymax=Math.max(p*X,f+v*X,1),W=600,H=300,L=44,B=24;
+function sx(x){return L+(W-L-8)*x/X}function sy(y){return H-B-(H-B-10)*y/ymax}
+var s='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-8)+'" y2="'+(H-B)+'" stroke="#999"/><line x1="'+L+'" y1="10" x2="'+L+'" y2="'+(H-B)+'" stroke="#999"/>';
+s+='<text x="'+(W/2)+'" y="'+(H-4)+'" font-size="12" text-anchor="middle" fill="#555">Units sold (0 to 400)</text><text x="4" y="16" font-size="11" fill="#555">'+m(ymax)+'</text><text x="4" y="'+(H-B)+'" font-size="11" fill="#555">$0</text>';
+s+='<line x1="'+sx(0)+'" y1="'+sy(f)+'" x2="'+sx(X)+'" y2="'+sy(f+v*X)+'" stroke="#e0485a" stroke-width="3"/><line x1="'+sx(0)+'" y1="'+sy(0)+'" x2="'+sx(X)+'" y2="'+sy(p*X)+'" stroke="#2e8b57" stroke-width="3"/>';
+s+='<line x1="'+sx(0)+'" y1="'+sy(f)+'" x2="'+sx(X)+'" y2="'+sy(f)+'" stroke="#e0485a" stroke-dasharray="4 4"/>';
+if(be!==null&&be<=X){s+='<circle cx="'+sx(be)+'" cy="'+sy(p*be)+'" r="6" fill="#f0a030" stroke="#333"/>'}
+s+='<line x1="'+sx(q)+'" y1="10" x2="'+sx(q)+'" y2="'+(H-B)+'" stroke="#7024b7" stroke-dasharray="3 3"/>';
+s+='<text x="'+(L+8)+'" y="'+(H-B-8)+'" font-size="12" fill="#2e8b57">Revenue (green)</text><text x="'+(L+130)+'" y="'+(H-B-8)+'" font-size="12" fill="#e0485a">Total cost (red), fixed cost dashed</text>';
+$('ch').innerHTML=s}
+['p','v','f','q'].forEach(function(i){$(i).oninput=upd});upd()})();
+</script></body></html>

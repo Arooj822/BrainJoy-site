@@ -1,0 +1,29 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/bjjoin.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a game | BrainJoy</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Enter a game PIN to join a BrainJoy Live game. Limited test for invited adult testers.">
+<link rel="icon" href="brainjoy-character.svg" type="image/svg+xml">
+<link href="assets/vendor/fonts-2.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#17142B;background:radial-gradient(circle at 85% 10%,#8a2be2 0,transparent 45%),linear-gradient(160deg,#5a16d8,#2a0878);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
+.lg{background:#fff;border-radius:16px;padding:10px 20px;display:block}.logo{height:64px;display:block}
+.card{background:#fff;border-radius:10px;padding:16px;width:min(320px,100%);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.card label{display:block;text-align:center;font-weight:800;margin-bottom:8px}
+#pin{width:100%;font:800 22px Inter;text-align:center;padding:14px;border:2px solid #cfc7e6;border-radius:6px;color:#17142B;letter-spacing:2px}
+#go{width:100%;margin-top:10px;background:#333;color:#fff;border:0;border-bottom:4px solid #111;border-radius:6px;padding:14px;font:800 18px Inter;cursor:pointer}
+#err{color:#a32;font-weight:700;text-align:center;min-height:20px;margin-top:6px;font-size:14px}
+.note{color:#fff;text-align:center;max-width:420px;font-size:14px;line-height:1.5}.note a{color:#FFC53D}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFC53D;outline-offset:3px}
+</style></head><body>
+<a class="lg" href="bjhome.html" aria-label="BrainJoy home"><img class="logo" src="brainjoy-logo.svg" alt="BrainJoy"></a>
+<form class="card" id="f"><label for="pin">PIN</label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Enter PIN"><div id="err" role="alert"></div><button id="go" type="submit">Join</button></form>
+<p class="note">BrainJoy Live is a limited test for invited adult testers. It needs a sign-in, has no age or guardian check and is not for children. Want a pretend game instead? <a href="bjlive-demo.html">Open the demo</a>. Or <a href="bjhome.html">go to My BrainJoy</a>.</p>
+<script>
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var p=document.getElementById('pin').value.replace(/\D/g,'');if(p.length<4){document.getElementById('err').textContent='Enter the game PIN from your host.';return}location.href='bjlive.html?pin='+encodeURIComponent(p)};
+document.getElementById('pin').focus();
+</script></body></html>

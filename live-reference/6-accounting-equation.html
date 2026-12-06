@@ -1,0 +1,56 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/accounting-equation.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounting equation practice: assets, liabilities and equity | BrainJoy</title>
+<meta name="description" content="Seven short questions on assets, liabilities and equity using small made-up numbers, plus a table task for a fictional bike stall. Free, no account.">
+<link rel="canonical" href="https://brainjoy.site/accounting-equation.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy"><meta property="og:title" content="Accounting equation practice: assets, liabilities and equity | BrainJoy"><meta property="og:description" content="Seven short questions on assets, liabilities and equity using small made-up numbers, plus a table task for a fictional bike stall. Free, no account.">
+<meta property="og:url" content="https://brainjoy.site/accounting-equation.html"><meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:820px;margin:0 auto;padding:18px}h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}h2{color:#4a1a7a;font-size:21px;margin:22px 0 6px}
+.badge{display:inline-block;background:#f0e6ff;border:1px solid #cdb9e6;color:#4a1a7a;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.src{background:#fffaf0;border:1px solid #e8d9b5;border-left:6px solid #c9a24a;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:Georgia,serif}
+.src small{display:block;color:#6b5b2e;font-family:system-ui,sans-serif;margin-bottom:6px}
+.q{border:1px solid #e3d6f2;border-radius:10px;padding:12px;margin:12px 0;background:#fff}.q p{margin:0 0 6px}.q label{display:block;margin-top:6px;padding:8px 10px;border:1px solid #eee;border-radius:8px;cursor:pointer}.q input{margin-right:8px}
+.fb{margin-top:8px;padding:8px 10px;border-radius:8px;display:none}.fb.ok{background:#e5f6ec;border:1px solid #2e8b57}.fb.no{background:#fff4e5;border:1px solid #d98b2b}
+button{font:inherit;padding:11px 18px;border-radius:9px;border:1px solid #7024b7;background:#7024b7;color:#fff;font-weight:700;cursor:pointer;margin:8px 8px 0 0;min-height:44px}button.alt{background:#f6f0ff;color:#4a1a7a}
+.score{margin-top:12px;padding:12px;border-radius:10px;background:#f6f0ff;font-weight:700;display:none}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid #cdb9e6;border-radius:8px}
+.note{font-size:14px;color:#5d5670}
+</style></head><body>
+<header><a href="hub-accounting.html">&larr; Accounting &amp; Finance hub</a><a href="resource-library.html">Library</a></header>
+<main>
+<h1>Accounting equation practice</h1>
+<p><span class="badge">Original BrainJoy worksheet</span></p>
+<p>Accounting records how a business's money and debts change. This practice uses the basic accounting equation, <b>Assets = Liabilities + Equity</b>, with small made-up numbers. Assets are what the business owns. Liabilities are what it owes. Equity is the owner's share. Pick the answer, check, and read why. This is a simplified introduction and ignores tax and many real-world rules.</p>
+<div id="quiz"></div>
+<button id="chk" type="button">Check my answers</button><button id="rst" type="button" class="alt">Start again</button>
+<div class="score" id="score" role="status" aria-live="polite"></div>
+<h2>Now build a small table</h2>
+<p>Nadia runs a made-up bike repair stall. Write the three amounts (assets, liabilities, equity) after each event: (1) she puts in 300 cash; (2) she buys tools worth 120 and agrees to pay later; (3) she pays 50 of what she owes. Check that assets always equal liabilities plus equity. Nothing you type is saved or sent anywhere.</p>
+<textarea aria-label="Your three lines of amounts"></textarea>
+<details style="margin-top:10px"><summary><b>Show a sample answer</b></summary><p>After (1): assets 300, liabilities 0, equity 300. After (2): assets 420 (cash 300 plus tools 120), liabilities 120, equity 300. After (3): assets 370 (cash 250 plus tools 120), liabilities 70, equity 300. Each time, assets equal liabilities plus equity: 300 = 0 + 300, 420 = 120 + 300 and 370 = 70 + 300.</p></details>
+<h2>Quick guide</h2>
+<ul><li><b>Asset:</b> something the business owns or is owed, such as cash or tools.</li><li><b>Liability:</b> something the business owes, such as a loan or unpaid bill.</li><li><b>Equity:</b> the owner's share. It equals assets minus liabilities.</li><li>Every event changes the amounts so that the equation still balances.</li></ul>
+<p>For another business task, try the <a href="breakeven-lab.html">Break-even lab</a>.</p>
+<p><b>Teacher note:</b> use the quiz as a ten-minute starter, then the table as written practice. Ask students to say which side of the equation each event touches before they calculate.</p>
+<p class="note">Educational practice, not tied to any exam board. Please check anything you use in class against your own course.</p>
+</main>
+<script>
+(function(){
+var Q=[["Which equation is the basic accounting equation?", ["Assets = Liabilities + Equity", "Assets = Liabilities - Equity", "Equity = Assets + Liabilities", "Assets = Revenue + Expenses"], 0, "Everything a business owns (assets) is paid for either by what it owes (liabilities) or by the owner's share (equity)."], ["A business has assets of 500 and liabilities of 200. What is its equity?", ["300", "700", "100", "200"], 0, "Equity = Assets - Liabilities = 500 - 200 = 300."], ["The owner puts 1,000 of her own cash into the business. What changes?", ["Assets and equity both go up by 1,000", "Assets and liabilities both go up by 1,000", "Only assets go up", "Liabilities go down by 1,000"], 0, "The business gets cash (an asset). The money came from the owner, so equity goes up by the same amount. The equation still balances."], ["A business buys 400 of supplies and agrees to pay later. What changes?", ["Assets go up by 400 and liabilities go up by 400", "Assets go up by 400 and equity goes up by 400", "Assets go down by 400 and liabilities go up by 400", "Only liabilities go up"], 0, "It now has supplies (an asset) and a debt to the supplier (a liability). Both sides rise by 400."], ["A business pays 150 cash to reduce a loan. What changes?", ["Cash (an asset) and liabilities both go down by 150", "Assets go up and liabilities go down", "Equity and cash both go down by 150", "Only cash goes down"], 0, "Paying the loan uses cash, so assets fall. The debt is smaller, so liabilities fall by the same amount."], ["Which of these is an asset?", ["Cash in the business bank account", "A loan owed to a bank", "Money owed to a supplier", "The owner's share of the business"], 0, "An asset is something the business owns or is owed. A loan and money owed to a supplier are liabilities. The owner's share is equity."], ["A business sells goods for 600 cash. Ignore all costs. What changes?", ["Cash (an asset) and equity both go up by 600", "Cash and liabilities both go up by 600", "Cash goes up and equity goes down", "Only liabilities go up"], 0, "Selling for cash increases assets. The profit belongs to the owner, so equity rises by the same amount."]];
+var qz=document.getElementById('quiz'),sc=document.getElementById('score'),ord=[];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(){qz.innerHTML='';ord=[];sc.style.display='none';Q.forEach(function(q,i){var idx=sh([0,1,2,3]);ord.push(idx);var d=document.createElement('div');d.className='q';var h='<p><b>'+(i+1)+'.</b> '+q[0]+'</p>';idx.forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+q[1][o]+'</label>'});h+='<div class="fb" role="status"></div>';d.innerHTML=h;qz.appendChild(d)})}
+document.getElementById('chk').onclick=function(){var r=0,b=0;[].forEach.call(qz.children,function(d,i){var q=Q[i],fb=d.querySelector('.fb'),c=d.querySelector('input:checked');fb.style.display='block';
+if(!c){b++;fb.className='fb no';fb.textContent='No answer chosen. Best answer: '+q[1][0]+'. '+q[3];return}
+if(ord[i][+c.value]===0){r++;fb.className='fb ok';fb.textContent='Correct. '+q[3]}else{fb.className='fb no';fb.textContent='Not quite. Best answer: '+q[1][0]+'. '+q[3]}});
+sc.style.display='block';sc.textContent='Score: '+r+' out of '+Q.length+(b?' ('+b+' not answered)':'')+'.'};
+document.getElementById('rst').onclick=load;load();
+})();
+</script></body></html>

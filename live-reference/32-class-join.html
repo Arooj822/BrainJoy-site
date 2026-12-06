@@ -1,0 +1,36 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/class-join.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Student portal | BrainJoy</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:#17142B;line-height:1.5}header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:#3D0BA6}main{max-width:620px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:0 0 8px;color:#3D0BA6}h2{font-size:20px;margin:0 0 8px}.stg{background:#FFF1B8;border:1px solid #E5C95A;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}.card{background:#fff;border:1px solid #E4D9FF;border-radius:16px;padding:16px;margin:12px 0}label{display:block;font-weight:600;margin:10px 0 4px}input,select{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cfc5ee;border-radius:10px;background:#fff}button{font:inherit;font-weight:700;background:#3D0BA6;color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#fff;color:#3D0BA6;border:2px solid #3D0BA6}.note{color:#4a4670;font-size:14px}.err{color:#a1122b;font-weight:600}.ok{color:#0b6b3a;font-weight:600}[hidden]{display:none!important}label.opt{font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0;padding:8px;border:1px solid #E4D9FF;border-radius:10px}label.opt input{width:auto}a{color:#3D0BA6}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3D0BA6;outline-offset:2px}</style></head><body>
+<header>BrainJoy &middot; Student portal</header><main>
+<h1>Student portal</h1>
+
+<p class="note" id="status" role="status" aria-live="polite"></p>
+<section id="joinBox" class="card"><h2>Join a class</h2>
+<label for="code">Class code from your teacher</label><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="nick">Nickname (not your real name)</label><input id="nick" maxlength="24" autocomplete="off">
+<p class="note">Pick a nickname, not your real name: 2 to 24 letters, numbers, spaces, dots, dashes or underscores. No email, no phone number, no rude words. Your teacher sees only your nickname. No account and no email needed.</p>
+<button id="go" type="button">Join class</button></section>
+<section id="quizBox" hidden></section>
+<p class="note"><a href="portals.html">&larr; All portals</a></p>
+<script src="class-common.js"></script>
+<script>
+var BAD=["fuck","shit","bitch","asshole","bastard","cunt","whore","slut","nigger","nigga","faggot","retard","rape","rapist","porn","penis","vagina","boobs","pussy","cock","anal","nazi","piss","twat","wank","dick","sexy"];
+function normNick(s){return s.toLowerCase().replace(/[\s._-]+/g,"").replace(/[013457@$!]/g,function(c){return{"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s","!":"i"}[c]})}
+function badNick(n){var t=normNick(n);for(var i=0;i<BAD.length;i++){if(t.indexOf(BAD[i])>-1)return true}return false}
+var LAST=0;(function(){var m=location.search.match(/[?&]code=([A-Za-z0-9]{8,64})/);if(m){$("code").value=m[1];if(history.replaceState)history.replaceState(null,"",location.pathname)}})();
+$("go").onclick=async function(){var code=$("code").value.trim(),nick=$("nick").value.trim();if(!code||!nick){say("Enter the class code and a nickname.",1);return}if(nick.replace(/[^A-Za-z0-9 ._-]/g,"").trim().length<2||/[@]|\d{6,}/.test(nick)){say("Use a nickname of 2 or more letters or numbers. Do not use your real name, an email or a phone number.",1);return}if(badNick(nick)){say("That nickname is not allowed. Pick a different one.",1);return}
+if(Date.now()-LAST<3000){say("Please wait a moment.",1);return}LAST=Date.now();
+try{if(!TOK){var j=await http("/auth/v1/signup",{});TOK=j.access_token}
+var c=await rpc("bj_kid_join_class",{p_code:code,p_nick:nick});$("joinBox").hidden=true;say("You joined "+c.title+".");list()}catch(e){say(e.message,1)}};
+async function list(){var d=await rpc("bj_dashboard"),done={};d.results.forEach(function(r){done[r.assignment_id]=r});var h='<div class="card"><h2>Your quizzes</h2>';
+d.assignments.forEach(function(a){var r=done[a.id];h+='<p>'+esc(a.title)+' '+(r?'<b class="ok">Done: '+r.score+' / '+r.total+'</b>':a.closed?'<span class="note">(closed)</span>':'<button type="button" data-id="'+a.id+'">Start</button>')+'</p>'});
+if(!d.assignments.length)h+='<p class="note">No quizzes yet. Your teacher will add one.</p>';$("quizBox").innerHTML=h+'</div>';$("quizBox").hidden=false}
+$("quizBox").addEventListener("click",async function(ev){var b=ev.target.closest("button[data-id]");if(!b)return;try{var a=await rpc("bj_get_assignment",{p_id:b.dataset.id});
+var h='<div class="card"><h2>'+esc(a.title)+'</h2><form id="qf">'+a.questions.map(function(q,i){return'<fieldset style="border:0;padding:0"><legend style="font-weight:600;margin-top:12px">'+(i+1)+'. '+esc(q.text)+'</legend>'+(q.options||[]).map(function(o,k){return'<label class="opt"><input type="radio" name="q'+i+'" value="'+k+'"> '+esc(o)+'</label>'}).join("")+'</fieldset>'}).join("")+'<button type="submit">Submit answers</button></form></div>';$("quizBox").innerHTML=h;
+$("qf").onsubmit=async function(e){e.preventDefault();var ans=[];for(var i=0;i<a.questions.length;i++){var s=document.querySelector("input[name=q"+i+"]:checked");if(!s){say("Answer every question.",1);return}ans.push(Number(s.value))}
+try{var r=await rpc("bj_submit",{p_id:a.id,p_answers:ans});say("Score: "+r.score+" / "+r.total+".");list()}catch(x){say(x.message,1)}}}catch(e){say(e.message,1)}});
+</script></body></html>

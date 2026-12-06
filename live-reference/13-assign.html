@@ -1,0 +1,114 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/assign.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assign settings | BrainJoy</title>
+<link rel="icon" href="favicon.ico"><meta name="robots" content="noindex">
+<style>
+:root{--pur:#3D0BA6;--ink:#17142B;--line:#E8DCC6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:var(--ink);line-height:1.5}
+header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:var(--pur)}header a{color:var(--pur);text-decoration:none}
+.wrap{max-width:1720px;margin:0 auto;padding:22px clamp(14px,3vw,44px) 70px}
+h1{font-family:Fraunces,Georgia,serif;font-size:32px;margin:6px 0 4px}.sub{color:#6b6478;font-size:14px;margin:0 0 16px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.tnav{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 0 var(--line)}
+.tnav a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+.tnav a.on{background:#EFE6FF;color:var(--pur);font-weight:800}.tnav .cap{font-size:11px;font-weight:800;color:#9a8fb5;letter-spacing:.08em;margin:10px 4px 4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:700 13px Inter,sans-serif;cursor:pointer}.tab.on{background:var(--pur);border-color:var(--pur);color:#fff}
+select,input[type=datetime-local],input[type=search]{padding:9px 12px;border:2px solid var(--line);border-radius:12px;font:600 14px Inter,sans-serif;background:#fff;max-width:100%}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#6b6478;text-align:left;padding:12px 14px;border-bottom:2px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid #F0E6D2;font-size:14px;vertical-align:middle}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800}.s-open{background:#DDF6E8;color:#146C3B}.s-not{background:#FFF0C7;color:#8A5A00}.s-closed{background:#ECE6F7;color:#4A3A7A}
+.btn{border:2px solid #D9C8FF;background:#fff;color:var(--pur);border-radius:999px;padding:6px 14px;font:800 13px Inter,sans-serif;cursor:pointer;margin:2px 4px 2px 0}.btn:hover{background:#F3EDFF}.btnP{background:var(--pur);color:#fff;border-color:var(--pur)}
+.status{margin:10px 0;font-size:14px}.err{color:#B3261E}.ok{color:#1B7F4C}.empty{padding:26px;text-align:center;color:#6b6478}
+.panel{padding:16px 18px;background:#FBF7FF;border-top:2px solid var(--line)}.panel h3{margin:0 0 8px;font-size:16px}
+.bar2{height:10px;border-radius:6px;background:#EFE6FF;overflow:hidden;min-width:120px}.bar2>i{display:block;height:100%;background:#2BB6A5}
+.muted{color:#6b6478;font-size:13px}.lab{font-size:12px;font-weight:700;color:#6b6478;display:block;margin:6px 0 3px}
+.pgrid{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:16px 12px 60px}}
+</style><style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:14px 0 0}
+.tb{border:0;background:none;padding:10px 16px;font:800 14px Inter,sans-serif;color:#6b6478;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}.tb.on{color:var(--pur);border-bottom-color:var(--pur)}
+.prem{display:inline-block;background:#FFE9B8;color:#7A4B00;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-left:6px;white-space:nowrap}
+.set{display:grid;grid-template-columns:200px minmax(0,560px);gap:14px 28px;align-items:center;padding:18px 22px;border-top:1px solid #F0E6D2}.set:first-child{border-top:0}
+.set .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6b6478}
+.dis{opacity:.55;pointer-events:none}.set select,.set input[type=datetime-local],.set input[type=text]{width:100%}
+.radio{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:14px}.radio label{display:flex;gap:6px;align-items:center}
+.quizbox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:14px 0;box-shadow:0 3px 0 var(--line)}
+.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btnA{background:var(--pur);color:#fff;border:0;border-radius:999px;padding:12px 28px;font:800 15px Inter,sans-serif;cursor:pointer;box-shadow:0 3px 0 #2A0A6E}.btnA:disabled{opacity:.5;cursor:default}
+.note{font-size:13px;color:#6b6478;margin:4px 0}
+@media(max-width:760px){.set{grid-template-columns:1fr;gap:6px;padding:14px}}
+</style></head><body>
+<header><a href="index.html">BrainJoy</a> &middot; Teacher portal</header>
+<main class="wrap"><div class="layout"><nav class="tnav" aria-label="Teacher areas">
+<a href="class-teacher.html">Dashboard</a><a href="class-teacher.html#classes">My classes</a><a href="assignments.html">Assignments</a>
+<div class="cap">LIBRARY</div><a href="quiz-library.html">Quiz Library &amp; Assign</a><a href="shared-library.html">Shared quizzes</a><div class="cap">CREATE</div><a href="teacher-studio.html">Teacher Studio</a></nav>
+<div><h1>Assign settings</h1><p class="sub">Choose who gets this quiz and when it opens and closes.</p>
+<div id="box"><p class="empty">Loading&hellip;</p></div></div></div></main>
+<script src="quiz-store.js?v=220"></script><script src="ready-made.js?v=2"></script><script src="ready-made-2.js?v=2"></script><script src="ready-made-3.js?v=2"></script><script src="ready-made-4.js?v=2"></script><script src="ready-made-5.js?v=2"></script><script src="ready-made-6.js?v=3"></script>
+<script>
+var stage=new URLSearchParams(location.search).get("stage")==="1";
+var SB=stage?"https://aeygevgojndyxeurqlvj.supabase.co":"https://kxqjyqohhjkggtqnwubd.supabase.co";
+var KEY=stage?"sb_publishable_XLHToz1SfUIyLDMlQkXgJA_4YG9XajH":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4cWp5cW9oaGprZ2d0cW53dWJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyNjc5OTcsImV4cCI6MjA3NTg0Mzk5N30.5i3FOotMp470xJ3q5eyjxefg2crOEpXFxuW0M1DOCPo";
+var TOKK=stage?"bj_tok_stage":"bj_tok",TOK=null;try{TOK=localStorage.getItem(TOKK)}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+async function rpc(fn,args){var r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+TOK},body:JSON.stringify(args||{})});var j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.msg))||("Error "+r.status));return j}
+var DR=null;try{DR=JSON.parse(sessionStorage.getItem("bj_assign_draft")||"null")}catch(e){}
+var OKT={mcq:1,tf:1,short:1,multi:1,fill:1,num:1,order:1,match:1,sort:1,label:1,hotspot:1,poll:1,cloud:1,brainstorm:1,scale:1};
+var QL=[],TAB="cb",ST={cls:"",open:"",close:"",op:"auto",cp:"auto"},CL=[];
+var PR='';
+function say(m,bad){var s=$("st");if(s){s.textContent=m;s.className="status "+(bad?"err":"ok")}}
+function row(k,inner,dis){if(dis)return"";return'<div class="set'+(dis?" dis":"")+'"><div class="k">'+k+(dis?PR:"")+'</div><div>'+inner+'</div></div>'}
+function pane(){
+  if(TAB==="cb")return row("Class / group",'<select id="cls" aria-label="Class"><option value="">Select a class to assign</option>'+CL.map(function(c){return'<option value="'+esc(c.id)+'"'+(ST.cls===c.id?" selected":"")+'>'+esc(c.title)+'</option>'}).join("")+'</select>'+(CL.length?'':'<p class="note">You have no classes yet. <a href="class-create.html">Create a class</a> first.</p>'))+
+   row("Students",'<div class="radio"><label><input type="radio" checked> All students in the class</label><label class="dis"><input type="radio" disabled> Specific students</label></div>')+
+   row("Open date",'<input type="datetime-local" id="od" value="'+ST.open+'"><p class="note">Empty means open as soon as you assign.</p>')+
+   row("Close date",'<input type="datetime-local" id="cd" value="'+ST.close+'"><p class="note">Empty means open until you close it. Times use this device\'s clock.</p>')+
+   row("Open policy",'<select id="op"><option value="auto"'+(ST.op==="auto"?" selected":"")+'>Automatically on the open date</option><option value="manual"'+(ST.op==="manual"?" selected":"")+'>Manually (stays closed until I open it)</option></select>')+
+   row("Close policy",'<select id="cp"><option value="auto"'+(ST.cp==="auto"?" selected":"")+'>Automatically on the close date</option><option value="manual"'+(ST.cp==="manual"?" selected":"")+'>Manually (stays open until I close it)</option></select>')+
+   row("Tags",'<input type="text" disabled placeholder="Add tags">',1);
+  if(TAB==="tb")return row("Attempts",'<b>One attempt per student</b><p class="note">Each student answers once. Results show after they submit.</p>')+row("Question order",'<b>As written by you</b>')+row("Multiple attempts, shuffle, show answers settings","<span class=\"note\">Choose how many tries and what students see.</span>",1);
+  if(TAB==="ac")return row("Lock the tab / full screen","<span class=\"note\">Stop students leaving the test.</span>",1)+row("Randomise questions per student","<span class=\"note\">Different order for every student.</span>",1);
+  if(TAB==="ax")return row("Magnifier","<div class=\"radio\"><label><input type=\"radio\" disabled> Enable</label><label><input type=\"radio\" disabled> Disable</label></div>",1)+row("Scratchpad","<div class=\"radio\"><label><input type=\"radio\" disabled> Enable</label><label><input type=\"radio\" disabled> Disable</label></div>",1)+row("Extra time and read-aloud","<span class=\"note\">Per student accommodations.</span>",1);
+  return row("Allow another try","<span class=\"note\">Let students retry questions they missed.</span>",1)+row("Maximum attempts allowed","<span class=\"note\">Currently fixed at 1.</span>",1)
+}
+function picker(){var cur=DR?'<option value="">Current: '+esc(DR.title)+'</option>':'<option value="">Choose a quiz</option>';var mine=QL.filter(function(x){return x.k[0]==="m"}),rd=QL.filter(function(x){return x.k[0]==="r"});
+  return'<div class="set"><div class="k">Quiz</div><div><select id="qz" aria-label="Quiz to assign">'+cur+(mine.length?'<optgroup label="My saved quizzes">'+mine.map(function(x){return'<option value="'+esc(x.k)+'">'+esc(x.l)+'</option>'}).join("")+'</optgroup>':'')+(rd.length?'<optgroup label="Ready-made quizzes">'+rd.map(function(x){return'<option value="'+esc(x.k)+'">'+esc(x.l)+'</option>'}).join("")+'</optgroup>':'')+'</select>'+(mine.length?'':'<p class="note">No saved quizzes on this device yet. Build one in <a href="teacher-studio.html">Teacher Studio</a>, or use a ready-made quiz.</p>')+'</div></div>'}
+function pickQuiz(k){var x=QL.find(function(z){return z.k===k});if(x){DR=x.get();ST.cls=($("cls")&&$("cls").value)||ST.cls}}
+function view(){
+  var q=DR?DR.questions.length:0;
+  $("box").innerHTML=(DR?'<div class="quizbox"><b>'+esc(DR.title)+'</b><div class="muted">'+q+' question'+(q===1?"":"s")+(DR.subject?" &middot; "+esc(DR.subject):"")+(DR.grade?" &middot; "+esc(DR.grade):"")+'</div></div>':'')+'<div class="card" style="margin-bottom:12px">'+picker()+'</div>'+
+   '<div class="tabs" role="tablist">'+[["cb","Class / group"],["tb","Test behaviour"]].map(function(t){return'<button type="button" role="tab" class="tb'+(TAB===t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+(t[0]==="cb"||t[0]==="tb"?"":PR)+'</button>'}).join("")+'</div>'+
+   '<div class="card" style="margin-top:0;border-top-left-radius:0;border-top-right-radius:0">'+pane()+'</div>'+
+   '<div class="foot"><button class="btnA" id="go" type="button">Assign</button><a href="quiz-library.html">Cancel</a><span class="status" id="st" role="status"></span></div>';
+  if($("qz"))$("qz").onchange=function(){keep();pickQuiz(this.value);view()};
+  document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){keep();TAB=b.dataset.t;view()}});
+  $("go").onclick=assign;
+}
+function keep(){if($("cls"))ST.cls=$("cls").value;if($("od"))ST.open=$("od").value;if($("cd"))ST.close=$("cd").value;if($("op"))ST.op=$("op").value;if($("cp"))ST.cp=$("cp").value}
+async function assign(){keep();if(!DR||!DR.questions||!DR.questions.length){say("Choose a quiz first.",1);return}var bad=DR.questions.filter(function(x){return!OKT[x.type]});
+  if(!ST.cls){TAB="cb";view();say("Please select a class.",1);return}
+  if(bad.length){say("This quiz has question types that Assign does not support yet.",1);return}
+  var o=ST.open?new Date(ST.open):null,c=ST.close?new Date(ST.close):null;
+  if(o&&c&&c<=o){say("The close date must be after the open date.",1);return}
+  if(ST.cp==="manual")c=null;if(ST.op==="manual")o=null;
+  $("go").disabled=true;say("Assigning\u2026");
+  try{var id=await rpc("bj_publish",{p_class:ST.cls,p_title:DR.title,p_questions:DR.questions});
+   if(o||c){try{await rpc("bj_set_assignment_dates",{p_id:id,p_open:o?o.toISOString():null,p_due:c?c.toISOString():null})}catch(e){say("Assigned, but dates were not saved: "+e.message,1);$("go").disabled=false;return}}
+   if(ST.op==="manual"){await rpc("bj_close_assignment",{p_id:id,p_closed:true})}
+   try{sessionStorage.removeItem("bj_assign_draft")}catch(e){}
+   location.href="assignments.html"+(stage?"?stage=1":"")+"#assigned";
+  }catch(e){say(e.message,1);$("go").disabled=false}}
+async function loadQuizzes(){QL=[];try{var mine=await bjQuizStore.listQuizzes();mine.forEach(function(q){if(!q||!q.questions)return;QL.push({k:"m:"+q.id,l:q.title+" ("+q.questions.length+" questions)",get:function(){return{title:q.title,subject:q.subject||"",grade:q.grade||"",questions:q.questions}}})})}catch(e){}
+  (window.BJ_READY||[]).forEach(function(it){QL.push({k:"r:"+it.id,l:it.title+" ("+it.subject+", "+it.qs.length+" questions)",get:function(){return{title:it.title,subject:it.subject||"",grade:it.grade||"",questions:it.qs.map(function(x){var q2={type:"mcq",text:x.text,options:x.options.slice(),correct:x.correct};if(x.explain)q2.explain=x.explain;return q2})}}})})}
+async function init(){
+  if(!TOK){$("box").innerHTML='<div class="card"><p class="empty">Please sign in on the <a href="quiz-library.html">Quiz Library</a> first, then open Assign again.</p></div>';return}
+  try{var d=await rpc("bj_dashboard");CL=(d.classes||[]).filter(function(c){return c.owner});await loadQuizzes();view()}catch(e){$("box").innerHTML='<div class="card"><p class="empty">'+esc(e.message)+' <a href="quiz-library.html">Open Quiz Library</a></p></div>'}
+}
+init();
+</script></body></html>

@@ -1,0 +1,250 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/bjcreate.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create a quiz | BrainJoy</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Build a BrainJoy quiz in a creator with a question list, answer tiles, time limit and points. Saved on this device only.">
+<link rel="icon" href="brainjoy-character.svg" type="image/svg+xml">
+<link href="assets/vendor/fonts-2.css" rel="stylesheet">
+<style>
+:root{--pur:#3D0BA6;--ink:#17142B;--sun:#FFC53D;--bg:#F2EEF9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-bottom:1px solid #e3dcf3;flex-wrap:wrap}.top img{height:34px}
+#title{flex:1;min-width:160px;max-width:420px;font:700 16px Inter;padding:9px 12px;border:2px solid #d9cdf5;border-radius:10px;background:#fff;color:var(--ink)}
+.sp{flex:1}
+.btn{background:var(--pur);color:#fff;border:0;border-radius:10px;padding:10px 20px;font:800 15px Inter;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}.btn.red{background:#fff;color:#a32;border:2px solid #a32}
+.wrap{flex:1;display:grid;grid-template-columns:190px minmax(0,1fr) 270px;min-height:0}
+.side{background:#fff;border-right:1px solid #e3dcf3;padding:10px;overflow:auto}
+.qrow{display:flex;gap:4px;align-items:flex-start;margin-bottom:8px}
+.ico{display:flex;flex-direction:column;gap:4px}.ico button{width:26px;height:26px;border:0;border-radius:6px;background:#f1ecfb;color:var(--pur);cursor:pointer;font:800 13px Inter;padding:0}
+.qi{position:relative;flex:1;min-width:0;display:block;border:2px solid #d9cdf5;background:#fff;border-radius:10px;padding:6px 8px 8px;cursor:pointer;text-align:left;font:600 12px Inter;color:var(--ink)}
+.qi[aria-current=true]{border-color:#1368CE;box-shadow:0 0 0 2px #1368CE}.qi small{display:block;font-weight:800;color:#5b5575;margin-bottom:3px}
+.qi .tm{display:inline-block;border:1px solid #bbb;border-radius:50%;min-width:22px;height:22px;line-height:20px;text-align:center;font-size:10px;margin-right:6px}
+.qi span.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.qi .wn{position:absolute;top:4px;right:6px;background:#E5484D;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font-size:12px;font-weight:800}
+.addbox{position:relative}.addbtn{width:100%;background:#1368CE;color:#fff;border:0;border-bottom:4px solid #0b4aa0;border-radius:8px;padding:11px;font:800 15px Inter;cursor:pointer}
+.menu{margin-top:6px;border:1px solid #d9cdf5;border-radius:10px;overflow:hidden}.menu button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eee;padding:10px;font:700 14px Inter;color:var(--ink);cursor:pointer}
+.main{min-width:0;padding:16px;background:linear-gradient(160deg,#6425CB,#3D0BA6)}
+#qt{width:100%;min-height:70px;font:700 clamp(18px,3vw,24px) Inter,sans-serif;text-align:center;padding:16px;border:0;border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+.media{margin:14px auto;max-width:380px;border-radius:8px;background:rgba(255,255,255,.28);color:#fff;text-align:center;padding:26px 14px;font-weight:700;border:2px dashed rgba(255,255,255,.6)}.media small{display:block;font-weight:500;margin-top:4px}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.opt{min-width:0;display:flex;align-items:center;gap:8px;border-radius:6px;background:#fff;min-height:74px;overflow:hidden;color:var(--ink);padding-right:10px}
+.opt .tab{align-self:stretch;width:44px;display:flex;align-items:center;justify-content:center;flex:none}.opt .tab svg{width:22px;height:22px;fill:#fff}
+.opt input[type=text]{flex:1;min-width:0;font:700 15px Inter;padding:10px 6px;border:0;background:transparent;color:var(--ink)}
+.opt input[type=radio],.opt input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#1E9E5B}.opt b{flex:1;font-size:17px}
+.o0 .tab{background:#E5484D}.o1 .tab{background:#3D6AE0}.o2 .tab{background:#C98A00}.o3 .tab{background:#1E9E5B}.o4 .tab{background:#0F9D9A}.o5 .tab{background:#8A3FD1}
+.addans{grid-column:1/-1;justify-self:center;font:800 14px Inter;padding:10px 16px;border:0;border-radius:6px;background:#0b2570;color:#fff;cursor:pointer;text-decoration:underline}
+.set{background:#fff;border-left:1px solid #e3dcf3;padding:14px;display:flex;flex-direction:column}
+.set label{display:block;font-weight:800;font-size:13px;margin:12px 0 4px}.set select{width:100%;font:600 15px Inter;padding:10px;border:2px solid #d9cdf5;border-radius:10px;background:#fff;color:var(--ink)}
+.lnk{background:none;border:0;color:#1368CE;text-decoration:underline;font:600 12px Inter;cursor:pointer;padding:4px 0}
+.pb{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.pb .btn{padding:8px 12px;font-size:13px}
+.note{color:#5b5575;font-size:13px}.main .note{color:#e6efff}.main .note a{color:#fff}#err{color:#a32;font-weight:700;padding:6px 14px;min-height:20px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid #e3dcf3}.set{border-left:0;border-top:1px solid #e3dcf3}.ans{grid-template-columns:1fr}.list{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.qrow{flex:none;width:190px;margin:0}.sp{display:none}.top #title{flex-basis:calc(100% - 72px);min-width:0}.top .btn{padding:8px 16px}}
+dialog::backdrop{background:rgba(25,10,55,.48)}#leaveDialog{width:calc(100% - 36px);box-sizing:border-box}#leaveDialog .btn{white-space:normal;min-height:44px}</style></head><body>
+<header class="top"><a href="bjhome.html"><img src="brainjoy-logo.svg" alt="BrainJoy"></a><input id="title" type="text" maxlength="160" placeholder="Enter quiz title" aria-label="Quiz title"><span class="sp"></span><a class="btn alt" href="bjhome.html">Exit</a><button class="btn alt" id="preview" type="button" title="Open unsaved practice in a separate tab. No timer or game points.">Preview</button><button class="btn" id="save" type="button">Save</button></header>
+<p id="editState" role="status" style="margin:0;padding:7px 14px;font:600 13px/1.5 Inter,system-ui;color:#5b5575;background:#fff">Edits save only when you choose Save.</p><dialog id="leaveDialog" aria-labelledby="leaveTitle" style="max-width:440px;border:2px solid #3d0ba6;border-radius:16px;padding:24px;color:#17142b"><h2 id="leaveTitle" style="margin-top:0">Leave without saving?</h2><p>Your latest edits have not been saved. Stay in the creator and choose Save to keep them. Your previously saved quiz will not be changed.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="stay" type="button" autofocus>Stay and keep editing</button><button class="btn alt" id="leave" type="button">Leave without saving</button></div></dialog><dialog id="impDialog" aria-labelledby="impTitle" style="max-width:520px;width:calc(100% - 36px);box-sizing:border-box;border:2px solid #3d0ba6;border-radius:16px;padding:24px;color:#17142b;max-height:calc(100dvh - 32px);overflow-y:auto"><h2 id="impTitle" style="margin-top:0">Import questions from a spreadsheet</h2><p>Upload a CSV file with one question per row. Quiz (multiple choice, 2 to 4 answers), True/False, Poll, Word cloud, Brainstorm, Scale and Slider rows are imported. Slider rows take a complete numeric correct answer in the Correct answer column. Optional Slider min, Slider max, Slider step, Tolerance and Unit columns keep your range and scoring settings. Defaults are 0, 100, 1, 0 and no unit. A target outside that range is skipped with a reason, not changed. Choose the row kind in the optional Type column; a row with no Type is a Quiz row (or True/False when its answers are True and False).</p><p style="font-size:14px">The first row must be these column names: <strong>Question</strong>, <strong>Answer 1</strong>, <strong>Answer 2</strong>, <strong>Answer 3</strong> (optional), <strong>Answer 4</strong> (optional), <strong>Correct answer</strong> (the answer number, the exact answer text, or True/False), <strong>Time seconds</strong> (optional, 20 if empty), <strong>Type</strong> (optional: Quiz, True/False, Poll, Word cloud, Brainstorm, Scale or Slider). Poll rows need answers but no correct answer; Word cloud and Brainstorm rows need only the question.</p><p><a href="#" id="impTpl">Download the CSV template</a></p><p style="font-size:13px;color:#5b5575">The file is read in this browser only. Nothing is uploaded or sent anywhere. Review the questions and skipped rows first. Nothing is added until you choose Add to draft, and changes are kept only when you choose Save.</p><input type="file" id="impFile" accept=".csv,text/csv" aria-label="Choose CSV file" style="display:block;margin:12px 0;max-width:100%"><div id="impResult" role="status" style="font-size:14px"></div><div id="impReview" style="font-size:14px;overflow-wrap:anywhere"></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn alt" id="impGo" type="button">Review file</button><button class="btn" id="impApply" type="button" hidden>Add questions to draft</button><button class="btn alt" id="impClose" type="button">Close</button></div></dialog><div id="previewStatus" role="status" style="padding:8px 14px;background:#eee8ff;color:#3d0ba6;font:600 14px/1.5 Inter,system-ui;display:none"></div><div id="err" role="alert"></div>
+<div class="wrap">
+<aside class="side" aria-label="Questions"><div class="list" id="list"></div>
+<div class="addbox"><button class="addbtn" id="addb" type="button" aria-expanded="false">+ Add question</button><div class="menu" id="menu" hidden><button type="button" data-k="mcq">Quiz</button><button type="button" data-k="tf">True or false</button><button type="button" data-k="short">Type answer</button><button type="button" data-k="poll">Poll</button><button type="button" data-k="cloud">Word cloud</button><button type="button" data-k="brainstorm">Brainstorm</button><button type="button" data-k="scale">Scale</button><button type="button" data-k="slider">Slider</button></div></div><div class="addbox" style="margin-top:8px"><button class="addbtn" id="impb" type="button" style="background:#fff;color:#1368CE;border:2px solid #1368CE;border-bottom:4px solid #0b4aa0">Import spreadsheet (CSV)</button></div></aside>
+<main class="main"><textarea id="qt" maxlength="120" placeholder="Start typing your question" aria-label="Question"></textarea>
+<details class="media" style="padding:12px 14px;text-align:left"><summary style="cursor:pointer">More question types &amp; picture tools</summary><small style="line-height:1.5;margin-top:10px">The full builder has picture labels, picture hotspots, matching, ordering and more. Save your current edits, then continue with the same quiz.</small><button class="btn alt" id="fullBuilder" type="button" style="margin-top:10px;white-space:normal" disabled>Save &amp; open full builder</button><small style="line-height:1.5;margin-top:8px">Pictures stay on this device. Video is not supported.</small></details>
+<div class="ans" id="ans"></div>
+<p class="note" id="hint"></p></main>
+<aside class="set" aria-label="Question properties"><h2 style="font-size:18px">Question properties</h2>
+<label for="qk">Question type</label><select id="qk"><option value="mcq">Quiz</option><option value="tf">True or false</option><option value="short">Type answer</option><option value="poll">Poll</option><option value="cloud">Word cloud</option><option value="brainstorm">Brainstorm</option><option value="scale">Scale</option><option value="slider">Slider</option></select>
+<label for="tl">Time limit</label><select id="tl"></select><button class="lnk" id="tlall" type="button">Apply to all questions</button>
+<label for="pt">Points</label><select id="pt"></select>
+<label for="ao" id="aol">Answer options</label><select id="ao"><option value="s">Single select</option><option value="m">Multiple select</option></select>
+<p class="note">Time limit and points apply in Game mode on this device.</p>
+<div class="pb"><button class="btn alt" id="mu" type="button">Move up</button><button class="btn alt" id="md" type="button">Move down</button><button class="btn red" id="del" type="button">Delete</button><button class="btn alt" id="dup" type="button">Duplicate</button></div></aside>
+</div>
+<script src="quiz-store.js?v=220"></script>
+<script>
+(function(){
+var SH=['<svg viewBox="0 0 32 32"><path d="M16 4 29 27H3z"/></svg>','<svg viewBox="0 0 32 32"><path d="M16 2 30 16 16 30 2 16z"/></svg>','<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/></svg>','<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24"/></svg>'];
+var TIMES=[5,10,20,30,60,90,120,240],MAXQ=100;
+var Q=[],cur=0,EID=new URLSearchParams(location.search).get('id'),EQ=null,META_KEY='bj_qmeta';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function $(i){return document.getElementById(i)}
+function fmt(s){return s<60?s+' seconds':(s/60)+(s===60?' minute':' minutes')}
+function kindOf(q){return ['poll','cloud','brainstorm','scale'].indexOf(q.type)>=0?q.type:q.type==='num'?'slider':q.type==='short'?'short':q.type==='tf'?'tf':'mcq'}
+function kname(q){return q.type==='scale'?'Scale':q.type==='num'?'Slider':q.type==='poll'?'Poll':q.type==='cloud'?'Word cloud':q.type==='brainstorm'?'Brainstorm':q.type==='short'?'Type answer':q.type==='tf'?'True or false':'Quiz'}
+function newQ(type){return type==='scale'?{type:'scale',text:'',scale:{min:1,max:5,lo:'',hi:''},time:20,x:{}}:type==='slider'?{type:'num',text:'',answer:50,tolerance:0,slider:{min:0,max:100,step:1,unit:''},time:20,x:{}}:type==='mcq'?{type:'mcq',text:'',options:['','','',''],correct:0,time:20,x:{}}:type==='short'?{type:'short',text:'',answers:[''],time:20,x:{}}:type==='poll'?{type:'poll',text:'',options:['','','',''],time:20,x:{}}:type==='cloud'?{type:'cloud',text:'',time:20,x:{}}:type==='brainstorm'?{type:'brainstorm',text:'',time:20,x:{}}:{type:'tf',text:'',correct:true,time:20,x:{}}}
+var baseline=null,saving=false,leaveTo=null;
+function snapshot(){sync();return JSON.stringify({title:$('title').value,questions:Q})}
+function dirty(){return baseline!==null&&snapshot()!==baseline}
+function editState(){if(baseline===null)return;var d=dirty();var message=d?'Unsaved edits. Choose Save to keep them.':'No unsaved edits. Choose Preview to try this quiz.';if($('editState').textContent!==message)$('editState').textContent=message;$('editState').style.color=d?'#8a4600':'#5b5575'}
+function markBaseline(){baseline=snapshot();editState();$('fullBuilder').disabled=false}
+window.addEventListener('beforeunload',function(e){if(!saving&&dirty()){e.preventDefault();e.returnValue=''}});
+document.addEventListener('input',editState);document.addEventListener('change',editState);document.addEventListener('click',function(){setTimeout(editState,0)});
+document.querySelectorAll('header a').forEach(function(a){a.addEventListener('click',function(e){if(!dirty())return;e.preventDefault();leaveTo=a.href;if(typeof $('leaveDialog').showModal==='function')$('leaveDialog').showModal();else if(confirm('Leave without saving your latest edits?')){saving=true;location.href=leaveTo}})});
+$('stay').onclick=function(){$('leaveDialog').close();leaveTo=null};$('leave').onclick=function(){saving=true;location.href=leaveTo||'bjhome.html'};
+var tl=$('tl');TIMES.forEach(function(s){var o=el('option',0,fmt(s));o.value=s;tl.append(o)});
+function ptOpts(q){var p=$('pt');p.textContent='';var c=q.pts==null?1:q.pts,list=[['Standard',1],['Double points',2],['No points',0]];if(c>0&&c!==1&&c!==2)list.push(['Custom ('+c+'x)',c]);list.forEach(function(x){var o=el('option',0,x[0]);o.value=x[1];p.append(o)});p.value=c}
+function filled(q){return (q.options||[]).filter(function(t){return String(t).trim()}).length}
+function issue(q){if(!String(q.text).trim())return 'Add a question.';if(q.type==='short'){if(!q.answers.some(function(a){return String(a).trim()}))return 'Add an accepted answer.';return ''}
+if(q.type==='poll'){if(filled(q)<2)return 'Add at least 2 choices.';return ''}if(q.type==='cloud'||q.type==='brainstorm'||q.type==='scale')return '';if(q.type==='num'){var sl=q.slider||{};if(!(Number(q.answer)>=sl.min&&Number(q.answer)<=sl.max))return 'Correct answer must sit inside the slider range.';if(!(Number(q.tolerance)>=0))return 'Tolerance must be 0 or more.';if(!(sl.max>sl.min))return 'Slider highest must be above its lowest.';return ''}
+if(q.type==='mcq'||q.type==='multi'){var n=filled(q),min=q.type==='multi'?3:2;if(n<min)return 'Add at least '+min+' answers.';var ok=q.type==='multi'?(q.correct||[]).some(function(i){return String(q.options[i]).trim()}):String(q.options[q.correct]||'').trim();if(!ok)return 'Mark a correct answer.'}return ''}
+function sync(){var q=Q[cur];if(!q)return;q.text=$('qt').value;
+if(q.type==='poll'){[].forEach.call(document.querySelectorAll('#ans .ot'),function(x,i){q.options[i]=x.value})}
+else if(q.type==='scale'){q.scale={min:Math.round(+$('scmin').value)||1,max:Math.round(+$('scmax').value)||5,lo:$('sclo').value,hi:$('schi').value}}
+else if(q.type==='num'){q.slider={min:+$('slmin').value||0,max:+$('slmax').value||100,step:+$('slstep').value||1,unit:$('slunit').value};q.answer=+$('slans').value;q.tolerance=+$('sltol').value||0}
+else if(q.type==='cloud'||q.type==='brainstorm'){}
+else if(q.type==='mcq'||q.type==='multi'){[].forEach.call(document.querySelectorAll('#ans .ot'),function(x,i){q.options[i]=x.value});
+if(q.type==='mcq'){var r=document.querySelector('#ans input[type=radio]:checked');if(r)q.correct=+r.value}else{q.correct=[].map.call(document.querySelectorAll('#ans input[type=checkbox]:checked'),function(c){return +c.value})}}
+else if(q.type==='tf'){var r2=document.querySelector('#ans input[type=radio]:checked');if(r2)q.correct=(+r2.value===0)}
+else{q.answers=[].map.call(document.querySelectorAll('#ans .ot'),function(x){return x.value})}
+q.time=+tl.value;var pv=Number($('pt').value);if(q.type==='poll'||q.type==='cloud'||q.type==='brainstorm'||q.type==='scale'){delete q.pts}else if(!(q.pts==null&&pv===1))q.pts=pv}
+function convert(k,multi){var q=Q[cur];sync();
+if(kindOf(q)!==k&&((q.options||[]).some(function(a){return String(a).trim()})||(q.answers||[]).some(function(a){return String(a).trim()}))){if(!confirm('Changing the question type replaces its answers. Continue?')){draw();return}}
+if(k==='tf'){if(q.type!=='tf'){q.type='tf';q.correct=true;delete q.options}}
+else if(k==='short'){if(q.type!=='short'){q.type='short';q.answers=[''];delete q.options;delete q.correct}}
+else if(k==='poll'){if(q.type!=='poll'){var kept=(q.type==='mcq'||q.type==='multi')&&(q.options||[]).length?q.options.slice():['','','',''];q.type='poll';q.options=kept;delete q.correct;delete q.answers}}
+else if(k==='cloud'||k==='brainstorm'){if(q.type!==k){q.type=k;delete q.options;delete q.correct;delete q.answers;delete q.scale;delete q.slider;delete q.answer;delete q.tolerance}}
+else if(k==='scale'){if(q.type!=='scale'){q.type='scale';q.scale={min:1,max:5,lo:'',hi:''};delete q.options;delete q.correct;delete q.answers;delete q.slider;delete q.answer;delete q.tolerance}}
+else if(k==='slider'){if(q.type!=='num'){q.type='num';q.answer=50;q.tolerance=0;q.slider={min:0,max:100,step:1,unit:''};delete q.options;delete q.correct;delete q.answers;delete q.scale}}
+else{var wasList=(q.type==='mcq'||q.type==='multi');if(!wasList){q.options=['','','',''];}
+if(multi){if(q.type!=='multi'){q.correct=wasList&&typeof q.correct==='number'?[q.correct]:[];q.type='multi'}}else{if(q.type!=='mcq'){q.correct=Array.isArray(q.correct)&&q.correct.length?q.correct[0]:0;q.type='mcq'}}}
+draw()}
+function fld(id,lab,val,o){o=o||{};var w=el('div');w.style.margin='8px 0';var l=el('label');l.htmlFor=id;l.textContent=lab;l.style.display='block';l.style.fontWeight='600';l.style.color='#e6efff';var x=el('input');x.id=id;x.type=o.type||'text';if(o.min!=null)x.min=o.min;if(o.max!=null)x.max=o.max;x.value=(val==null?'':val);if(o.ph)x.placeholder=o.ph;if(o.maxLen)x.maxLength=o.maxLen;x.style.width=o.w||'100%';x.style.boxSizing='border-box';w.append(l,x);return w}
+function draw(){var q=Q[cur];var L=$('list');L.textContent='';Q.forEach(function(x,i){var row=el('div','qrow'),b=el('button','qi');b.type='button';b.setAttribute('aria-current',i===cur);var sm=el('small',0,(i+1)+' '+kname(x));var t=el('span','t',x.text||'Question');var tm=el('span','tm',x.time||20);var d=el('div');d.append(tm,t);b.append(sm,d);
+var w=issue(x);if(w&&i!==cur){var wn=el('span','wn','!');wn.title=w;b.append(wn)}
+b.onclick=function(){sync();cur=i;draw()};row.append(b);L.append(row)});
+$('qt').value=q.text;var a=$('ans');a.textContent='';var h=$('hint');
+var list=(q.type==='mcq'||q.type==='multi');
+if(list){while(q.options.length<4)q.options.push('');var mul=q.type==='multi';for(var i=0;i<q.options.length;i++){var o=el('div','opt o'+i),tb=el('span','tab');tb.innerHTML=SH[i%4];var r=el('input');r.type=mul?'checkbox':'radio';r.name='c';r.value=i;r.checked=mul?(q.correct||[]).indexOf(i)>=0:q.correct===i;r.setAttribute('aria-label','Mark answer '+(i+1)+' correct');var x=el('input');x.type='text';x.className='ot';x.maxLength=75;x.value=q.options[i];x.placeholder='Add answer '+(i+1)+(i>1?' (optional)':'');x.setAttribute('aria-label','Answer '+(i+1));o.append(tb,x,r);a.append(o)}
+if(q.options.length<6){var ad=el('button','addans','Add more answers');ad.type='button';ad.onclick=function(){sync();q.options.push('');draw()};a.append(ad)}
+h.textContent=mul?'Tick every correct answer. Players must pick exactly the correct set. Needs 3 to 6 answers and at least one wrong one. Saved on this device only.':'Select the round button next to the correct answer. Saved on this device only.'}
+else if(q.type==='tf'){['True','False'].forEach(function(v,i){var o=el('div','opt o'+(i?0:3)),tb=el('span','tab');tb.innerHTML=SH[i?2:1];var r=el('input');r.type='radio';r.name='c';r.value=i;r.checked=(i===0)===q.correct;r.setAttribute('aria-label',v+' is correct');o.append(tb,el('b',0,v),r);a.append(o)});h.textContent='Select the correct button. Saved on this device only.'}
+else if(q.type==='poll'){while(q.options.length<4)q.options.push('');for(var i2=0;i2<q.options.length;i2++){var o3=el('div','opt o'+i2),tb3=el('span','tab');tb3.innerHTML=SH[i2%4];var x3=el('input');x3.type='text';x3.className='ot';x3.maxLength=75;x3.value=q.options[i2];x3.placeholder='Add choice '+(i2+1)+(i2>1?' (optional)':'');x3.setAttribute('aria-label','Choice '+(i2+1));o3.append(tb3,x3);a.append(o3)}
+if(q.options.length<6){var ad3=el('button','addans','Add more choices');ad3.type='button';ad3.onclick=function(){sync();q.options.push('');draw()};a.append(ad3)}
+h.textContent='Everyone picks one choice. There is no correct answer and no points. Saved on this device only.'}
+else if(q.type==='cloud'||q.type==='brainstorm'){h.textContent=q.type==='cloud'?'Everyone types one single word. There is no right answer and no points. Saved on this device only.':'Everyone types one idea. There is no right answer and no points. Saved on this device only.'}
+else if(q.type==='scale'){q.scale=q.scale||{min:1,max:5,lo:'',hi:''};a.append(fld('scmin','Scale starts at',q.scale.min,{type:'number',min:0,max:99,w:'90px'}),fld('scmax','Scale ends at',q.scale.max,{type:'number',min:2,max:100,w:'90px'}),fld('sclo','Label for the low end (optional)',q.scale.lo,{ph:'Not at all',maxLen:60}),fld('schi','Label for the high end (optional)',q.scale.hi,{ph:'Love it',maxLen:60}));h.textContent='Everyone taps one number on the scale. There is no right answer and no points. Whole-number ends, 1 to 10 steps apart. Saved on this device only.'}
+else if(q.type==='num'){q.slider=q.slider||{min:0,max:100,step:1,unit:''};a.append(fld('slmin','Slider lowest',q.slider.min,{type:'number',w:'90px'}),fld('slmax','Slider highest',q.slider.max,{type:'number',w:'90px'}),fld('slstep','Step',q.slider.step,{type:'number',min:1,w:'90px'}),fld('slunit','Unit (optional)',q.slider.unit,{ph:'cm, kg, ...',maxLen:20}),fld('slans','Correct answer',q.answer,{type:'number',w:'120px'}),fld('sltol','Tolerance (allowed distance)',q.tolerance,{type:'number',min:0,w:'120px'}));h.textContent='Players drag a slider to guess. Guesses within the tolerance of the correct answer score. Saved on this device only.'}
+else{while(q.answers.length<1)q.answers.push('');for(var j=0;j<Math.max(4,q.answers.length);j++){var o2=el('div','opt o'+j),tb2=el('span','tab');tb2.innerHTML=SH[j%4];var x2=el('input');x2.type='text';x2.className='ot';x2.maxLength=20;x2.value=q.answers[j]||'';x2.placeholder=j?'Other accepted answer (optional)':'Accepted answer';x2.setAttribute('aria-label',(j?'Other accepted answer ':'Accepted answer ')+(j+1));o2.append(tb2,x2);a.append(o2)}
+h.textContent='Players type their answer. New quizzes: up to 4 accepted answers, 20 characters each. Existing longer answer lists are kept. Capitals and extra spaces are ignored. Saved on this device only.'}
+$('qk').value=kindOf(q);$('ao').value=q.type==='multi'?'m':'s';var showAO=(kindOf(q)==='mcq');$('ao').style.display=showAO?'':'none';$('aol').style.display=showAO?'':'none';
+tl.value=q.time;ptOpts(q);
+var opq=(q.type==='poll'||q.type==='cloud'||q.type==='brainstorm'||q.type==='scale');if(opq){var pz=$('pt');pz.textContent='';var oz=el('option',0,'No points');oz.value=0;pz.append(oz);pz.value=0;pz.disabled=true}else{pz=null;$('pt').disabled=false}
+$('mu').disabled=cur===0;$('md').disabled=cur===Q.length-1}
+function add(t){if(Q.length>=MAXQ){$('err').textContent='A quiz can have up to '+MAXQ+' questions.';return}sync();Q.push(newQ(t));cur=Q.length-1;draw();$('qt').focus()}
+$('addb').onclick=function(){var m=$('menu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',!m.hidden)};
+[].forEach.call(document.querySelectorAll('#menu button'),function(b){b.onclick=function(){$('menu').hidden=true;$('addb').setAttribute('aria-expanded','false');add(b.getAttribute('data-k'))}});
+$('qk').onchange=function(){convert(this.value,false)};$('ao').onchange=function(){convert('mcq',this.value==='m')};
+$('tlall').onclick=function(){sync();var t=Q[cur].time;Q.forEach(function(q){q.time=t});draw()};
+$('mu').onclick=function(){sync();if(cur>0){var t=Q[cur];Q[cur]=Q[cur-1];Q[cur-1]=t;cur--;draw()}};
+$('md').onclick=function(){sync();if(cur<Q.length-1){var t=Q[cur];Q[cur]=Q[cur+1];Q[cur+1]=t;cur++;draw()}};
+$('dup').onclick=function(){if(Q.length>=MAXQ){$('err').textContent='A quiz can have up to '+MAXQ+' questions.';return}sync();Q.splice(cur+1,0,JSON.parse(JSON.stringify(Q[cur])));cur++;draw()};
+$('del').onclick=function(){if(Q.length<2){$('err').textContent='A quiz needs at least one question.';return}sync();Q.splice(cur,1);cur=Math.min(cur,Q.length-1);draw()};
+
+function BJI(id,q,qs){var oi=qs.indexOf(q),sg=null;try{sg=(JSON.parse(localStorage.getItem('bj_qsig')||'{}')||{})[id]}catch(e){}if(!sg)return oi;if(sg[oi]===q.text)return oi;var j=sg.indexOf(q.text);return(j>=0&&sg.lastIndexOf(q.text)===j)?j:-1}
+function BJG(k,id){try{return (JSON.parse(localStorage.getItem(k)||'{}')||{})[id]||null}catch(e){return null}}
+function readMeta(){try{return JSON.parse(localStorage.getItem(META_KEY)||'{}')||{}}catch(e){return {}}}
+function collectQuiz(){sync();for(var z=0;z<Q.length;z++){var p=Q[z].pts;if(['poll','cloud','brainstorm','scale'].indexOf(Q[z].type)>=0)continue;if(p!=null&&p!==0&&!(p>=0.5&&p<=100&&Math.round(p*2)===p*2))throw new Error('Question '+(z+1)+': points must be from 0.5 to 100.')}
+var data=Q.map(function(q,qi){var o={type:q.type,text:q.text};var X=q.x||{};if(X.explain)o.explain=X.explain;if(X.passage)o.passage=X.passage;
+if(q.type==='tf')o.correct=q.correct;
+else if(q.type==='poll'){var kp=(q.options||[]).map(function(t){return String(t).trim()}).filter(Boolean);if(kp.length<2)throw new Error('Question '+(qi+1)+': add at least 2 choices. Blank choices are left out.');o.options=kp}
+else if(q.type==='scale'){var sc2=q.scale||{},smn=Math.round(+sc2.min),smx=Math.round(+sc2.max);if(!Number.isInteger(smn)||!Number.isInteger(smx)||smn<0||smx>100||smx-smn<1||smx-smn>9)throw new Error('Question '+(qi+1)+': a scale needs whole-number ends from 0 to 100, between 1 and 10 steps apart.');o.scale={min:smn,max:smx};if(String(sc2.lo||'').trim())o.scale.lo=String(sc2.lo).trim();if(String(sc2.hi||'').trim())o.scale.hi=String(sc2.hi).trim()}
+else if(q.type==='num'){var s2=q.slider||{};if(!(+s2.max>+s2.min))throw new Error('Question '+(qi+1)+': slider highest must be above its lowest.');if(!(+q.answer>=+s2.min&&+q.answer<=+s2.max))throw new Error('Question '+(qi+1)+': correct answer must sit inside the slider range.');if(!(+q.tolerance>=0))throw new Error('Question '+(qi+1)+': tolerance must be 0 or more.');o.answer=+q.answer;o.tolerance=+q.tolerance||0;o.slider={min:+s2.min,max:+s2.max,step:+s2.step||1,unit:String(s2.unit||'').trim()}}
+else if(q.type==='cloud'||q.type==='brainstorm'){}
+else if(q.type==='short'){var ac=q.answers.map(function(t){return String(t).trim()}).filter(Boolean);if(!ac.length)throw new Error('Question '+(qi+1)+': add an accepted answer.');o.answer=ac[0];if(ac.length>1)o.alts=ac.slice(1);if(X.fraction)o.fraction=true}
+else{var keep=[],map={};q.options.forEach(function(t,i){if(String(t).trim()){map[i]=keep.length;keep.push(t)}});var mn=q.type==='multi'?3:2;if(keep.length<mn)throw new Error('Question '+(qi+1)+': add at least '+mn+' answers. Blank answers are left out.');
+if(q.type==='mcq'){if(map[q.correct]==null)throw new Error('Question '+(qi+1)+': mark a filled-in answer as correct.');o.options=keep;o.correct=map[q.correct]}
+else{var cs=(q.correct||[]).filter(function(i){return map[i]!=null}).map(function(i){return map[i]});if(!cs.length)throw new Error('Question '+(qi+1)+': tick a filled-in correct answer.');if(cs.length===keep.length)throw new Error('Question '+(qi+1)+': leave at least one answer wrong.');o.options=keep;o.correct=cs}}
+if(q.pts!=null&&q.pts!==0&&['poll','cloud','brainstorm','scale'].indexOf(q.type)<0)o.points=q.pts;return o});
+return window.bjQuizStore.validateQuiz({title:$('title').value,subject:EQ?EQ.subject:'',grade:EQ?EQ.grade:'',questions:data})}
+$('preview').onclick=async function(){$('err').textContent='';$('previewStatus').style.display='none';var w;try{var data=collectQuiz();w=window.open('','_blank');if(!w)throw Error('Preview tab was blocked. Allow pop-ups for this site and try again.');w.opener=null;w.document.body.textContent='Preparing your unsaved practice preview. Keep the creator tab open.';var token=await window.bjQuizStore.encodeShare(data),u=new URL('quiz-play.html',location.href);u.searchParams.set('mode','practice');u.hash='s='+token;w.location.replace(u.href);$('previewStatus').textContent='Unsaved practice preview opened in a separate tab. No timer or game points. The preview link contains the answers. Keep the creator open and choose Save when ready.';$('previewStatus').style.display='block'}catch(e){if(w)w.close();$('err').textContent=e.message||'Could not open preview.'}};
+async function saveTo(destination){$('err').textContent='';try{var data=collectQuiz().questions;
+var s=await window.bjQuizStore.saveQuiz({id:EID||undefined,subject:EQ?EQ.subject:'',grade:EQ?EQ.grade:'',title:$('title').value,questions:data});
+var m=readMeta();m[s.id]=Q.map(function(q){return q.time});try{localStorage.setItem(META_KEY,JSON.stringify(m))}catch(e){}
+try{var sg=JSON.parse(localStorage.getItem('bj_qsig')||'{}')||{};sg[s.id]=(s.questions||data).map(function(d){return d.text});localStorage.setItem('bj_qsig',JSON.stringify(sg))}catch(e){}
+try{var nm=JSON.parse(localStorage.getItem('bj_qnop')||'{}')||{};var fl=Q.map(function(q){return q.pts===0?1:0});if(fl.some(Boolean))nm[s.id]=fl;else delete nm[s.id];localStorage.setItem('bj_qnop',JSON.stringify(nm))}catch(e){}
+saving=true;location.href=destination+'?id='+encodeURIComponent(s.id)}catch(e){$('err').textContent=e.message||'Could not save.'}}
+$('save').onclick=function(){return saveTo('bjquiz.html')};$('fullBuilder').onclick=function(){return saveTo('quiz-builder.html')};
+if(EID&&window.bjQuizStore){window.bjQuizStore.getQuiz(EID).then(function(q){
+if(!q){$('err').textContent='That quiz is not on this device.';EID=null;Q=[newQ('mcq')];draw();markBaseline();return}
+if(q.questions.some(function(x){return ['mcq','tf','multi','short','poll','cloud','brainstorm','scale','num'].indexOf(x.type)<0||((x.type==='mcq'||x.type==='multi'||x.type==='poll')&&(x.options.length<2||x.options.length>6))})){$('err').innerHTML='This quiz has question types or answer counts the quick creator cannot edit. Use the <a href="quiz-builder.html?id='+encodeURIComponent(EID)+'">full builder</a>.';$('save').disabled=$('preview').disabled=true;Q=[newQ('mcq')];draw();return}
+EQ=q;$('title').value=q.title;var tm=(readMeta()[EID])||[];Q=q.questions.map(function(x,i){var o;var ex={};if(x.explain)ex.explain=x.explain;if(x.passage)ex.passage=x.passage;
+if(x.type==='mcq'||x.type==='multi'){o={type:x.type,text:x.text,options:x.options.slice().concat(['','','','']).slice(0,Math.max(4,x.options.length)),correct:x.type==='multi'?x.correct.slice():x.correct}}
+else if(x.type==='poll'){o={type:'poll',text:x.text,options:x.options.slice().concat(['','','','']).slice(0,Math.max(4,x.options.length))}}
+else if(x.type==='scale'){o={type:'scale',text:x.text,scale:{min:x.scale&&x.scale.min!=null?x.scale.min:1,max:x.scale&&x.scale.max!=null?x.scale.max:5,lo:x.scale&&x.scale.lo||'',hi:x.scale&&x.scale.hi||''}}}
+else if(x.type==='num'){o={type:'num',text:x.text,answer:x.answer,tolerance:x.tolerance||0,slider:{min:x.slider&&x.slider.min!=null?x.slider.min:0,max:x.slider&&x.slider.max!=null?x.slider.max:100,step:x.slider&&x.slider.step||1,unit:x.slider&&x.slider.unit||''}}}
+else if(x.type==='cloud'||x.type==='brainstorm'){o={type:x.type,text:x.text}}
+else if(x.type==='short'){if(x.fraction)ex.fraction=true;o={type:'short',text:x.text,answers:[x.answer].concat(x.alts||[])}}
+else o={type:'tf',text:x.text,correct:x.correct};o.x=ex;var kk=BJI(EID,x,q.questions);o.pts=x.points==null?undefined:x.points;try{var nq=BJG('bj_qnop',EID);if(nq&&kk>=0&&nq[kk])o.pts=0}catch(e){}o.time=(kk>=0&&tm[kk])||20;return o});cur=0;draw();markBaseline()})}
+else{Q=[newQ('mcq')];draw();markBaseline();$('title').focus()}
+function csvRows(text){
+var rows=[],row=[],field='',state='start';if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+function endField(){row.push(field);field='';state='start'}
+function endRow(){endField();rows.push(row);row=[]}
+for(var i=0;i<text.length;i++){var c=text[i];
+if(state==='quoted'){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else state='after'}else field+=c;continue}
+if(c===','){endField();continue}
+if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;endRow();continue}
+if(state==='after')throw Error('Unexpected text after a closing quote. Check the CSV near record '+(rows.length+1)+'.');
+if(c==='"'){if(state!=='start')throw Error('A quote must begin a field. Check the CSV near record '+(rows.length+1)+'.');state='quoted';continue}
+field+=c;state='plain';
+}
+if(state==='quoted')throw Error('A quoted field is not closed. Check the CSV near record '+(rows.length+1)+'. No questions were added.');
+if(field!==''||row.length||state==='after')endRow();return rows
+}
+function importCsv(text){var rows=csvRows(text).filter(function(r){return r.some(function(c){return String(c).trim()!==''})});if(rows.length<2)return{error:'No question rows found. The first row must be the column names and each following row one question.'};
+var head=rows[0].map(function(h){return String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'')});
+var seen={};for(var hc=0;hc<head.length;hc++){if(!head[hc])return{error:'Every column needs a name. No questions were added.'};if(seen[head[hc]])return{error:'Duplicate column names make the file ambiguous. Keep each column name once. No questions were added.'};seen[head[hc]]=true}
+function col(){for(var a=0;a<arguments.length;a++){var i=head.indexOf(arguments[a]);if(i>=0)return i}return -1}
+var cQ=col('question','questiontext'),cA1=col('answer1'),cA2=col('answer2'),cA3=col('answer3'),cA4=col('answer4'),cC=col('correctanswer','correct'),cT=col('timeseconds','time','timelimit'),cTy=col('type','questiontype'),cMin=col('slidermin','sliderlowest'),cMax=col('slidermax','sliderhighest'),cStep=col('sliderstep','step'),cTol=col('tolerance'),cUnit=col('unit');
+if(cQ<0||cA1<0||cA2<0||cC<0)return{error:'Missing columns. Needed: Question, Answer 1, Answer 2 and Correct answer. Download the template to see the exact format.'};
+var blankStart=Q.length===1&&Q[0].type==='mcq'&&!String(Q[0].text).trim()&&!(Q[0].options||[]).some(function(o){return String(o||'').trim()})&&!Q[0].pts;
+var made=[],skipped=[],room=MAXQ-Q.length+(blankStart?1:0);
+function cell(cells,i){return i>=0&&i<cells.length?String(cells[i]).trim():''}
+for(var r=1;r<rows.length;r++){var cells=rows[r],rn=r+1;if(cells.length>head.length){skipped.push('Row '+rn+': more values than columns; check commas or quote text containing commas');continue}var qt=cell(cells,cQ),a1=cell(cells,cA1),a2=cell(cells,cA2),a3=cell(cells,cA3),a4=cell(cells,cA4),cc=cell(cells,cC),tt=cell(cells,cT);
+if(!qt){skipped.push('Row '+rn+': no question text');continue}
+var ty=cell(cells,cTy).toLowerCase().replace(/[^a-z]/g,'');
+var kind=(!ty||ty==='quiz'||ty==='mcq')?'mcq':(ty==='truefalse'||ty==='tf')?'tf':ty==='poll'?'poll':(ty==='wordcloud'||ty==='cloud')?'cloud':ty==='brainstorm'?'brainstorm':(ty==='scale'||ty==='ratingscale'||ty==='rating')?'scale':(ty==='slider'||ty==='num'||ty==='numeric')?'num':'?';
+if(kind==='?'){skipped.push('Row '+rn+': unknown type '+cell(cells,cTy)+' (use Quiz, True/False, Poll, Word cloud, Brainstorm, Scale or Slider)');continue}
+
+var time=20,tv=parseInt(tt,10);if(tt!==''&&!isNaN(tv)){time=TIMES.reduce(function(b,x){return Math.abs(x-tv)<Math.abs(b-tv)?x:b},TIMES[0])}
+if(kind==='cloud'||kind==='brainstorm'){made.push({type:kind,text:qt,time:time,x:{}});continue}
+if(kind==='scale'){made.push({type:'scale',text:qt,scale:{min:1,max:5,lo:'',hi:''},time:time,x:{}});continue}
+if(kind==='num'){
+var ns=[cc,cell(cells,cMin),cell(cells,cMax),cell(cells,cStep),cell(cells,cTol)],defaults=[NaN,0,100,1,0];
+var values=ns.map(function(v,i){return v===''?defaults[i]:(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(v)?Number(v):NaN)});
+if(values.some(function(v){return !Number.isFinite(v)})){skipped.push('Row '+rn+': use a complete numeric correct answer, range, step and tolerance');continue}
+var candidate={type:'num',text:qt,answer:values[0],tolerance:values[4],slider:{min:values[1],max:values[2],step:values[3],unit:cell(cells,cUnit)}};
+try{window.bjQuizStore.validateQuiz({title:'CSV validation',questions:[candidate]})}catch(ex){skipped.push('Row '+rn+': '+String(ex.message||'Invalid slider').replace(/^Question 1: /,''));continue}
+candidate.time=time;candidate.x={};made.push(candidate);continue}
+if(a1===''||a2===''){skipped.push('Row '+rn+': needs at least Answer 1 and Answer 2');continue}
+if(a3===''&&a4!==''){skipped.push('Row '+rn+': fill Answer 3 before Answer 4');continue}
+var opts=[a1,a2];if(a3!=='')opts.push(a3);if(a4!=='')opts.push(a4);
+if(kind==='poll'){var pso=[a1,a2,a3===''?'':a3,a4===''?'':a4];made.push({type:'poll',text:qt,options:pso,time:time,x:{}});continue}
+var isTF=kind==='tf'||(opts.length===2&&/^true$/i.test(opts[0])&&/^false$/i.test(opts[1]));
+if(isTF){var cv=cc.toLowerCase();if(cv!=='true'&&cv!=='false'&&cv!=='1'&&cv!=='2'){skipped.push('Row '+rn+': correct answer must be True or False');continue}made.push({type:'tf',text:qt,correct:(cv==='true'||cv==='1'),time:time,x:{}})}
+else{var ci=-1,cn=parseInt(cc,10);if(!isNaN(cn)&&String(cn)===cc&&cn>=1&&cn<=opts.length)ci=cn-1;else{var low=cc.toLowerCase();for(var k=0;k<opts.length;k++){if(opts[k].toLowerCase()===low){ci=k;break}}}
+if(ci<0){skipped.push('Row '+rn+': correct answer must be an answer number or its exact text');continue}
+var os=[a1,a2,a3===''?'':a3,a4===''?'':a4];made.push({type:'mcq',text:qt,options:os,correct:ci,time:time,x:{}})}}
+var checked=[];made.forEach(function(q){try{var v={};Object.keys(q).forEach(function(k){if(k!=='time'&&k!=='x')v[k]=q[k]});if(v.options)v.options=v.options.filter(function(x){return String(x).trim()!==''});window.bjQuizStore.validateQuiz({title:'CSV review',questions:[v]});if(checked.length>=room)skipped.push('Question '+q.text.slice(0,60)+': quiz is full ('+MAXQ+' questions)');else checked.push(q)}catch(ex){skipped.push('Question '+q.text.slice(0,60)+': '+String(ex.message||'Invalid question').replace(/^Question 1: /,''))}});return{made:checked,skipped:skipped}}
+function tplCsv(){return "Question,Answer 1,Answer 2,Answer 3,Answer 4,Correct answer,Time seconds,Type,Slider min,Slider max,Slider step,Tolerance,Unit\nWhat is 2 + 2?,3,4,5,6,2,20,Quiz,,,,,\nThe sky is blue.,True,False,,,True,10,True/False,,,,,\nWhich snack for Friday?,Fruit,Chips,Nuts,,,20,Poll,,,,,\nOne word for rainy days,,,,,,20,Word cloud,,,,,\nIdeas for the school fair,,,,,,60,Brainstorm,,,,,\nRate our assembly,,,,,,20,Scale,,,,,\nGuess the height of the Burj Khalifa,,,,,828,30,Slider,0,1000,1,5,m\n"}
+var importPending=null,importRead=0;
+function clearImportReview(){importPending=null;$('impApply').hidden=true;$('impReview').textContent=''}
+function cancelImportReview(){importRead++;clearImportReview()}
+$('impb').onclick=function(){cancelImportReview();$('impResult').textContent='';$('impFile').value='';$('impDialog').showModal()};
+$('impClose').onclick=function(){cancelImportReview();$('impDialog').close()};
+$('impDialog').addEventListener('cancel',cancelImportReview);
+$('impFile').addEventListener('change',function(){cancelImportReview();$('impResult').textContent=''});
+$('impTpl').onclick=function(e){e.preventDefault();var b=new Blob([tplCsv()],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='brainjoy-questions-template.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+$('impGo').onclick=function(){cancelImportReview();var f=$('impFile').files&&$('impFile').files[0];if(!f){$('impResult').textContent='Choose a CSV file first.';return}if(f.size>1048576){$('impResult').textContent='That file is too large. Review up to 1 MB of questions at a time.';return}var ticket=importRead,rd=new FileReader();$('impResult').textContent='Reading file. Your draft is unchanged.';rd.onerror=function(){if(ticket===importRead)$('impResult').textContent='Could not read this file. Your draft is unchanged.'};rd.onload=function(){if(ticket!==importRead||!$('impDialog').open)return;var res;try{sync();res=importCsv(String(rd.result||''))}catch(ex){$('impResult').textContent=ex.message||'Could not read that file as CSV. Your draft is unchanged.';return}if(res.error){$('impResult').textContent=res.error;return}
+importPending=res;$('impResult').textContent='Review ready: '+res.made.length+' question'+(res.made.length===1?'':'s')+' can be added; '+res.skipped.length+' skipped. Your draft is unchanged.';
+var host=$('impReview');if(res.made.length){host.append(el('h3',0,'Questions to add'));var list=el('ol');res.made.forEach(function(q){var li=el('li',0,q.text);li.style.marginBottom='8px';list.append(li)});host.append(list)}
+if(res.skipped.length){host.append(el('h3',0,'Skipped, not added'));var bad=el('ul');res.skipped.forEach(function(t){var li=el('li',0,t);li.style.marginBottom='8px';bad.append(li)});host.append(bad)}
+if(res.made.length){$('impApply').textContent='Add '+res.made.length+' question'+(res.made.length===1?'':'s')+' to draft';$('impApply').hidden=false}else importPending=null;
+};rd.readAsText(f)};
+$('impApply').onclick=function(){if(!importPending||!importPending.made.length)return;var res=importPending;clearImportReview();sync();var st=Q.length===1&&Q[0].type==='mcq'&&!String(Q[0].text).trim()&&!(Q[0].options||[]).some(function(o){return String(o||'').trim()})&&!Q[0].pts;if(Q.length-(st?1:0)+res.made.length>MAXQ){$('impResult').textContent='The draft changed. Review the file again before adding questions.';return}if(st)Q.splice(0,1);for(var z=0;z<res.made.length;z++)Q.push(res.made[z]);cur=Q.length-res.made.length;draw();$('impResult').textContent='Added '+res.made.length+' question'+(res.made.length===1?'':'s')+' to the draft. '+res.skipped.length+' skipped. Choose Save to keep your changes.';editState()};
+})();
+</script></body></html>

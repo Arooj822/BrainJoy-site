@@ -1,0 +1,62 @@
+<!--
+LIVE REFERENCE COPY - READ ONLY.
+The live site (https://brainjoy.site/computing-quizzes.html) serves this page from the protected release layer.
+Edits to this file do NOT go live. Do not delete or modify this copy; it exists so the full site is visible in this repo.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computing starter quizzes | BrainJoy</title>
+<meta name="description" content="Two free original BrainJoy Computing starter quizzes. Eight questions each, with explanations. No account, nothing saved.">
+<link rel="canonical" href="https://brainjoy.site/computing-quizzes.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainJoy">
+<meta property="og:title" content="Computing starter quizzes | BrainJoy">
+<meta property="og:description" content="Free original starter quizzes with explanations. No account needed.">
+<meta property="og:url" content="https://brainjoy.site/computing-quizzes.html">
+<meta property="og:image" content="https://brainjoy.site/brainjoy-og.png"><meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;color:#28213d;background:#faf7ff}
+header{background:#fff;border-bottom:1px solid #e3d6f2;padding:12px 18px}header a{color:#7024b7;text-decoration:none;margin-right:14px;font-weight:600}
+main{max-width:820px;margin:0 auto;padding:18px}
+h1{color:#7024b7;margin:6px 0 4px;font-size:clamp(26px,5vw,38px)}.sub{color:#5d5670;margin:0 0 14px}
+h2{color:#4a1a7a;font-size:22px;margin:22px 0 6px}
+.badge{display:inline-block;background:#f0e6ff;border:1px solid #cdb9e6;color:#4a1a7a;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tabs button{padding:10px 14px;border-radius:9px;border:1px solid #cdb9e6;background:#fff;color:#4a1a7a;font-weight:700;font-size:15px;cursor:pointer;text-align:left}.tabs button[aria-pressed=true]{background:#7024b7;color:#fff;border-color:#7024b7}
+.q{border:1px solid #e3d6f2;border-radius:10px;padding:12px;margin:12px 0;background:#fff}.q p{margin:0 0 6px}.q label{display:block;font-weight:400;margin-top:6px;padding:8px 10px;border:1px solid #eee;border-radius:8px;cursor:pointer}.q label:hover{background:#faf5ff}.q input{margin-right:8px}
+.fb{margin-top:8px;padding:8px 10px;border-radius:8px}.fb.ok{background:#e5f6ec;border:1px solid #2e8b57}.fb.no{background:#fff4e5;border:1px solid #d98b2b}
+button.act{padding:11px 18px;border-radius:9px;border:1px solid #7024b7;background:#7024b7;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#f6f0ff;color:#4a1a7a}
+.score{margin-top:12px;padding:12px;border-radius:10px;background:#f6f0ff;font-weight:700}
+.note{font-size:14px;color:#5d5670}
+</style></head><body>
+<header><a href="resource-library.html">&larr; Library</a><a href="hub-computing.html">Computing hub</a><a href="sorting-lab.html">Sorting lab</a></header>
+<main>
+<h1>Computing starter quizzes</h1>
+<p><span class="badge">Original BrainJoy starter set</span></p>
+<p class="sub">Two short Computing quizzes written by BrainJoy. Eight questions each, with a short explanation for every answer. These are separate from quizzes shared by teachers in the shared library. Free, no account, nothing saved or sent anywhere.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Choose a quiz"></div>
+<h2 id="qt"></h2>
+<div id="quiz"></div>
+<button class="act" id="chk" type="button">Check my answers</button><button class="act alt" id="again" type="button">Try again (new answer order)</button>
+<div class="score" id="score" role="status" aria-live="polite" style="display:none"></div>
+<p class="note">Teacher note: the questions are meant as a quick check, not an exam or a full course. They are written for general secondary level and do not follow any one official curriculum. Answer order changes each time. Please check anything you use in class against your own materials.</p>
+</main>
+<script>
+(function(){
+var SETS=[{"id": "computing-algorithms", "subject": "Computing", "title": "Algorithms and logic", "q": [["What is an algorithm?", ["A step-by-step set of instructions to solve a problem", "A type of computer screen", "The name of a program file", "A kind of internet cable"], 0, "An algorithm is a clear sequence of steps that solves a problem. It can be written in words, a flowchart or code."], ["Binary search only works on a list that is:", ["Sorted", "Very short", "Made of text only", "Stored on the internet"], 0, "Binary search compares with the middle item and discards half the list. That only makes sense if the items are in order."], ["Binary search halves a sorted list of 16 items each step. After how many halvings is one item left?", ["4", "8", "16", "2"], 0, "16 to 8 to 4 to 2 to 1 is four halvings."], ["What is the output of 1 AND 0?", ["0", "1", "2", "Error"], 0, "AND gives 1 only when both inputs are 1. Here one input is 0, so the output is 0."], ["What is the output of NOT (1 OR 0)?", ["0", "1", "10", "Error"], 0, "1 OR 0 is 1, because OR needs only one input to be 1. NOT flips 1 to 0."], ["One full pass of bubble sort is made on the list 4, 2, 3. What is the list afterwards?", ["2, 3, 4", "4, 2, 3", "2, 4, 3", "3, 2, 4"], 0, "Compare 4 and 2: swap to 2, 4, 3. Compare 4 and 3: swap to 2, 3, 4."], ["Total starts at 0. A loop runs for i from 1 to 5 and adds i to total each time. What is total at the end?", ["15", "5", "10", "25"], 0, "1 + 2 + 3 + 4 + 5 = 15."], ["Which programming idea repeats instructions until a condition is met?", ["A loop (iteration)", "A variable", "A comment", "A bug"], 0, "A loop repeats steps. A variable stores a value, a comment is a note for people, and a bug is a mistake."]]}, {"id": "computing-binary", "subject": "Computing", "title": "Binary and data", "q": [["What is binary 1011 in decimal?", ["11", "13", "9", "1011"], 0, "1011 = 8 + 0 + 2 + 1 = 11."], ["What is decimal 13 in binary?", ["1101", "1011", "1110", "1001"], 0, "13 = 8 + 4 + 0 + 1, so the bits are 1101."], ["How many bits are in one byte?", ["8", "4", "16", "10"], 0, "A byte is a group of 8 bits."], ["What is the largest number that can be stored in 4 bits?", ["15", "16", "8", "4"], 0, "1111 in binary = 8 + 4 + 2 + 1 = 15. Four bits give 16 values, from 0 to 15."], ["What is binary 1 + 1?", ["10", "2", "11", "0"], 0, "1 + 1 = 2 in decimal, which is written 10 in binary (a 1 in the twos place and a 0 in the ones place)."], ["How many different values can 3 bits store?", ["8", "6", "3", "9"], 0, "Each bit has 2 choices, so 2 x 2 x 2 = 8 values."], ["Why do computers use binary?", ["Electronic circuits can easily be in one of two states, on or off", "Binary is the only maths computers know how to do", "Decimal numbers cannot be stored on a computer", "Binary numbers are always shorter"], 0, "Two clear states are simple and reliable to build in hardware. Other number systems can be stored too, by using binary patterns."], ["Which is larger?", ["1 megabyte", "1 kilobyte", "They are the same size", "They cannot be compared"], 0, "A megabyte is 1,024 kilobytes in the convention used by BBC Bitesize, or 1,000 kilobytes in the decimal convention. Either way a megabyte is much larger."]]}];
+var tabs=document.getElementById('tabs'),qz=document.getElementById('quiz'),qt=document.getElementById('qt'),sc=document.getElementById('score'),cur=null,order=[];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(id,noHash){cur=SETS.filter(function(s){return s.id===id})[0]||SETS[0];
+[].forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===cur.id?'true':'false')});
+qt.textContent=cur.subject+': '+cur.title;sc.style.display='none';qz.innerHTML='';order=[];
+cur.q.forEach(function(q,i){var idx=shuffle([0,1,2,3]);order.push(idx);var d=document.createElement('div');d.className='q';
+var h='<p><b>'+(i+1)+'.</b> '+q[0]+'</p>';idx.forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+q[1][o]+'</label>'});
+h+='<div class="fb" role="status" style="display:none"></div>';d.innerHTML=h;qz.appendChild(d)});
+if(!noHash&&history.replaceState)history.replaceState(null,'','#'+cur.id)}
+SETS.forEach(function(s){var b=document.createElement('button');b.type='button';b.dataset.id=s.id;b.textContent=s.subject+': '+s.title;b.onclick=function(){load(s.id)};tabs.appendChild(b)});
+document.getElementById('chk').onclick=function(){var right=0,blank=0;
+[].forEach.call(qz.children,function(d,i){var q=cur.q[i],fb=d.querySelector('.fb'),c=d.querySelector('input:checked');fb.style.display='block';
+if(!c){blank++;fb.className='fb no';fb.textContent='No answer chosen. '+'Correct answer: '+q[1][0]+'. '+q[3];return}
+var picked=order[i][+c.value];if(picked===0){right++;fb.className='fb ok';fb.textContent='Correct. '+q[3]}else{fb.className='fb no';fb.textContent='Not quite. Correct answer: '+q[1][0]+'. '+q[3]}});
+sc.style.display='block';sc.textContent='Score: '+right+' out of '+cur.q.length+(blank?' ('+blank+' not answered)':'')+'.'};
+document.getElementById('again').onclick=function(){load(cur.id)};
+var h=(location.hash||'').replace('#','');load(h||SETS[0].id,!h);
+})();
+</script></body></html>
