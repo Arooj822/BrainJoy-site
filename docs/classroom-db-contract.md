@@ -3,7 +3,7 @@
 Audience: developers (human or AI) building Teacher Portal features against the live BrainJoy backend.
 This document is safe to share: it contains no keys, secrets, connection strings or credentials. The portal pages already carry a configured Supabase client (anon key, safe for browsers); use that client exactly as the existing pages do.
 
-Last verified against production: 2026-12-06.
+Last verified against production: 2026-12-06 (section 2.8 added same day).
 
 ## 1. How the portal talks to the database
 
@@ -142,13 +142,23 @@ Owner only. The student must already be a member of the group's class (`Student 
 `bj_group_unassign(p_group uuid, p_student uuid)` -> jsonb `{ group_id, student_id, assigned: false }`
 Owner only. Removes the learner from the group; they stay in the class.
 
+### 2.8 Teacher profile persistence
+
+`bj_teacher_profile_get()` -> jsonb `{ full_name, teaching }`
+Signed-in adult account only. Returns the caller's display name and teaching details object (`teaching` keys: `subjects, grades, curriculum, focus, homeTab, density`; all strings, any may be empty).
+
+`bj_teacher_profile_save(p_full_name text, p_teaching jsonb)` -> jsonb `{ saved: true }`
+Signed-in adult account only. Upserts the caller's own row in `public.profiles`: display name (max 120 chars stored) and teaching details (max ~16 KB; keys outside the whitelist above are dropped). Creates the profile row if it does not exist yet.
+
+Notes: per-account access only; there is no way to read another teacher's profile. The portal keeps a browser-local copy for offline use and syncs on save and on sign-in (an empty server profile is migrated up from the browser once).
+
 ## 3. Table reference (read-only context; do NOT query directly)
 
 - `brainjoy.classes`: `id uuid, owner_id uuid, title text, join_code text, created_at timestamptz, subject text, grade text, standards text[], start_date date, end_date date, tags text[], picture text, archived_at timestamptz` (null = active; set = archived, hidden from active lists)
 - `brainjoy.members`: `class_id uuid, student_id uuid, joined_at timestamptz, nickname text, group_id uuid` (composite membership; one row per student per class; `group_id` null = not in a group)
 - `brainjoy.assignments`: `id uuid, class_id uuid, title text, questions jsonb, created_at timestamptz, closed boolean, open_at timestamptz, due_at timestamptz`
 - `brainjoy.attempts`: `assignment_id uuid, student_id uuid, answers jsonb, score int, total int, submitted_at timestamptz` (one row per student per assignment)
-- `public.profiles`: `id uuid, email text, full_name text, avatar_url text, role text, created_at timestamptz` (teacher/adult profiles; the only profile table)
+- `public.profiles`: `id uuid, email text, full_name text, avatar_url text, role text, created_at timestamptz, teaching jsonb` (teacher/adult profiles; the only profile table; `teaching` holds the section 2.8 teaching details)
 - `brainjoy.groups`: `id uuid, class_id uuid, name text, note text, created_at timestamptz` (a group of learners inside one class; RLS enabled, no direct access - use the `bj_group_*` functions)
 
 ## 4. Coming (NOT available yet - do not code against these)
