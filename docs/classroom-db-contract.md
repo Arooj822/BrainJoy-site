@@ -1,0 +1,139 @@
+# BrainJoy classroom database contract
+
+Audience: developers (human or AI) building Teacher Portal features against the live BrainJoy backend.
+This document is safe to share: it contains no keys, secrets, connection strings or credentials. The portal pages already carry a configured Supabase client (anon key, safe for browsers); use that client exactly as the existing pages do.
+
+Last verified against production: 2026-12-06.
+
+## 1. How the portal talks to the database
+
+- Everything goes through the Supabase JS client already configured on the portal pages (`platform/app/config.js` + the vendored supabase-js bundle). Never create a new client, never embed any key yourself.
+- All data access is through Postgres functions called with `client.rpc('<function_name>', { ...params })`. Do NOT query tables directly (`.from(...)`): the classroom tables live in the `brainjoy` schema and are not readable or writable from the browser by design.
+- Auth: the signed-in user's session does the work. Every function below reads `auth.uid()` internally and checks ownership/membership itself. A signed-out call fails with an error like `Sign in first`. There is nothing extra to pass for authorization; if the caller is not allowed, the function raises an error.
+- Errors arrive as normal supabase-js errors; the server message (e.g. `Class not available`) is in `error.message` and is written to be shown to the user.
+- All functions are `SECURITY DEFINER` with a fixed `search_path`. Treat their names, parameters and return shapes below as the stable contract; do not rely on anything else about their internals.
+
+## 2. Functions the portal may call
+
+### 2.1 Teacher dashboard (read aggregate)
+
+`bj_dashboard()` -> jsonb
+
+No parameters. One call returns everything the signed-in user needs for the portal home:
+
+- `classes`: array of `{ id, title, owner (bool), join_code (only present when owner=true) }` - classes the user owns plus classes they are a member of.
+- `assignments`: array of `{ id, class_id, title, closed, created_at, open_at, due_at, n_questions, members (count, only for the owner) }`.
+- `results`: array of `{ assignment_id, student_id, nickname, score, total, submitted_at }` - attempts the caller may see (owner of the class, the student themself, or a linked parent).
+- `linked_students`, `pending_parents`, `linked_parents`: arrays of user ids (parent-linking state).
+- `admin`: boolean.
+
+Prefer this aggregate over many small calls on page load.
+
+### 2.2 Classes
+
+`bj_create_class(p_title text)` -> jsonb `{ id, title, join_code }`
+Creates a plain class owned by the caller. Limits: 30 classes per teacher, 10 new classes per teacher per day.
+
+`bj_class_create_v2(p_title text, p_subject text default '', p_grade text default '', p_standards text[] default '{}', p_start_date date default null, p_end_date date default null, p_tags text[] default '{}', p_picture text default '')` -> jsonb `{ id, join_code, title, ... }`
+Creates a class with full metadata. Same 30/10 limits. Validates: title required (max 80 chars stored), end date after start date, max 10 standards, max 10 tags. The join code is a fresh 6-character uppercase code.
+
+`bj_class_list_v2()` -> jsonb array of full class rows (all columns of `brainjoy.classes`), newest first, owned by the caller.
+
+`bj_class_roster(p_class uuid)` -> jsonb `{ class_id, members: [ { student_id, nickname, joined_at, submitted_assignments: [assignment_id, ...] } ] }`
+Owner only (`Class not available` otherwise). Members ordered by join time.
+
+`bj_delete_class(p_class uuid)` -> jsonb `{ deleted: true, members_removed, attempts_removed }`
+Owner only. HARD DELETE: removes the class, its memberships, its assignments and those assignments' attempts. Refuses (`This class has live-game links. Remove those first.`) while any live-game session is linked to one of its assignments. There is no soft delete or archive today - see section 4.
+
+`bj_rotate_class_code(p_id uuid)` -> text (the new join code)
+Owner only. Invalidates the old code immediately.
+
+### 2.3 Student accounts and roster management
+
+Students are real Supabase Auth users created by the teacher. They sign in with username + password (no email, no personal data). Their synthesized email is `<username>@students.brainjoy.invalid` - an internal detail, never show it.
+
+`bj_create_student(p_class uuid, p_nickname text, p_username text, p_password text)` -> jsonb (student id and details)
+Owner of the class only. Validation:
+- username: `^[a-z0-9][a-z0-9._-]{2,29}$` (3-30 chars, lowercase letters, numbers, dots, dashes, underscores), globally unique.
+- nickname: 1-30 characters (display name, the only name shown in the portal).
+- password: 8-72 characters.
+- class size limit: 200 students.
+
+`bj_reset_student_password(p_class uuid, p_student uuid, p_password text)` -> boolean
+Owner only. Password 8-72 chars. Works only for student accounts in that class.
+
+`bj_kid_remove_member(p_class uuid, p_student uuid)` -> jsonb `{ removed: true, attempts_removed }`
+Owner only. Removes the student from the class and deletes their attempts in that class. The student's auth account itself is not deleted.
+
+### 2.4 Joining a class (student side)
+
+`bj_kid_join_class(p_code text, p_nick text)` -> jsonb (class id/title and member state)
+For a signed-in student account. Nickname: 2-24 chars after stripping unsafe characters, must not look like a phone number, passes a profanity filter.
+
+`bj_join_class(p_code text)` -> jsonb `{ id, title }`
+For signed-in adult accounts joining as a member. Currently gated to a limited test group (`This feature is in a limited test` error for most users). The portal should prefer teacher-created student accounts + `bj_kid_join_class`.
+
+### 2.5 Assignments
+
+`bj_publish(p_class uuid, p_title text, p_questions jsonb)` -> uuid (new assignment id)
+Owner of the class only. Creates an assignment (a quiz attached to a class).
+- title: 1-160 chars.
+- questions: a jsonb ARRAY of 1-100 question objects, total size under ~3 MB.
+- allowed question `type` values: `mcq, tf, short, multi, fill, num, order, match, sort, label, hotspot, poll, cloud, brainstorm, scale`. Each question must be an object with at least a string `text`.
+
+`bj_get_assignment(p_id uuid)` -> jsonb (assignment with questions prepared for taking: correct answers stripped, order/match items shuffled deterministically)
+Callable by the class owner AND by students who are members of the class. This is the right way to render an assignment for a student.
+
+`bj_assignment_results(p_id uuid)` -> jsonb `{ id, title, questions, members (count), attempts: [ { nickname, score, total, answers, submitted_at } ] }`
+Owner only. Full results grid for one assignment.
+
+`bj_close_assignment(p_id uuid, p_closed boolean)` -> boolean
+Owner only. Open/close flag (closed assignments reject submissions).
+
+`bj_set_assignment_dates(p_id uuid, p_open timestamptz, p_due timestamptz)` -> boolean
+Owner only. Either may be null (no bound); if both set, due must be after open.
+
+`bj_submit(p_id uuid, p_answers jsonb)` -> jsonb `{ score, total, already_submitted? }`
+Student (member) only. One attempt per student per assignment: a second call returns the existing score with `already_submitted: true`. Enforces closed/open/due state and guardian-consent state.
+
+`bj_my_result(p_id uuid)` -> jsonb `{ score, total, answers, questions, ok }`
+Student only, after submitting. `ok` is a per-question correctness array (null for opinion-type questions).
+
+### 2.6 Quiz library (teacher's reusable quizzes)
+
+These return rows of `public.bj_quizzes`:
+
+- `bj_quiz_create(p_title text, p_quiz jsonb, p_description text default '', p_grade text default '', p_subject text default '', p_tags text[] default '{}')` -> one `bj_quizzes` row
+- `bj_quiz_update(p_id uuid, ...same params...)` -> one row (owner only)
+- `bj_quiz_get(p_id uuid)` -> one row
+- `bj_quiz_list()` -> set of rows (the caller's quizzes)
+- `bj_quiz_clone(p_library_id uuid)` -> one row (copy a shared-library quiz into the caller's library)
+
+`bj_quizzes` columns: `id, owner, title, description, quiz (jsonb), grade, subject, tags, status, based_on, based_on_label, created_at, updated_at`.
+
+## 3. Table reference (read-only context; do NOT query directly)
+
+- `brainjoy.classes`: `id uuid, owner_id uuid, title text, join_code text, created_at timestamptz, subject text, grade text, standards text[], start_date date, end_date date, tags text[], picture text`
+- `brainjoy.members`: `class_id uuid, student_id uuid, joined_at timestamptz, nickname text` (composite membership; one row per student per class)
+- `brainjoy.assignments`: `id uuid, class_id uuid, title text, questions jsonb, created_at timestamptz, closed boolean, open_at timestamptz, due_at timestamptz`
+- `brainjoy.attempts`: `assignment_id uuid, student_id uuid, answers jsonb, score int, total int, submitted_at timestamptz` (one row per student per assignment)
+- `public.profiles`: `id uuid, email text, full_name text, avatar_url text, role text, created_at timestamptz` (teacher/adult profiles; the only profile table)
+
+## 4. Coming (NOT available yet - do not code against these)
+
+The following capabilities do not exist in the production database today. They are planned but require the owner's explicit approval before any live database change. Treat them as "coming":
+
+- Class update/rename: no function to edit title, subject, grade, dates, tags or picture after creation. (Planned: `bj_class_update`.)
+- Class archive/restore: no `archived` flag on `brainjoy.classes` and no archive/restore functions. (Planned: `archived_at` column plus `bj_class_archive` / `bj_class_restore`; dashboard counts would then separate active vs archived.) Until then, do not emulate archive with delete - `bj_delete_class` is a hard delete.
+- Assignment edit: no function to change an assignment's title or questions after publish. (Planned: `bj_assignment_update`.)
+- Assignment delete (standalone): only possible today by deleting the whole class. (Planned: `bj_delete_assignment`.)
+- Member nickname edit: no function to change a student's nickname after joining. (Planned: `bj_member_rename`.)
+
+## 5. Hard rules
+
+1. Only the functions in section 2. Anything else (live-game `bj_live_*` functions, parent-linking functions `bj_link_parent`/`bj_approve_parent`/etc., `bj_admin_summary`, the shared-library submit/withdraw flow) belongs to other features - do not call them from classroom/learner management screens.
+2. Never touch `auth.users`, `brainjoy.admins`, or any table directly. Never attempt to use a service-role key; the portal must never contain one.
+3. New functions, columns or tables are live database changes and need the owner's explicit go-ahead before they are built - request them through section 4, don't create them yourself.
+4. Students never carry email, real names or other personal data: teacher-created username + password, display nickname only. Keep it that way.
+5. Cost/rate notes: the backend is a free-tier Supabase project. Use `bj_dashboard` for page loads instead of polling many functions; don't poll any function in a tight loop; batch user actions naturally. Built-in limits you will hit: 30 classes per teacher, 10 class creations per day, 200 students per class, 100 questions and ~3 MB per assignment.
+6. Hide, don't delete, in UI copy wherever an archive feature (section 4) will eventually exist.
