@@ -30,7 +30,6 @@
 @media(max-width:960px){.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.mobilebar{display:flex;position:sticky;top:0;z-index:5;overflow-x:auto;gap:7px;padding:9px 12px;background:rgba(250,249,253,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.mobilebar a{white-space:nowrap;padding:8px 11px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:10px;font-weight:750;color:#625d76}.toolgrid{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}.preview-callout{align-items:flex-start;flex-direction:column}.preview-callout .primary{width:100%}}
 
-
 /* Guided start and tool finder */
 .startgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
 .startcard{display:flex;gap:12px;align-items:flex-start;padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
@@ -74,7 +73,6 @@
 @media(max-width:760px){.profile-panel{grid-template-columns:1fr}.profile-form{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.profile-form{grid-template-columns:1fr}}
 
-
 /* BrainJoy brand alignment — retain the original site's purple, pink, gold and teal identity */
 :root{
  --ink:#1a1a2e;--muted:#6b7280;--purple:#6a0dad;--purple-dark:#4a148c;
@@ -115,7 +113,6 @@ aside{background:linear-gradient(180deg,#4a148c 0%,#6a0dad 58%,#8a2be2 100%);bor
 a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 @media(max-width:650px){.mobilebar a{color:#4a148c}}
 
-
 /* Friendly visual polish, motion and responsive interactions */
 .hero{position:relative;overflow:hidden;isolation:isolate;animation:heroEnter .7s ease both}
 .hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:7%;top:-135px;background:rgba(255,255,255,.42);z-index:-1;animation:softFloat 7s ease-in-out infinite}
@@ -136,7 +133,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 .reveal-on-scroll{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.hero,.hero:after,.heroart,.heroart img,.reveal-on-scroll{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
-
 
 /* Colour-rich BrainJoy visual showcase — built into this page, no external image dependencies */
 .hero{min-height:250px;padding:30px 34px;gap:24px;background:radial-gradient(circle at 12% 10%,#fff 0 4%,transparent 22%),radial-gradient(circle at 82% 15%,rgba(255,255,255,.8),transparent 20%),linear-gradient(115deg,#efe6ff 0%,#ffe5f0 48%,#fff0c9 100%)}
@@ -159,7 +155,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#9a5cff}
 .visual-pill{display:inline-flex;position:relative;z-index:2;margin-top:12px;padding:5px 9px;border-radius:20px;background:#ffffffc9;color:#634a91;font-size:9px;font-weight:800}
 @media(max-width:900px){.visual-showcase{grid-template-columns:1fr 1fr}.visual-tile:first-child{grid-column:1/-1;min-height:165px}}
 @media(max-width:650px){.hero{padding:22px;min-height:0}.heroart{width:112px;height:108px;border-radius:28px}.visual-showcase{grid-template-columns:1fr}.visual-tile:first-child{grid-column:auto}.visual-tile{min-height:170px}}
-
 
 /* Readability pass: larger supporting text and clearer hierarchy */
 body{font-size:16px;line-height:1.55}
@@ -222,7 +217,6 @@ body{font-size:16px;line-height:1.55}
  .setup-task small{font-size:12px}
 }
 
-
 /* Official supplied BrainJoy wordmark */
 .brand{min-height:70px;justify-content:flex-start;padding:0 8px}
 .brand .logo{display:block;width:112px;height:70px;max-width:100%;object-fit:contain;object-position:left center;border-radius:0;background:transparent;box-shadow:none}
@@ -266,7 +260,6 @@ aside{background:#123f4b;border-right-color:#0d3440}
 .primary:hover{background:#066c71!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f4bd50;outline-offset:3px}
 @media(max-width:820px){.shell{grid-template-columns:1fr}aside{padding:12px 14px;gap:12px}.brand{width:max-content}.navgroup{display:flex;flex-wrap:wrap;align-items:center}.navlabel{width:100%}.sidefoot{display:none}}
-
 
 /* Approved Teacher Portal visual direction: purple, pink and soft lavender */
 :root{
@@ -374,18 +367,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="preview-callout" id="previewCallout"><div><b>Your BrainJoy Teacher Portal</b><span>Explore the workspace and launch your existing tools. Sign in to load your own classes, assignments and submissions.</span></div><button class="primary" type="button" id="showLogin">Sign in to view my data</button></div>
 <p id="notice" class="banner" role="status" aria-live="polite">Preview mode · Sign in to load your authorised teacher data.</p>
 <section class="setup-panel" aria-labelledby="setupTitle"><div class="setup-head"><div><h2 id="setupTitle">Your first-week teaching checklist</h2><p>Tick off each step as you set up your BrainJoy teaching space.</p></div><span class="setup-progress" id="setupProgress">0 of 4 complete</span></div><div class="setup-track" role="progressbar" aria-label="Setup checklist progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="setupBar"><span id="setupFill"></span></div><div class="setup-list"><label class="setup-task"><input type="checkbox" data-setup="class"><span><b>Set up your first class</b><small>Create a class or review an existing classroom.</small><a href="class-create.html">Open class setup →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="content"><span><b>Prepare a learning activity</b><small>Build a quiz or another classroom-ready resource.</small><a href="teacher-studio.html">Open Teaching Studio →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="publish"><span><b>Publish your first assignment</b><small>Use the existing classroom publishing workflow.</small><a href="platform/app/classroom.html?view=teacher">Open classroom →</a></span></label><label class="setup-task"><input type="checkbox" data-setup="review"><span><b>Review learner submissions</b><small>Explore submitted scores and available question results.</small><a href="assignments.html">Open assignments →</a></span></label></div><p class="setup-foot">Checklist progress is saved only in this browser on this device. It is a personal reminder, not a record of student activity.</p></section>
-
-<section class="profile-panel" aria-labelledby="profileTitle" id="profile">
- <div class="profile-intro"><h2 id="profileTitle">Make BrainJoy your teaching space ✨</h2><p>Add your teaching subjects, year groups and curriculum. These preferences personalise this dashboard on this device. They are not sent to BrainJoy's servers.</p><span class="status">YOUR TEACHING PROFILE</span></div>
- <form class="profile-form" id="teacherProfileForm">
-  <div class="profile-field"><label for="profileName">Display name</label><input id="profileName" name="displayName" maxlength="60" placeholder="What should BrainJoy call you?"></div>
-  <div class="profile-field"><label for="profileSubjects">Subjects</label><input id="profileSubjects" name="subjects" maxlength="100" placeholder="e.g. Science, Chemistry"></div>
-  <div class="profile-field"><label for="profileYears">Year groups</label><input id="profileYears" name="yearGroups" maxlength="100" placeholder="e.g. Grades 6–12"></div>
-  <div class="profile-field"><label for="profileCurriculum">Curriculum</label><select id="profileCurriculum" name="curriculum"><option value="">Choose curriculum</option><option>British</option><option>American</option><option>IB</option><option>CBSE</option><option>ICSE</option><option>Australian</option><option>New Zealand</option><option>Other / mixed</option></select></div>
-  <div class="profile-field" style="grid-column:1/-1"><label for="profileFocus">Teaching focus (optional)</label><input id="profileFocus" name="focus" maxlength="140" placeholder="e.g. practical science, inquiry learning, sustainability"></div>
-  <div class="profile-actions"><button class="profile-save" type="submit">Save my preferences</button><span class="profile-status" id="profileStatus" role="status" aria-live="polite">Saved on this browser only.</span></div>
- </form>
-</section>
 
 <section aria-label="Quick start"><div class="section" style="margin-top:0"><div><h2>Start teaching in 3 simple steps</h2><p>A clear route from setting up your class to reviewing learning</p></div></div><div class="startgrid"><article class="startcard"><span class="startnum">1</span><div><b>Set up your classroom</b><p>Create or open a class and organise your learners using the existing classroom tools.</p><a href="class-create.html">Create or manage a class →</a></div></article><article class="startcard"><span class="startnum">2</span><div><b>Make something engaging</b><p>Build a quiz, lesson, slide activity or interactive resource for your students.</p><a href="teacher-studio.html">Open Teaching Studio →</a></div></article><article class="startcard"><span class="startnum">3</span><div><b>Share and review</b><p>Publish through the existing classroom workflow, then review submitted attempts.</p><a href="platform/app/classroom.html?view=teacher">Open classroom workspace →</a></div></article></div></section>
 <section class="stats" aria-label="Teacher overview">
@@ -517,37 +498,17 @@ try{
 const toolSearch=$('toolSearch');if(toolSearch){const searchable=Array.from(document.querySelectorAll('.quick,.toolcard'));toolSearch.addEventListener('input',()=>{const q=toolSearch.value.trim().toLowerCase();let shown=0;searchable.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});$('toolSearchStatus').textContent=q?(shown+' matching tool'+(shown===1?'':'s')+' found'):'Search across your existing BrainJoy tools';});}
 const setupInputs=Array.from(document.querySelectorAll('[data-setup]'));const setupKey='brainjoy.teacher.setup.v1';function updateSetup(){let n=0;setupInputs.forEach(el=>{if(el.checked)n++;});$('setupProgress').textContent=n+' of 4 complete';$('setupFill').style.width=(n/4*100)+'%';$('setupBar').setAttribute('aria-valuenow',String(n));}try{const saved=JSON.parse(localStorage.getItem(setupKey)||'{}');setupInputs.forEach(el=>{el.checked=saved[el.dataset.setup]===true;el.addEventListener('change',()=>{const state={};setupInputs.forEach(input=>state[input.dataset.setup]=input.checked);try{localStorage.setItem(setupKey,JSON.stringify(state));}catch(_){}updateSetup();});});}catch(_){setupInputs.forEach(el=>el.addEventListener('change',updateSetup));}updateSetup();
 
-const profileKey='brainjoy.teacher.profile.v1';
-const profileFields=['profileName','profileSubjects','profileYears','profileCurriculum','profileFocus'];
-function loadTeacherProfile(){
- try{
-  const saved=JSON.parse(localStorage.getItem(profileKey)||'{}');
-  profileFields.forEach(id=>{if($(id)&&typeof saved[id]==='string')$(id).value=saved[id];});
-  if(saved.profileName)$('profileName').value=saved.profileName;
-  updateTeacherGreeting(saved.profileName||'');
- }catch(_){$('profileStatus').textContent='Browser storage is unavailable; preferences will not persist.';}
-}
 function updateTeacherGreeting(name){
  const heading=document.querySelector('#overview h1');
  if(heading)heading.textContent=name?'Welcome back, '+name+'! ✨':'Your classroom, your creativity. ✨';
  const avatar=document.querySelector('.avatar');
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'T';
-}
-$('teacherProfileForm').addEventListener('submit',e=>{
- e.preventDefault();
- const values={};profileFields.forEach(id=>values[id]=$(id).value.trim());
- try{
-  localStorage.setItem(profileKey,JSON.stringify(values));
-  updateTeacherGreeting(values.profileName);
-  $('profileStatus').textContent='Preferences saved on this device ✓';
- }catch(_){$('profileStatus').textContent='Could not save in this browser. Check storage settings.';}
-});
-loadTeacherProfile();
 
 loadSavedWork();
 init().catch(e=>say(e.message||'The teacher portal could not start.',true));
 })();
 </script>
 
-<script src="teacher-portal-hub.js?v=7"></script>
+<script src="teacher-portal-hub.js?v=8"></script>
 </body></html>
+
