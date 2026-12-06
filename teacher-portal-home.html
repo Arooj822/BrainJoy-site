@@ -498,11 +498,12 @@ try{
 const toolSearch=$('toolSearch');if(toolSearch){const searchable=Array.from(document.querySelectorAll('.quick,.toolcard'));toolSearch.addEventListener('input',()=>{const q=toolSearch.value.trim().toLowerCase();let shown=0;searchable.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});$('toolSearchStatus').textContent=q?(shown+' matching tool'+(shown===1?'':'s')+' found'):'Search across your existing BrainJoy tools';});}
 const setupInputs=Array.from(document.querySelectorAll('[data-setup]'));const setupKey='brainjoy.teacher.setup.v1';function updateSetup(){let n=0;setupInputs.forEach(el=>{if(el.checked)n++;});$('setupProgress').textContent=n+' of 4 complete';$('setupFill').style.width=(n/4*100)+'%';$('setupBar').setAttribute('aria-valuenow',String(n));}try{const saved=JSON.parse(localStorage.getItem(setupKey)||'{}');setupInputs.forEach(el=>{el.checked=saved[el.dataset.setup]===true;el.addEventListener('change',()=>{const state={};setupInputs.forEach(input=>state[input.dataset.setup]=input.checked);try{localStorage.setItem(setupKey,JSON.stringify(state));}catch(_){}updateSetup();});});}catch(_){setupInputs.forEach(el=>el.addEventListener('change',updateSetup));}updateSetup();
 
-function updateTeacherGreeting(name){
+window.updateTeacherGreeting=function(name){
  const heading=document.querySelector('#overview h1');
  if(heading)heading.textContent=name?'Welcome back, '+name+'! ✨':'Your classroom, your creativity. ✨';
  const avatar=document.querySelector('.avatar');
  if(avatar)avatar.textContent=name?name.trim().charAt(0).toUpperCase():'T';
+}
 
 loadSavedWork();
 init().catch(e=>say(e.message||'The teacher portal could not start.',true));
