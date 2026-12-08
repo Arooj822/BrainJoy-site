@@ -43,3 +43,6 @@ body.bj-more #home>:not(.teacher-main-nav):not(#roadmap):not(#roadmap+section.ro
 
 /* Overview tab and its welcome hero hidden (Arooj asked). Hidden, not deleted. */
 .teacher-main-nav a[href="#overview"],section#overview.hero{display:none!important}
+
+/* Hide Create, teach and inspire block on Teacher home (tools are in dashboard) */
+#create,#create + .toolfind,#create + .toolfind + .quickgrid{display:none!important}
