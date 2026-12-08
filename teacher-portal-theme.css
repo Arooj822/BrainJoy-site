@@ -31,3 +31,6 @@ p.bth-status{font-size:13px!important}
 option{font-size:13px!important}
 div.bth-empty{font-size:13px!important}
 p.bth-foot{font-size:13px!important}
+
+/* My saved teaching work now lives inside the Dashboard. Hidden here, not deleted. */
+#review,#review+section.stats,#review+section.stats+p.foot,a[href="#review"]{display:none!important}
