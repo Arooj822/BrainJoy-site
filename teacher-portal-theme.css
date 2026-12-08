@@ -48,3 +48,6 @@ body.bj-more #home>:not(.teacher-main-nav):not(#roadmap):not(#roadmap+section.ro
 #create,#create + .toolfind,#create + .toolfind + .quickgrid{display:none!important}
 /* Also hide tool search status line and card grid */
 #create ~ .toolfind,#create ~ .toolfind + p,#create ~ .quickgrid{display:none!important}
+
+/* Hide only the Overview tab button on Teacher home (Welcome block stays) */
+.teacher-main-nav a[href="#overview"]{display:none!important}
