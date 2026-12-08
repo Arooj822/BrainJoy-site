@@ -16,3 +16,17 @@
   window.addEventListener('hashchange', sync);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();
+
+// Dashboard tab next to Profile in the Teacher home tab bar
+(function () {
+  function addDash() {
+    var nav = document.querySelector('.teacher-main-nav');
+    if (!nav || nav.querySelector('a[data-bj-dash]')) return;
+    var a = document.createElement('a');
+    a.href = 'teacher-portal-dashboard.html';
+    a.textContent = 'Dashboard';
+    a.setAttribute('data-bj-dash', '1');
+    nav.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addDash); else addDash();
+})();
