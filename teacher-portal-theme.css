@@ -54,3 +54,6 @@ body.bj-more #home>:not(.teacher-main-nav):not(#roadmap):not(#roadmap+section.ro
 
 /* Hide only the lower My profile chip on Teacher home (top Profile tab stays) */
 .bth-tabs button[data-tab="profile"]{display:none!important}
+
+/* Hide only the Teaching Studio tab button on Teacher home */
+.teacher-main-nav a[href="#create"]{display:none!important}
