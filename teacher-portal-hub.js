@@ -131,8 +131,8 @@ function renderTeacherDashboard(){
  '<p class="bth-dash-foot">'+(dashboardLoaded?'Live class, assignment and submission figures are from bj_dashboard().':'Sign in to load live class, assignment and submission data.')+' Timetable entries, lesson plans and resources are stored in your teacher workspace. Your dated timetable entries and scheduled lesson plans are stored locally; the uploaded timetable image/PDF is not parsed automatically. A central notification feed is not connected.</p>';
 }
 
-function render(){if(profileOverlay&&tab!=='profile'){profileOverlay.classList.remove('open');document.body.style.overflow=''}hub.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='dashboard'){renderTeacherDashboard();return}
+function render(){view.style.display='';if(profileOverlay&&tab!=='profile'){profileOverlay.classList.remove('open');document.body.style.overflow=''}hub.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+if(tab==='dashboard'){/* dashboard lives on teacher-portal-dashboard.html; inline cards hidden, code kept */view.style.display='none';return}
 if(tab==='profile'){openProfileOverlay();return}
 if(tab==='profile'){if($('#bth-home-tab'))$('#bth-home-tab').value=d.profile.homeTab||'dashboard';if($('#bth-density'))$('#bth-density').value=d.profile.density||'comfortable'}
 if(tab==='overview')tab='dashboard';
