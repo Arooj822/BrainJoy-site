@@ -10,7 +10,8 @@
 
 .resource-actions{border-top:1px solid var(--edge);margin-top:1.1rem;padding-top:.65rem}.resource-actions p{font-size:.88rem;color:var(--muted)}.resource-actions .status{color:var(--accent);font-weight:700}
 @media(prefers-reduced-motion:no-preference){.card,.card img{transition:transform .3s ease,box-shadow .3s ease}.card:is(:hover,:focus-visible){transform:translateY(-2px)}.card:is(:hover,:focus-visible) img{transform:scale(1.025)}}
-</style>
+
+.bank-search{display:grid;gap:.35rem;max-width:32rem;font-weight:750}.bank-search input{width:100%;min-width:0;min-height:44px;border:1px solid #9c82c6;border-radius:10px;padding:.6rem .75rem;background:#fff;color:#241437;font:inherit}.bank-results{color:var(--muted);font-size:.92rem}.bank-list{list-style:none;padding:0;margin:0}.bank-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem 1rem;align-items:start;border-top:1px solid var(--edge);padding:.9rem 0}.bank-label{margin:0;color:var(--accent);font-size:.78rem;font-weight:800}.bank-item h3{margin:.22rem 0;letter-spacing:0}.bank-answer{color:var(--muted);font-size:.92rem;margin:.15rem 0}.bank-item .bar{margin:0}.bank-feedback{grid-column:1/-1;margin:0;font-size:.92rem}.bank-item h3{font-family:inherit;font-size:1.05rem;line-height:1.4;font-weight:700}.bank-jump{margin-bottom:0}@media(max-width:560px){.bank-item{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="index.html">BrainJoy</a><nav aria-label="BrainJoy"><a href="teacher-portal-home.html">Teacher Home</a><a href="class-join.html">Student portal</a></nav></div></header>
@@ -25,6 +26,12 @@
 <section id="plants" class="lesson" aria-labelledby="plants-title"><p class="kicker">Slide lesson · Biology</p><h2 id="plants-title">How plants grow</h2><p>Trace the journey from seed to seedling.</p><div class="slides" id="plant-slides"><div aria-live="polite"><small id="slide-count">1 / 3</small><h3 id="slide-title">A sleeping seed</h3><p id="slide-body">A seed holds a tiny plant and a food store. When the seed takes in water, its coat softens.</p></div><div class="bar"><button id="prev" type="button" disabled>Previous</button><button id="next" type="button">Next</button><button id="present" type="button">Present slides</button></div></div>
 <ol class="print-only"><li>A sleeping seed: A seed holds a tiny plant and a food store. When the seed takes in water, its coat softens.</li><li>The root appears: The first root anchors the seedling. It takes up water and minerals from the soil.</li><li>Towards the light: The shoot emerges. Green leaves use sunlight, water and carbon dioxide to make sugars.</li></ol><div class="bar screen-only"><button type="button" data-cards="plants">Flashcards</button></div><div class="cardbox" hidden></div><form class="questions" data-quiz="plants"></form><div class="print-only"><strong>Answer key:</strong> Carbon dioxide.</div></section>
 <section id="pizza" class="lesson" aria-labelledby="pizza-title"><p class="kicker">Activity · Mathematics</p><h2 id="pizza-title">Pizza fractions</h2><p>Split a pizza into eight equal slices. Share two with a friend and three with a neighbour. What fraction remains? Draw your reasoning, then compare with a partner.</p><a class="action screen-only" href="drawing-studio.html">Open BrainJoy Drawing Studio</a><div class="bar screen-only"><button type="button" data-cards="pizza">Flashcards</button></div><div class="cardbox" hidden></div><form class="questions" data-quiz="pizza"></form><div class="print-only"><strong>Answer key:</strong> 3/8.</div></section>
+<section id="question-bank" class="lesson screen-only" aria-labelledby="bank-title" hidden>
+<p class="badges">Teaching tools</p><h2 id="bank-title">Starter question bank</h2>
+<p>Find a question from the three starters and open it in Quiz Builder. This makes a new editable copy in this browser, without changing any saved quizzes.</p>
+<label class="bank-search">Search questions, topics or answers <input id="bank-search" type="search" placeholder="Search the bank" autocomplete="off"></label>
+<p id="bank-results" class="bank-results" role="status"></p><ul id="bank-list" class="bank-list"></ul>
+</section>
 <div class="bar screen-only"><button id="print" type="button">Print starters and answer key</button><a class="action" href="teacher-portal-home.html">Back to Teacher Home</a></div>
 <noscript><p>Turn on JavaScript to use the knowledge checks and slides.</p></noscript>
 <footer>BrainJoy · Free public classroom resources</footer>
@@ -69,6 +76,29 @@ for(const key of Object.keys(titles)){
  if(key==='plants'?!window.bjSlideStore:!window.bjQuizStore){save.disabled=backup.disabled=true;status.textContent='The copy tools did not load. Refresh to try again.';continue}
  save.onclick=async()=>{save.disabled=true;try{const payload=makePayload(key);if(key==='plants'){const row=window.bjSlideStore.save(payload);destinations.append(editorLink('Open in Lesson Studio','lesson-studio.html?slides='+encodeURIComponent(row.id)))}else{const row=await window.bjQuizStore.importQuiz(JSON.stringify(payload)),id=encodeURIComponent(row.id);destinations.append(editorLink('Open in Quiz Builder','quiz-builder.html?id='+id),editorLink('Play in Game mode','quiz-play.html?id='+id),editorLink('Team challenge','team-challenge.html?id='+id))}destinations.hidden=false;status.textContent='New copy saved on this device. Nothing was replaced.'}catch(err){save.disabled=false;status.textContent=err.message||'Could not save a copy in this browser.'}};
  backup.onclick=()=>{try{const payload=makePayload(key);if(key==='plants')window.bjSlideStore.backup(payload);else emitDownload(window.bjQuizStore.exportQuiz(payload),key==='solar'?'solar-system-quiz.json':'pizza-fractions-quiz.json');status.textContent='Backup downloaded with the answer key.'}catch(err){status.textContent=err.message||'Could not download the backup.'}};
+}
+
+const bank=el('question-bank');
+if(window.bjQuizStore){
+ const library=Object.keys(titles).flatMap(key=>questionsFor(key).map((q,i)=>({key,i,q,answer:q.options?q.options[q.correct]:q.answer})));
+ const tags={solar:'Science · Solar system',plants:'Biology · Plant growth',pizza:'Mathematics · Fractions'},list=el('bank-list'),search=el('bank-search'),counter=el('bank-results');
+ const rows=library.map(({key,i,q,answer})=>{
+  const row=make('li'),body=make('div'),bar=make('div'),label=make('p',tags[key]),prompt=make('h3',q.text),reply=make('p','Answer: '+answer),button=make('button','Use in quiz'),status=make('p');
+  row.className='bank-item';label.className='bank-label';reply.className='bank-answer';bar.className='bar';status.className='bank-feedback';status.setAttribute('role','status');button.type='button';
+  button.setAttribute('aria-label','Use in quiz: '+q.text);
+  const terms=[tags[key],titles[key],q.text,answer].join(' ').toLowerCase();
+  body.append(label,prompt,reply);bar.append(button);row.append(body,bar,status);list.append(row);
+  button.onclick=async()=>{button.disabled=true;status.textContent='Making a copy…';try{
+   const saved=await window.bjQuizStore.importQuiz(JSON.stringify({format:'brainjoy-quiz',version:1,title:titles[key]+' · Question '+(i+1),questions:[q]}));
+   location.assign('quiz-builder.html?id='+encodeURIComponent(saved.id));
+  }catch(err){status.textContent=err.message||'Could not save a copy in this browser.';button.disabled=false}};
+  return {row,terms};
+ });
+ const filter=()=>{const query=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let visible=0;for (const {row,terms} of rows){row.hidden=!query.every(word=>terms.includes(word));if(!row.hidden)visible++}
+ counter.textContent=visible===0?'No questions match that search.':`${visible} ${visible===1?'question':'questions'}${query.length?' found':''}`};
+ search.addEventListener('input',filter);filter();bank.hidden=false;
+ const jump=make('a','Open the starter question bank');jump.className='action';jump.href='#question-bank';const wrap=make('div');wrap.className='bar bank-jump';wrap.append(jump);document.querySelector('.intro').append(wrap);
+ window.addEventListener('pageshow',event=>{if(event.persisted){for(const button of list.querySelectorAll('button')){button.disabled=false}for(const status of list.querySelectorAll('.bank-feedback')){status.textContent=''}}});
 }
 el('print').onclick=()=>window.print();
 </script>
