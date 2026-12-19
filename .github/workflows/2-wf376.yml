@@ -218,6 +218,14 @@ jobs:
           if _about_copy.count('<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>') != 1:
               raise RuntimeError('About header did not match exactly once')
           _about_page.write_text(_about_copy.replace('<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>', '<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main" hidden style="display:none"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>', 1))
+          # Hide exactly the three homepage chips while preserving the four audience links.
+          _home_chips = OUT / 'index.html'
+          if hashlib.sha256(_home_chips.read_bytes()).hexdigest() != '22eccba08e828c308e661114ad1f7dcd719bf089dc5f198cde1d53f0b92af8ed':
+              raise RuntimeError('Homepage changed before reviewed chip update')
+          _home_copy = _home_chips.read_text()
+          if _home_copy.count('<p class="strip"><a class="stp" href="teacher-studio.html#my-work">Open teaching workspace</a><a class="stp" href="teacher-studio.html#live-games">Live games folder</a><a class="stp" href="resource-library.html">Free learning resources</a></p>') != 1:
+              raise RuntimeError('Homepage chip strip did not match exactly once')
+          _home_chips.write_text(_home_copy.replace('<p class="strip"><a class="stp" href="teacher-studio.html#my-work">Open teaching workspace</a><a class="stp" href="teacher-studio.html#live-games">Live games folder</a><a class="stp" href="resource-library.html">Free learning resources</a></p>', '<p class="strip" hidden style="display:none"><a class="stp" href="teacher-studio.html#my-work">Open teaching workspace</a><a class="stp" href="teacher-studio.html#live-games">Live games folder</a><a class="stp" href="resource-library.html">Free learning resources</a></p>', 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
