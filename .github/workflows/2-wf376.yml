@@ -19,6 +19,7 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
+          GH_TREE_TOKEN: ${{ github.token }}
         run: |
           set -e
           curl -fsSL "https://raw.githubusercontent.com/$REPO/$SHA/.github/workflows/brainjoy-allowlisted-pages.yml" -o old.yml
@@ -90,10 +91,14 @@ jobs:
           home_data, _class_links = _class_re.subn(rb'(\s+href="platform/app/classroom\.html\?view=teacher")(?=[\s>])', rb'\1 target="_blank" rel="noopener"', home_data)
           if _class_links != 7:
               raise RuntimeError('Classroom entry links changed; review separate-tab wiring')
+          home_data, _fresh_class_links = _class_re.subn(rb'(href="/?platform/app/classroom\.html\?view=teacher)"', rb'\1&amp;v=96540a6"', home_data)
+          if _fresh_class_links != 8:
+              raise RuntimeError('Classroom link count changed; review cache-versioned entry')
           (OUT / 'teacher-portal-home.html').write_bytes(home_data)
           # Also copy any other new top-level teacher-portal-* page/script/style files added by the owner's page work (same commit).
           import json as _json, re as _re
-          _tree = _json.loads(urllib.request.urlopen('https://api.github.com/repos/%s/git/trees/%s' % (os.environ['REPO'], os.environ['SHA']), timeout=60).read())
+          _tree_request = urllib.request.Request('https://api.github.com/repos/%s/git/trees/%s' % (os.environ['REPO'], os.environ['SHA']), headers={'Authorization': 'Bearer ' + os.environ['GH_TREE_TOKEN'], 'Accept': 'application/vnd.github+json'})
+          _tree = _json.loads(urllib.request.urlopen(_tree_request, timeout=60).read())
           for _e in _tree.get('tree', []):
               _n = _e.get('path', '')
               if _e.get('type') == 'blob' and _re.fullmatch(r'teacher-portal-[A-Za-z0-9_.-]+\.(html|js|css)', _n) and _n != 'teacher-portal-home.html' and _e.get('size', 0) < 500000:
