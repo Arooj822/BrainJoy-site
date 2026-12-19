@@ -210,6 +210,14 @@ jobs:
                   raise RuntimeError('Free-only Plans update did not match the reviewed source')
               _plan_copy = _plan_copy.replace(_old_plan, _new_plan)
           _plan_page.write_text(_plan_copy)
+          # Hide only the six About-page header links, preserving the logo and all content.
+          _about_page = OUT / 'about.html'
+          if hashlib.sha256(_about_page.read_bytes()).hexdigest() != 'cbcdbd35fc9051842392bac8387b967b26471caccf1647bfa035521a851c5186':
+              raise RuntimeError('About page changed before header update')
+          _about_copy = _about_page.read_text()
+          if _about_copy.count('<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>') != 1:
+              raise RuntimeError('About header did not match exactly once')
+          _about_page.write_text(_about_copy.replace('<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>', '<header class="bjh"><a href="index.html"><img src="brainjoy-logo.svg" alt="BrainJoy logo"></a><nav class="hl" aria-label="Main" hidden style="display:none"><a href="subjects.html">Subjects</a><a href="resource-library.html">Library</a><a href="simulations.html">Simulations</a><a href="scholarships.html">Scholarships</a><a href="latest-posts.html">Latest posts</a><a href="about.html">About</a></nav></header>', 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
