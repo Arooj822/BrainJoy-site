@@ -147,6 +147,20 @@ jobs:
                   raise RuntimeError('Homepage header edit did not match once')
               _header_html = _header_html.replace(_before, _after, 1)
           _header_page.write_text(_header_html)
+          # Keep teaching shortcuts in the Teacher Dashboard, with the same destinations.
+          _actions_index = OUT / 'index.html'
+          _actions_dashboard = OUT / 'teacher-portal-dashboard.html'
+          if hashlib.sha256(_actions_index.read_bytes()).hexdigest() != '8816157bce6fd1e618c8555a150fa563d8b7cc8c8b59ac9f2a867e8b174b96ec' or hashlib.sha256(_actions_dashboard.read_bytes()).hexdigest() != '0b165928adf716a20d97c3ceb6a0461010b811880dd3ca179cd333531dc2b942':
+              raise RuntimeError('Homepage or Teacher Dashboard source changed before action move')
+          _old_actions = '<nav class="bj-shortcuts" aria-label="Learning shortcuts"><div class="bj-sc-inner"><a class="bj-sc explore" href="resource-library.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span><strong>Explore</strong><small>Resources & ideas</small></span></a><a class="bj-sc practise" href="bjhome.html#disc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v17l-7-4-7 4z"/><path d="m9 9 2 2 4-4"/></svg><span><strong>Practise</strong><small>Starter quizzes</small></span></a><a class="bj-sc host" href="bjlive-demo-run.html?role=host" aria-label="Host a simulated demo, not a real multiplayer game"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5M7 21h10m-7-15 5 3-5 3z"/></svg><span><strong>Host</strong><small>Simulated demo</small></span></a><a class="bj-sc create" href="bjcreate.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg><span><strong>Create</strong><small>Make your own quiz</small></span></a><a class="bj-sc enter" href="teacher-portal-home.html" aria-label="Open Teacher Home: classes, assignments and teaching tools"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="12" y="3" width="9" height="18" rx="2"/><path d="M3 12h12m-4-4 4 4-4 4"/></svg><span><strong>Teacher Home</strong><small>Classes, assignments and teaching tools</small></span></a></div><p class="bj-sc-note">Students join their class with a class code from their teacher. Host opens a simulated demo. <a href="whats-ready.html">See what works today</a>.</p></nav>'
+          _dashboard_tools = '<div class="tools">'
+          _extra_actions = '\n<a class="tool" href="bjhome.html#disc"><span class="ico t-green" aria-hidden="true">▶</span><span class="l"><b>Practise starter quizzes</b><small>Open the starter quiz collection</small></span></a>\n<a class="tool" href="bjlive-demo-run.html?role=host"><span class="ico t-pink" aria-hidden="true">▣</span><span class="l"><b>Host a simulated demo</b><small>Preview the lobby, not live multiplayer</small></span></a>\n<a class="tool" href="bjcreate.html"><span class="ico t-orange" aria-hidden="true">✎</span><span class="l"><b>Create a workspace quiz</b><small>Use the My BrainJoy quiz editor</small></span></a>\n'
+          _home = _actions_index.read_text()
+          _teacher = _actions_dashboard.read_text()
+          if _home.count(_old_actions) != 1 or _teacher.count(_dashboard_tools) != 1:
+              raise RuntimeError('Action shortcut placement did not match once')
+          _actions_index.write_text(_home.replace(_old_actions, '', 1))
+          _actions_dashboard.write_text(_teacher.replace(_dashboard_tools, _dashboard_tools + _extra_actions, 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
