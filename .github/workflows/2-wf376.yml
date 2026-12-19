@@ -253,6 +253,14 @@ jobs:
                   raise RuntimeError('How-to correction did not match expected markup')
               _home_correction_section = _home_correction_section.replace(_correction_before, _correction_after)
           _home_correction.write_text(_home_correction_text[:_home_correction_start] + _home_correction_section + _home_correction_text[_home_correction_end:])
+          # Hide only the earlier teacher-tool concepts block and its planned cards.
+          _old_concepts = OUT / 'index.html'
+          if hashlib.sha256(_old_concepts.read_bytes()).hexdigest() != 'efb6c717aff359da192eaf79553825bc2b695917c4f934c9104d2a2846153dd2':
+              raise RuntimeError('Homepage changed before reviewed earlier-concepts update')
+          _old_concepts_copy = _old_concepts.read_text()
+          if _old_concepts_copy.count('<details class="product-concepts"><summary>Earlier teacher-tool concepts and future class analytics</summary>') != 1:
+              raise RuntimeError('Earlier-concepts block did not match exactly once')
+          _old_concepts.write_text(_old_concepts_copy.replace('<details class="product-concepts"><summary>Earlier teacher-tool concepts and future class analytics</summary>', '<details hidden style="display:none" class="product-concepts"><summary>Earlier teacher-tool concepts and future class analytics</summary>', 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
