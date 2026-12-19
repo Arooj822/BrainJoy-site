@@ -239,6 +239,20 @@ jobs:
                       raise RuntimeError('How-to move did not match exactly once: ' + _move_name)
                   _move_copy = _move_copy.replace(_move_before, _move_after, 1)
               _move_path.write_text(_move_copy)
+          # Restore the three how-to expanders and hide only the three direct tool links.
+          _home_correction = OUT / 'index.html'
+          if hashlib.sha256(_home_correction.read_bytes()).hexdigest() != '971d5a6a0fabce27da3f4d7ac9871939f489c56cf6d9145241342fdb723358fc':
+              raise RuntimeError('Homepage changed before corrected tool-links update')
+          _home_correction_text = _home_correction.read_text()
+          _home_correction_start = _home_correction_text.index('<section aria-labelledby="howH" class="sec how product-now" id="how">')
+          _home_correction_end = _home_correction_text.index('</section>', _home_correction_start) + len('</section>')
+          _home_correction_section = _home_correction_text[_home_correction_start:_home_correction_end]
+          for _correction_before, _correction_after in [('<a href="teacher-studio.html#my-work">Start in Teacher Studio</a>', '<a hidden style="display:none" href="teacher-studio.html#my-work">Start in Teacher Studio</a>'), ('<a href="bjhome.html">Open the quiz workspace</a>', '<a hidden style="display:none" href="bjhome.html">Open the quiz workspace</a>'), ('<a href="practice-results.html">Review personal results</a>', '<a hidden style="display:none" href="practice-results.html">Review personal results</a>'), ('<details hidden style="display:none" class="bj-step-detail"', '<details class="bj-step-detail"')]:
+              _correction_n = 3 if _correction_before.startswith('<details ') else 1
+              if _home_correction_section.count(_correction_before) != _correction_n:
+                  raise RuntimeError('How-to correction did not match expected markup')
+              _home_correction_section = _home_correction_section.replace(_correction_before, _correction_after)
+          _home_correction.write_text(_home_correction_text[:_home_correction_start] + _home_correction_section + _home_correction_text[_home_correction_end:])
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
