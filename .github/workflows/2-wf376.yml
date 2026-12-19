@@ -119,6 +119,23 @@ jobs:
                   raise RuntimeError('Could not find the existing teacher dashboard section')
               dashboard.write_text(dashboard_html.replace('</section>', teacher_link + '</section>', 1))
           print('Overlay applied:', len(OVERLAY), 'verified files plus additive Teacher Home. Limited adult live-test config verified.')
+          # Move the five named homepage navigation links into existing Teacher Dashboard.
+          _landing_links = [('bjhome.html', 'Quiz workspace'), ('subjects.html', 'Subjects'), ('resource-library.html', 'Library'), ('simulations.html', 'Simulations'), ('teacher-studio.html', 'Teacher Studio')]
+          _teacher_toolkit_anchor = '<div class="tools">'
+          _teacher_tools = '\n<a class="tool" href="bjhome.html"><span class="ico t-pink" aria-hidden="true">✏️</span><span class="l"><b>Quiz workspace</b><small>Find your quizzes and starter activities</small></span></a>\n<a class="tool" href="subjects.html"><span class="ico t-orange" aria-hidden="true">📚</span><span class="l"><b>Subjects</b><small>Browse resources and quizzes by subject</small></span></a>\n'
+          _landing = OUT / 'index.html'
+          _teacher_home = OUT / 'teacher-portal-dashboard.html'
+          _landing_html = _landing.read_text()
+          _teacher_html = _teacher_home.read_text()
+          if hashlib.sha256(_landing.read_bytes()).hexdigest() != 'e1054ca9dc323a8cc077a8ef0ca5f3037e83e66b044b36f71bf2752e830f4715' or hashlib.sha256(_teacher_home.read_bytes()).hexdigest() != 'a1cb75882da995a668b0fa8a70a4b3cf447493d4759257ab3c79a3dde01665d7':
+              raise RuntimeError('Landing page or Teacher Dashboard source changed')
+          for _href, _label in _landing_links:
+              _tag = f'<a href="{_href}">{_label}</a>'
+              _copy = _tag if _label == 'Quiz workspace' else f'<li>{_tag}</li>'
+              _landing_html = _landing_html.replace(_copy, '', 1).replace(_tag, '')
+          _teacher_html = _teacher_html.replace(_teacher_toolkit_anchor, _teacher_toolkit_anchor + _teacher_tools, 1)
+          _landing.write_text(_landing_html)
+          _teacher_home.write_text(_teacher_html)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
