@@ -446,6 +446,11 @@ jobs:
                   _b=_s.encode()
               assert hashlib.sha256(_b).hexdigest()==_new,_f
               _p.write_bytes(_b)
+          # Keep six-character class codes working in join links.
+          for f,(old,new,edits) in json.loads(lzma.decompress(base64.b85decode('{Wp48S^xk9=GL@E0stWa761SMbT8$j-~w*}kzD{ih>8aTnk)p`wnu#ITOgN@H78DUpY%mo4i$wzhC^a3jYpV!HG-j*hdZe@u_PsV5F~Vpgl%IK&*+fDW}lGQsa^e3V#-{}c{N;ehxuOybVHosa#ZL4VO8D}FBZh5tIg6ST_p46=elcAA%mq>eKxfWJ2oX?Ekr5cu+ALr*+kWlddKjn5~;w$pMR4JFxG9p=J5P$hQFTeDNI5?Rrw}RBoQb~U&;$pPrhU`4Y2KmU@t?(HUo{o119<`<@b&G{ksD2tT=ts=T8-zaLA;-;c*5eT1~RdRh$c1L=Ct*#%HlhDAg&m?E0WGWO3ofC7`b5pa10HKr@xvV20+AZ8!6G3xk#I-1JW*4V?s>FhtJD4Y$JPLgaerEZH*kx24&%gP3tB!z$U0JrwYCpih&*9MV(Lc(5H3fP^z&TJ-As+<z&BUCl5Vtmz^9`=F*DGflH^fjQg*F8`T;vhj?rJt(9!S;fq$QudO9YqAMOaNE~+tV$E|-qHiS57_qJxW5iIL}APT00000N!`!D`^r}$00FH7@B{z=MiLmHvBYQl0ssI200dcD'))).items():
+              p=OUT/f; b=p.read_bytes(); assert hashlib.sha256(b).hexdigest()==old,f; s=b.decode()
+              for a,z in edits: assert s.count(a)==1,f; s=s.replace(a,z)
+              b=s.encode(); assert hashlib.sha256(b).hexdigest()==new,f; p.write_bytes(b)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
