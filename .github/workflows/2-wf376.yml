@@ -411,6 +411,22 @@ jobs:
               if hashlib.sha256(_grid_bytes).hexdigest() != _grid_new:
                   raise RuntimeError('Class grid output differed from tested file: ' + _grid_rel)
               _grid_path.write_bytes(_grid_bytes)
+          # Show the current teacher’s saved photo using the existing private profile flow.
+          _grid_edits = json.loads(lzma.decompress(base64.b85decode('{Wp48S^xk9=GL@E0stWa761SMbT8$j;0tR6kX-;hh>C`jwj-I5v6p$UJm&R{Pt~7jg{dgz&4EmRfJfZ-CY~q|3pMlt(WGkN7toake-t$u-dn3XvdpClRr4HyRz#Ryz>vT-cjnU<HUH4zi9D&?Pk(W<kEuna>=!`^?JZ^7$a2!lvmtL<>w%i(SW{x6{X6R>42?!XiuC!z2g^|k$%df>EWE+IL$E)LGVM_RB~^~K+(92#NNc&7B*}&Q8xwh1=suRH+PmLd3ErDfnY<2x!?{t{{b3Ovz_e^Q6jUWUxn*qj2Hrld=ToZeUxn&(`rOt$TZ*~i)=s>VCY~|j-An_HIwUc3L^Ux^uS4RvIeabMuV1A7X!Pm{JSF-$i8KwL-a&ZzIDne;)};-scvXSs_O~<<FQCSkBAModnRVp21DPM1p%V5q$b!i`Cs7g~$a7zZ<9hPl7ZRts&@VsNRm*7L3+7Y$&m=!sYahAyFFJ=y2MSDr16{ucLQTMgA-`QbkvR1}Cd~x#AY0dV5ch@zDXB?Z;W@Hr(ts{o`#-Q20!m-Jl<w0I;Yc!8G%_`L7=>&X`Ct@(oLQ;3-qy#|@SwXB1n><kXrXXfkVM7*2Kk12rU6SCMNo7UdZ5DB_x3#VNK>}w)ogd7{P-pr{BR#=c6Y2X^bpXvFferbJAO=>cSbDcyR2)i&Z1UyhUmy2TwQ*^zz)-k4M@;k>(aucNKhjS+5F;wW(M^C%1qBX0t8W`le5Y^6M`<Xw>Bu$Bb8D0u?98OwPNkp40>*etzSFgZI<%px95hxGdtnv60ESletn3edW07T9a%=Kp`Sefu<np0QgyagE=L`r##rvAMbW8HM*_YyHky8veH)Dk<fujb{qNktiA85JzR@)y3%p*cAH7feeMw4*AG7>$`13|;?fYtC$dabm+b{*@pSo+()EZl&HfM4k0lSj(dHJ>AfKV-<UE@HCXdR0Oo_tG3XC3>WZz|fNxAQ41Ot(L)n}f(MLf&lKSAn8FU`+<rx4@oE9b7-8$Ayn%!<V*>$>0kNC>J)6jcl0?edT0Js3iZsfY<Ote12zW=za6&>u!GMM<<?Qg*G88x3{!pCOGfb#LQG&iXJHlw?9#z4;q1sN-v(%tfw`0pT(w<Vio9xOmE!s?`g1lC4ap~ZNQ@JdT^9-<`t;u^by?BTC7u5v^<04A*I{@Bcz(4;Y(!I7Uy^h5hAoRC$Vo9g|iP;ZvAzbN_T8}C|H9wE;1^?cTEOY=G9kk%4glCRaze~42|et-ZP?&Y;Zw|RP3Ac(aJ)(p9^ehxdM{4vyvAs`bz<|fRci|08C!^y-~eZzaFwdK*X#Eq4ko&wmt;!5lD1x7|%WnXNh&y#-)r8VQZBI5Fp)dKN&Q9a07<P4o^5Xphg08KGR~Fe3>t;--mLiVlC;-g79uU8<hCQz4^#ebEN7tcOj-S-C;GN8z4>A+Uj7F#W3X93e~%>Y<m(wLerYUoaVq4eYT}Ifo*v;zGYYU!G}sLXcj>yjhS~IS-IgbqjjzOC}#iwr+#3mxyRn200FEC>=pn3dq$ZgvBYQl0ssI200dcD')))
+          for _grid_rel, (_grid_old, _grid_new, _grid_pairs) in _grid_edits.items():
+              _grid_path = OUT / _grid_rel
+              _grid_bytes = _grid_path.read_bytes()
+              if hashlib.sha256(_grid_bytes).hexdigest() != _grid_old:
+                  raise RuntimeError('Class grid baseline changed: ' + _grid_rel)
+              _grid_text = _grid_bytes.decode('utf-8')
+              for _grid_before, _grid_after in _grid_pairs:
+                  if _grid_text.count(_grid_before) != 1:
+                      raise RuntimeError('Unexpected class grid update: ' + _grid_rel)
+                  _grid_text = _grid_text.replace(_grid_before, _grid_after, 1)
+              _grid_bytes = _grid_text.encode('utf-8')
+              if hashlib.sha256(_grid_bytes).hexdigest() != _grid_new:
+                  raise RuntimeError('Class grid output differed from tested file: ' + _grid_rel)
+              _grid_path.write_bytes(_grid_bytes)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
