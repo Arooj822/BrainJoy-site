@@ -270,6 +270,20 @@ jobs:
           if hashlib.sha256(_portals_gzip).hexdigest() != '1ee74bd26013b71837ae5644d7a49dda62f3610c1da503d1c50b255f6a2ef012':
               raise RuntimeError('Role chooser release bundle does not match the reviewed version')
           _portals.write_bytes(gzip.decompress(_portals_gzip))
+          # Publish the approved presentational update to the explicit teacher account route.
+          import io, zipfile
+          _teacher_auth = OUT / 'signup.html'
+          if hashlib.sha256(_teacher_auth.read_bytes()).hexdigest() != 'd9b90cc4a35c7de5cec66cf4164d594900a8039898f99b22d8fa3884a69cbfd7':
+              raise RuntimeError('Signup page changed before the reviewed teacher layout update')
+          if (OUT / 'teacher-classroom-illustration.webp').exists():
+              raise RuntimeError('Teacher artwork name is already in use')
+          _teacher_bundle_url = 'https://raw.githubusercontent.com/%s/%s/.github/release-data/bj-teacher-account-approved.zip' % (os.environ['REPO'], os.environ['SHA'])
+          _teacher_bundle = urllib.request.urlopen(_teacher_bundle_url, timeout=60).read()
+          if hashlib.sha256(_teacher_bundle).hexdigest() != '075325b0d3b6efcd212a044a3ec4b5e408d07c339f98b8ad52bcb3e253b556dc':
+              raise RuntimeError('Teacher account bundle does not match the reviewed version')
+          with zipfile.ZipFile(io.BytesIO(_teacher_bundle)) as _teacher_files:
+              for _teacher_name in ('signup.html', 'teacher-classroom-illustration.webp'):
+                  (OUT / _teacher_name).write_bytes(_teacher_files.read(_teacher_name))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
