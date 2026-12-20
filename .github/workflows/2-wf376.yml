@@ -308,6 +308,25 @@ jobs:
           if hashlib.sha256(_summary_before).hexdigest() != '721ce345a493c66f4c90d72bcff4058758b6d5f8941729e040cc5ef74d2a33c5' or _summary_before.count(b' <div id="bjw-profile-matches" hidden></div>\n') != 1:
               raise RuntimeError('Teacher Home profile summary changed before this narrow update')
           _summary_file.write_bytes(_summary_before.replace(b' <div id="bjw-profile-matches" hidden></div>\n', b'', 1))
+          # Publish the approved native Manage Classes layout; leave classroom data and pathways untouched.
+          _manage_before = {'teacher-portal-home.html': '6a6a2cc3030b09d2342e2c89b72cabc4c928f7cc776367016a81b27515d6e8ff', 'teacher-portal-hub.js': 'ff16c273a9fdf9c3d89c068b0bb51771dc3eabea90a872d75608190de1bd91c0'}
+          _manage_assets = {'artwork/manage-classes/pammy-lesson.webp', 'artwork/manage-classes/supplied-archive.webp', 'artwork/manage-classes/supplied-school.webp', 'teacher-portal-home.html', 'artwork/manage-classes/theme.css', 'artwork/manage-classes/pammy-planet.webp', 'artwork/manage-classes/inter.woff2', 'teacher-portal-hub.js', 'artwork/manage-classes/class-art.webp', 'artwork/manage-classes/supplied-ticket.webp', 'artwork/manage-classes/fraunces.woff2', 'artwork/manage-classes/pammy-plan.webp', 'artwork/manage-classes/supplied-teamwork.webp'}
+          _manage_url = 'https://raw.githubusercontent.com/%s/%s/.github/release-data/bj-manage-classes-illustrated.xz' % (os.environ['REPO'], os.environ['SHA'])
+          _manage_raw = urllib.request.urlopen(_manage_url, timeout=60).read()
+          if hashlib.sha256(_manage_raw).hexdigest() != '8fe99a91c79a10be84611b03a93e4b4ab6c4ec19d8648939ab0b77fa055cdb0a':
+              raise RuntimeError('Manage Classes assets do not match the verified candidate')
+          _manage_files = json.loads(lzma.decompress(_manage_raw))
+          if set(_manage_files) != _manage_assets:
+              raise RuntimeError('Unexpected Manage Classes file set')
+          for _manage_path, (_manage_sha, _manage_blob) in _manage_files.items():
+              _manage_target = OUT / _manage_path
+              if _manage_path in _manage_before and hashlib.sha256(_manage_target.read_bytes()).hexdigest() != _manage_before[_manage_path]:
+                  raise RuntimeError('Manage Classes baseline changed: ' + _manage_path)
+              _manage_bytes = base64.b64decode(_manage_blob, validate=True)
+              if hashlib.sha256(_manage_bytes).hexdigest() != _manage_sha:
+                  raise RuntimeError('Manage Classes output differs from the verified candidate')
+              _manage_target.parent.mkdir(parents=True, exist_ok=True)
+              _manage_target.write_bytes(_manage_bytes)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
