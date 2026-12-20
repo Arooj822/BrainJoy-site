@@ -294,6 +294,14 @@ jobs:
               (OUT / _td_path).write_bytes(base64.b64decode(_td_new[_td_path]))
           _td_teach_home = OUT / 'teacher-portal-home.html'
           _td_teach_home.write_bytes(_td_teach_home.read_bytes().replace(b'<nav class="bjw-actions" aria-label="More teaching tools"><a class="bjw-cta" href="teacher-portal-resource-hub.html">Resources</a><a class="bjw-cta" href="teacher-portal-organizer.html#timetable">Personal timetable</a><a class="bjw-cta" href="teacher-portal-organizer.html#portfolio">Personal portfolio</a><a class="bjw-cta" href="teacher-studio.html#live-games">Games</a>', b'<nav class="bjw-actions" aria-label="More teaching tools"><a class="bjw-cta" href="teacher-portal-resource-hub.html">Resources</a><a class="bjw-cta" href="teacher-portal-organizer.html#timetable">Personal timetable</a><a class="bjw-cta" href="teacher-portal-organizer.html#portfolio">Personal portfolio</a><a class="bjw-cta" href="teacher-studio.html#live-games">Games</a><a class="bjw-cta" href="subjects.html">Explore subjects</a>', 1))
+          # Hide only the account header guest shortcut in teacher account views.
+          _guest_header = OUT / 'signup.html'
+          if hashlib.sha256(_guest_header.read_bytes()).hexdigest() != '0b889fc9526da9d17bdeaeb48711637deacda72dede6530e79d09a160b85161a':
+              raise RuntimeError('Account header changed before reviewed guest shortcut update')
+          _guest_markup = _guest_header.read_text()
+          if _guest_markup.count('<a href="bjhome.html">Try without an account</a>') != 1 or _guest_markup.count('</style></head>') != 1:
+              raise RuntimeError('Expected account header link not found')
+          _guest_header.write_text(_guest_markup.replace('<a href="bjhome.html">Try without an account</a>', '<a class="account-guest-link" href="bjhome.html">Try without an account</a>', 1).replace('</style></head>', 'html[data-teacher-entry] .account-guest-link,body:has(.role-grid [data-account-role="teacher"][aria-pressed="true"]):has(#signedIn:not([hidden])) .account-guest-link{display:none!important}</style></head>', 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
