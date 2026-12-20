@@ -353,6 +353,16 @@ jobs:
               if hashlib.sha256(_flow_bytes).hexdigest() != _flow_new:
                   raise RuntimeError('Classroom flow output differed from tested file: ' + _flow_rel)
               _flow_path.write_bytes(_flow_bytes)
+          # The four per-class cards belong only to the individual Class Overview.
+          _chooser_file = OUT / 'platform/app/classroom.html'
+          _chooser_source = _chooser_file.read_bytes()
+          _chooser_duplicate = b'<div class="cards" aria-label="What\'s in a Class Overview"><article class="card students"><div class="card-head"><h2>Students</h2><div class="art"><img src="class-overview/owl.webp" alt=""></div></div><p>See who has joined by nickname.</p><button class="detail chooser-area" type="button" data-open-section="students">Open Students</button></article><article class="card assigned"><div class="card-head"><h2>Assigned work</h2><div class="art"><img src="class-overview/planner.webp" alt=""></div></div><p>Find the quizzes you have assigned to one class.</p><button class="detail chooser-area" type="button" data-open-section="assignments">Open Assigned work</button></article><article class="card submitted"><div class="card-head"><h2>Submissions</h2><div class="art"><img src="class-overview/submissions.webp" alt=""></div></div><p>Check who has submitted and who hasn\'t.</p><button class="detail chooser-area" type="button" data-open-section="submissions">Open Submissions</button></article><article class="card performance"><div class="card-head"><h2>Performance</h2><div class="art"><img src="class-overview/trophy.webp" alt=""></div></div><p>Review saved scores and the average for a quiz.</p><button class="detail chooser-area" type="button" data-open-section="performance">Open Performance</button></article></div>'
+          if hashlib.sha256(_chooser_source).hexdigest() != '65cd8488c7e3232627fd6803e9728d6212ebe1f03b01e3ec8b8e9d7c5923048a' or _chooser_source.count(_chooser_duplicate) != 1:
+              raise RuntimeError('Unexpected Your Classrooms chooser baseline')
+          _chooser_clean = _chooser_source.replace(_chooser_duplicate, b'', 1)
+          if hashlib.sha256(_chooser_clean).hexdigest() != '6e67f1b6d203b6366e7a8697af1577ee1c74d053436fd6b58fdd564a95d3532a':
+              raise RuntimeError('Classroom output changed outside the chooser cards')
+          _chooser_file.write_bytes(_chooser_clean)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
