@@ -379,6 +379,22 @@ jobs:
               if hashlib.sha256(_grid_bytes).hexdigest() != _grid_new:
                   raise RuntimeError('Class grid output differed from tested file: ' + _grid_rel)
               _grid_path.write_bytes(_grid_bytes)
+          # Remove the duplicate chooser shortcut and use a fresh entry URL for the approved cards.
+          _grid_edits = json.loads(lzma.decompress(base64.b85decode('{Wp48S^xk9=GL@E0stWa761SMbT8$j;0EObj9madh>8aTnk)p`wnu#ITOgN@H78DUpY%mo4i$wzhC^a3jX^KTVpD<tcb-gB=<C}B0oxys!5eYHQPL+)beUwNtAt@VsEk7mMP;#{{$WBBQ*Uann;{08_h-=o^iT5R$kl?^d2e7lSj~q7_qbStZ9!;j2K@CA2D&*IFLfHqAVgl<GF^-5DhPX9a{_^dw%;sZ8=iwbWEOhOAN_Wdp^PE$2`z_Sh0DsFsj%h)Mq(>!Q3{E}*dn7#c^u_3DX<#T|7;`b%nNVPTlwo#fqK%E@?zGO$uQv_u|$3gl+Y3x&b2-olJhLouh!q?NlRiuJg!3HC2_#%{>9^Ur}{GFPk%yuwTo_5XxzARo|gSqNKpv><KPmr3lJygX8AcCzmbx$?eJ2F%hE~VBuMcGtM1Q~zXgw@-?9EWQ;{K>v;z`P`@#sn59ZS>SCqZlJ6=aoFQ^>EqZIeB-t*bRLz$g#D?gzLFNhl>qTz8tUZf=Gr!5L_mshvYh0~EjhaHA0m!3)eyKHV<lE<+O?^IGzo#*4q;OU>2Q=#>wKFH6KdtU_~th2AP_l<sEirGDySKCTyPyAQ!q*c;?sL9U1SF9g_4a8W^?|D9b&slm8nEiUgs2!J|41KK}P)P{jkdhOHiLr&~&v=N<mvcaV?n805$PK$a^`r?WCXgM5I#c5n=@GkS*p;Y|tC`h6oJd^*eFM^MSmFU*Ng7^OweC%7a>8hZlX9d`6ic_}waA3qHbwm7oLiW#n@pv7(Nz44FXQ#s>d>iMx9LNF$LTl=#TH>o+=({JyPJ5VCKiAC7pg)FSlX)5Vpj;h#I9x^!4j)o@<zS3)T3d?X8N9-9h?u=rQtZ+Nv3t!!K6$&KQsMPPV7!O5cKBo5oejJ!ct0X$+fKTyc{b!ntl<&>N4Q%hfyd?g6gSdG)tH-$V^I!hQ!MG#>p#>aEL&YCHKV@@{q?|t=HOAVhlij+9I@jl@T2fJ+6;9g2x@mx500UeJ`BZ6aK{Ra{TmS^0Z~qp<N^WER%5%X!i1Cs+WCN9ma#k%6)H?JVHJBdKH?j`Co@ps@uZA2T4r&q+Xq%;js4W`DY6``;t1CEOnl#GPUW@1Glb?27lpW7<_S>J7_r`w6yJXd!x(=LJj(2(m6a$=Jmj}D`5uGBd!k1K>Y~SmNhv^dZ!8iyN%DMVt<T`00F26<_!P<`4;wnvBYQl0ssI200dcD')))
+          for _grid_rel, (_grid_old, _grid_new, _grid_pairs) in _grid_edits.items():
+              _grid_path = OUT / _grid_rel
+              _grid_bytes = _grid_path.read_bytes()
+              if hashlib.sha256(_grid_bytes).hexdigest() != _grid_old:
+                  raise RuntimeError('Class grid baseline changed: ' + _grid_rel)
+              _grid_text = _grid_bytes.decode('utf-8')
+              for _grid_before, _grid_after in _grid_pairs:
+                  if _grid_text.count(_grid_before) != 1:
+                      raise RuntimeError('Unexpected class grid update: ' + _grid_rel)
+                  _grid_text = _grid_text.replace(_grid_before, _grid_after, 1)
+              _grid_bytes = _grid_text.encode('utf-8')
+              if hashlib.sha256(_grid_bytes).hexdigest() != _grid_new:
+                  raise RuntimeError('Class grid output differed from tested file: ' + _grid_rel)
+              _grid_path.write_bytes(_grid_bytes)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
