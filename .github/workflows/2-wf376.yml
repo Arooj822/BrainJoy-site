@@ -327,6 +327,16 @@ jobs:
                   raise RuntimeError('Manage Classes output differs from the verified candidate')
               _manage_target.parent.mkdir(parents=True, exist_ok=True)
               _manage_target.write_bytes(_manage_bytes)
+          # Route the existing illustrated Classroom header to the native Manage Classes tab.
+          _route_file = OUT / 'platform/app/classroom.html'
+          _route_before = _route_file.read_bytes()
+          _route_anchor = b'<button class="back manage-link" id="tools" type="button" aria-label="Manage classes and assignments">Manage classes</button>'
+          if hashlib.sha256(_route_before).hexdigest() != '6d8236c1e34ee35d789dec87547603d063ce4403715d50e764d4da757c9a1654' or _route_before.count(_route_anchor) != 1:
+              raise RuntimeError('The Classroom header changed before the narrow route update')
+          _route_after = _route_before.replace(_route_anchor, b'<style>.top-actions #classroomTimerTools{color:#461b85}.top-actions #manageClassesLink{color:#fff;background:#5925a7;border-color:#8655c9}.top-actions #manageClassesLink:hover,.top-actions #manageClassesLink:focus-visible{background:#451989}</style><button class="back" id="tools" type="button">Class &amp; assignment tools</button><a class="back manage-link" id="manageClassesLink" href="../../teacher-portal-home.html#tab-classes" target="_blank" rel="noopener" aria-label="Manage classes (opens in a new tab)">Manage classes</a>', 1)
+          if hashlib.sha256(_route_after).hexdigest() != '99758cb218e0424c3888d0e8d5a230a53ec310b84b20c8a90cd1d8df022442ee':
+              raise RuntimeError('The Classroom header route differs from the verified candidate')
+          _route_file.write_bytes(_route_after)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
