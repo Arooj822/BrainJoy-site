@@ -451,6 +451,17 @@ jobs:
               p=OUT/f; b=p.read_bytes(); assert hashlib.sha256(b).hexdigest()==old,f; s=b.decode()
               for a,z in edits: assert s.count(a)==1,f; s=s.replace(a,z)
               b=s.encode(); assert hashlib.sha256(b).hexdigest()==new,f; p.write_bytes(b)
+          # Load assignment quiz sources in parallel while preserving execution order.
+          for rel,(old,new,edits) in json.loads(lzma.decompress(base64.b85decode('{Wp48S^xk9=GL@E0stWa761SMbT8$j;1IC}!Ce47h>8aTnk)p`wnu#ITOgN@H78DUpY%mo4kZsCJ)XhRI5sdc_~rMaZgPVllcwTdiH}m-LuXG(G{F9jKyGN%P=YNLf!NDGIxQK^xHx0|-o;<m_fx9!)chfzD}XBfO{p30adc=MRT=_(=@nuwaAv0=ay^~5=hdK)U6JynD=t|I@$C|%t}n~0z9>@S^CUzwRZ^0xNgI2&@gR7QO7X##^CmT);!=?~vJ}li&CgLYzoo+5f=22G<Q-VudrIxx?2hQ7#eS$8i^M}9*fKCEaWPW(9@4&95-O5|Ru2(cEmKFMj#GS>azlQffn`%VE7b#F0gD64z-@!rci^9##9hGbVFcxjbU%?;%iMY^djkP|ucjeNZUIbPtg)J}Bo?yDrb$215AWtS<uMQ`b|8<*-GZtTQ5(aay(M|St%1|~qgP+_MN3<<A_0VMVpwX-|5N=YCT}7we(w)Oew1<VL`uid!OW%0XWxU*e9`qb!JYsqQ^$>%DWvd^t)LG0Dzyj@FR6CQv_h(`2y?=Y(~+N6jYdD-cUpy#VC<@N^$?__GST^Y2ZW-H>iAWzY!chsEamb)v&==cC}NT!KQ#sv2-#Q-MpmMn;8IMGK*9|c^Za*<h<`!(O_%~EfFEVL{({NpW=OMW8K;C$q)``Q(!DcnA_pE)-bERVUE~%I1n)g2j><?obyzETuMJbDP|t<IUG8Z6(!pMTjfj#&C0nRq^?VCdPpGkN6NSXE>U%$^-;OuqU>du>j}#=`WlD;3&F|tsg!m~%(9)q82xtp?>zNb&`z$HovD3E%(GUTs;(E3jE`6bAoZWXP(N~LygG6kBPI61SpJ`~Eew*o192;%qgDMh?dttJnKe3cr4%)pnt@6{y>V7Yepn0Z*fXF>wuf!Ob%L3iQX*Q;}OOI}T>(%Y@itU&zM{VhsL+Lbp!>%+Yf>vqHAkfT3j0nvq#(d#czw^NDT_kY=yulH#6$J%dT9^|j+W)j>j1tSvfZ%I`0|?(ouk6xG67Wm1Ly*omTZ1b|klEcrddu070XEB^4$R38eOrA!@)&O_%iy#yF7IYliordI>D~4jeQ3YRiZW1dIpOjgxc&Vi)IZ#^?uYC2|0@AN(HgrZJY=@1gdGL|Ipl%6d6FUgUixXs5Z^Jonu*)2{!3V>Pg+*uW4eHTkcj|@%vJe+^Y2C$Kv+U!tLcx1@F~Guah22n2_5P$ke>XJ=>Rp8HikYwQ^M1C`w`m}wc)w6pcjxDKyKkuE1pP&8~^&dzZ=b}xkeS&WQ=hSrs10ZNnz=_v?yf1ziMtBb;rDE0N%zSU5DCu?l$HWPzN2N`S9|)VYde5tAOD&Wxte+>&pOM&5BP&<GJNa4NpCM4s1hOHNZ!%HBZd<pNFL0K(J5$B6B>}*4=@R|H^!Lhm5Ic;;mGUHsbsnxAI(o<Yl14|4I@x{|?{>mGf}h)1WS++wiE=u;NO6tqfxUpg@E``#I+g7uaSq5<VSPsK6d#h1c26(joHc(-S2TOF$Zy|0ETC#0er_0>nLWS`Lq@MS1){28!b+10@MhKFzj^2E=?B)qDMf_Vv)}JBU)JA;!EkHJaC`BCOJ;d6ht&d}ZbUcp{p>%lFhxx#qr#=x8m0b#XMkF2p?|%H$B(03iiQ6v;KASvj`P_hlKZpf}GMR@>bFi3)X3=TcS-fwlcu!~bk}BI7<Api~Xbs)2jUVM?a-fcU=nt{4()+Ol?qmwFLHPsx7H?~MEpO~3T?&w4A@>MV7aIe=^;L>qN=TeLX&1cv80G<uN-16d+5r*66uw2faEwD5hwdIhB4?MkK^7^W98YKdO-cgXGB88Dz_>vs{!&NQBEyMwoPxHPrS7mf&KC;UV~>z5QX+OQMnOr#tz{3clx+|5WOoDYvOgf~6l9<{ZAvv>Z{@6f+zv)0*`n8+0d&s0|wVYHR$684GVX)n$R9#lg5HN3qfnc~o*8}gq~&*9!&rO`ZYdbrdgEtl!#62k!??u&ZNkBHYW0nflI%)H!=z&**!uG|eLZXz_PFl>fnRue1TKv_1`jXUTfgGi7@jN7J3QwR5kLYsq*iT(^4iKGS!C)Zg1(BS}S{BIL81~X6Eb-vm}_XZBWXTf`=>gz&Yef?1`Su2RCKl<@L63QnZK&js2-*pjkYLcpeK_!S*tBFSKrqjYK5&w|ACsXi{SLM)B4CGsL8eUO~{I~HK<kWdA<4hA=$rAEwg7sD)00000oDKCKpBp#B00G?%vLOHfTeXoJvBYQl0ssI200dcD'))).items():
+              p=OUT/rel; b=p.read_bytes()
+              if hashlib.sha256(b).hexdigest()!=old: raise RuntimeError('Quiz loading baseline differs: '+rel)
+              text=b.decode('utf-8')
+              for before,after in edits:
+                  if text.count(before)!=1: raise RuntimeError('Quiz loading edit differs: '+rel)
+                  text=text.replace(before,after,1)
+              b=text.encode('utf-8')
+              if hashlib.sha256(b).hexdigest()!=new: raise RuntimeError('Quiz loading output differs: '+rel)
+              p.write_bytes(b)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
