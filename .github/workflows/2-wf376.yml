@@ -302,19 +302,6 @@ jobs:
           if _guest_markup.count('<a href="bjhome.html">Try without an account</a>') != 1 or _guest_markup.count('</style></head>') != 1:
               raise RuntimeError('Expected account header link not found')
           _guest_header.write_text(_guest_markup.replace('<a href="bjhome.html">Try without an account</a>', '<a class="account-guest-link" href="bjhome.html">Try without an account</a>', 1).replace('</style></head>', 'html[data-teacher-entry] .account-guest-link,body:has(.role-grid [data-account-role="teacher"][aria-pressed="true"]):has(#signedIn:not([hidden])) .account-guest-link{display:none!important}</style></head>', 1))
-          # Apply the reviewed free-entry Teacher signup change to the verified account files only.
-          import base64, zlib
-          _signup_inputs = json.loads(zlib.decompress(base64.b85decode('c-p;HT~FIE6#Xk!_P~(R(9oo9M(G3{LPL8%v`m^>9vu6oF}QJLJFp7vzt2wk-4w*bCPiv`?Q`zA=U&IJj$+fS$h}n0xbtP~L=cDFs1<d?Anf=p3OEX5pfL?;rx}m{;x0*Wn9zvCfIFm_M8t2l<M=dahb`K2-0^tH`KZ1=pP%|2$K8o^od<X9e4<#TL(oNzJWU&k1ZY5}<^0tE4lcT%Dy~~862@T<YME~tc|tEK)@UvYqydu@;f%TnCmLiK<YJ0g=Aui9S#~4lNTuRMAqh$pl7K=ptVznUsogD+D&j{VT3H%I3Mm;Wcril>lS+GNkP4vyVGGOV_P5Nzp5Ux}BRE4O#n}{)PGM$P=9<mGLqq%w6lqaq!Gwq+Gkl|zDP*2ZXoOK-#GDb7R~384oeN5L>oXh*z!bo-Hk9i^c5C*~uRTRZI|YpyS8Hjb6ig)&kgC&I8evzh#7dx7df%h$84-?^I-fZDRzjjCPJcUkEk%*rXugWsb~h9d6CEzSUKQ6n$+sCyXL3V}7&U*Yd03)MR0<9zKCQACl?*pHj)9xtKDpI#V#xc(*9}2xhB@C(QH@w51#ZQU<~bmd!E!d-&AAW~O(mv)a^pQ`8F;paN%kRkO3f${a<9k{{MHAYDnb38HakpvaGgaJdYy3d0G0N=*l=rU9R)=svmb%^0V{eZ%XIx}25S2{SlEL<*4P#7ozB+KZ?$&c%@tx{XRW|D{M^C+cSEns36u5^fAFxB$oGy)J^eeLR?G`S4+(t3(@p%pGW6kL<3h5RUhK!sQxZfiLX#xHvEPL@#R*L!+G>%|h^8?PC<&Ur9|U2yeM*y{6OzCWyUiFk%S+GN{1bEa`DpvJ9Ua^I&)#HawSc;H+u~jLYPb&JH#gJ~R8Ag3uU0KIE*Pf+J0^SL+~NJ@&DCHuJU-jswU*!x?(got5AJ_l)a_d&bFc3%zFirnNoGXZKK%I$*TMEw')))
-          for _signup_file, (_signup_hash, _signup_edits) in _signup_inputs.items():
-              _signup_target = OUT / _signup_file
-              if hashlib.sha256(_signup_target.read_bytes()).hexdigest() != _signup_hash:
-                  raise RuntimeError('Teacher signup baseline changed: ' + _signup_file)
-              _signup_text = _signup_target.read_text()
-              for _signup_old, _signup_new in _signup_edits:
-                  if _signup_text.count(_signup_old) != 1:
-                      raise RuntimeError('Teacher signup patch location changed')
-                  _signup_text = _signup_text.replace(_signup_old, _signup_new, 1)
-              _signup_target.write_text(_signup_text)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
