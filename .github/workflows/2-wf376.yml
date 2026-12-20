@@ -302,6 +302,18 @@ jobs:
           if _guest_markup.count('<a href="bjhome.html">Try without an account</a>') != 1 or _guest_markup.count('</style></head>') != 1:
               raise RuntimeError('Expected account header link not found')
           _guest_header.write_text(_guest_markup.replace('<a href="bjhome.html">Try without an account</a>', '<a class="account-guest-link" href="bjhome.html">Try without an account</a>', 1).replace('</style></head>', 'html[data-teacher-entry] .account-guest-link,body:has(.role-grid [data-account-role="teacher"][aria-pressed="true"]):has(#signedIn:not([hidden])) .account-guest-link{display:none!important}</style></head>', 1))
+          # Open the existing workspace section linked from the separate Teacher Dashboard.
+          import zlib
+          _dash_links_file = OUT / 'teacher-portal-hub.js'
+          _dash_links_before = _dash_links_file.read_text()
+          if hashlib.sha256(_dash_links_before.encode()).hexdigest() != 'f1e70c7a48027a72de8c6d4446b1d3f710e04080150d8a61df836887e5d2d4e6' or _dash_links_before.count("window.addEventListener('hashchange',openProfileFromHash);") != 1:
+              raise RuntimeError('Teacher Home hub baseline changed before dashboard link fix')
+          _dash_links_patch = zlib.decompress(base64.b64decode('eNqdUsFu1DAQve9XmHKwre6mBQSqNgRUqSAhwWkreqh6cJxpbMWxgz3Z7Craf2eS3Uqw4sTFmYnfvDfzPIurK3ankimDihVLoNEGz5z1TWKhA8/QAGsVamN9zWBnE07BEGKTOqWBoSqzhQ4+IateeO5VmQoPA9sAikeunUoJEl9y+trat+BxziwdEboQ59RBSsRDEdoWiNcBxXUMfTf91KFte29xz59kflKcOrz7Q7UQsvg0LtjxtoF94YJW00iZIViWUJHWg0Uj+GtSWHH5+QzhrAbxXq45zxfMPotXf001gQTxShkB++gJY/oy+9VD3G/AkX0hCv5YKVQr4i8u+CWhL/nFEyllmsgbQd2fGjSgKnKz2FoYzjnM26V5x+WxiRNQjqcgS4C3iNGWPYLgpGR9BTtyafWGal5Qz0H3SYxdhC1ZvtExOLfG2MNB5oeZ2HoP8cFWaD4WH26u5Ti3knDvIEsz/oeKtfX3oSv4zXW34/kRMd998xh+UirGklxs1nz2ly9LMGprQ1xzS2Mqj/woCC7BOPn1X+WHfBGBXEp46207v9nXqFoQ51tApg3kRxgyVVVfptG/09oCTUq2Ek4b5WvarX/U/Qb3BRVv')).decode()
+          _dash_links_file.write_text(_dash_links_before.replace("window.addEventListener('hashchange',openProfileFromHash);", "window.addEventListener('hashchange',openProfileFromHash);" + _dash_links_patch, 1))
+          _dash_links_home = OUT / 'teacher-portal-home.html'
+          if hashlib.sha256(_dash_links_home.read_bytes()).hexdigest() != '56452d8c9927c3e1d9febaa366e86d6d64e6fc076d2c2fcadb8818f5be1965b8':
+              raise RuntimeError('Teacher Home shell changed before dashboard link fix')
+          _dash_links_home.write_bytes(_dash_links_home.read_bytes().replace(b'teacher-portal-hub.js?v=33', b'teacher-portal-hub.js?v=35', 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
