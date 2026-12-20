@@ -427,6 +427,25 @@ jobs:
               if hashlib.sha256(_grid_bytes).hexdigest() != _grid_new:
                   raise RuntimeError('Class grid output differed from tested file: ' + _grid_rel)
               _grid_path.write_bytes(_grid_bytes)
+          # Add Assign a Quiz within the selected class, with the BrainJoy quiz library and existing builder.
+          _aurl='https://raw.githubusercontent.com/%s/%s/.github/release-data/bj-assign-quiz-in-class.xz'%(os.environ['REPO'],os.environ['SHA'])
+          _ab=urllib.request.urlopen(_aurl,timeout=60).read()
+          if hashlib.sha256(_ab).hexdigest()!='03650218c0e136bb2d684eb55821a837b4fbc41ec5df3932e80ba3d9aebd9150': raise RuntimeError('Class assignment bundle differs')
+          for _f,(_old,_new,_edits) in json.loads(lzma.decompress(_ab)).items():
+              _p=OUT/_f
+              if _old is None:
+                  assert not _p.exists(),_f
+                  _b=_edits.encode()
+              else:
+                  _b=_p.read_bytes()
+                  assert hashlib.sha256(_b).hexdigest()==_old,_f
+                  _s=_b.decode()
+                  for _x,_y in _edits:
+                      assert _s.count(_x)==1,_f
+                      _s=_s.replace(_x,_y,1)
+                  _b=_s.encode()
+              assert hashlib.sha256(_b).hexdigest()==_new,_f
+              _p.write_bytes(_b)
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
