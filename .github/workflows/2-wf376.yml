@@ -302,6 +302,12 @@ jobs:
               if hashlib.sha256(_profile_out).hexdigest() != _profile_after:
                   raise RuntimeError('Teacher profile release did not reproduce preview: ' + _profile_path)
               _profile_file.write_bytes(_profile_out)
+          # Hide profile-summary recommendations only; the resources and editor are unchanged.
+          _summary_file = OUT / 'teacher-portal-home.html'
+          _summary_before = _summary_file.read_bytes()
+          if hashlib.sha256(_summary_before).hexdigest() != '721ce345a493c66f4c90d72bcff4058758b6d5f8941729e040cc5ef74d2a33c5' or _summary_before.count(b' <div id="bjw-profile-matches" hidden></div>\n') != 1:
+              raise RuntimeError('Teacher Home profile summary changed before this narrow update')
+          _summary_file.write_bytes(_summary_before.replace(b' <div id="bjw-profile-matches" hidden></div>\n', b'', 1))
           PYY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
