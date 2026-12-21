@@ -206,6 +206,22 @@ jobs:
               if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Teacher review output differs: '+name)
               f.write_bytes(raw)
           REVIEWLABELS
+      - name: Reviewed BrainJoy teacher labels (curriculum-on-dok-wave-2)
+        shell: bash
+        run: |
+          python3 - <<'REVIEWLABELS'
+          import base64, hashlib, json, lzma, pathlib
+          root=pathlib.Path('_site')
+          for name,(before,after,edits) in json.loads(lzma.decompress(base64.b64decode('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'))).items():
+              f=root/name
+              raw=f.read_bytes()
+              if hashlib.sha256(raw).hexdigest()!=before: raise RuntimeError('Teacher review baseline differs: '+name)
+              text=raw.decode('utf-8')
+              for start,end,replacement in reversed(edits): text=text[:start]+replacement+text[end:]
+              raw=text.encode('utf-8')
+              if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Teacher review output differs: '+name)
+              f.write_bytes(raw)
+          REVIEWLABELS
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
