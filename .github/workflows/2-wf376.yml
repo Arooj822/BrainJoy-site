@@ -497,22 +497,23 @@ jobs:
           if sha(raw)!='416ac63dacb054136d13779967badf446e6c0b0c287860b9b4fed982222b3d5e': raise RuntimeError('Unexpected toolkit tab-exit output')
           p.write_bytes(raw)
           BRAINJOYTOOLKIT
-      - name: Overlay verified quiz guidance
+      - name: Overlay verified quiz guidance and reference materials
         run: |
-          python3 - <<'BJGUIDANCE'
+          python3 - <<'BJTOOLS'
           import hashlib,json,lzma,pathlib,urllib.request
           sha=lambda x:hashlib.sha256(x).hexdigest()
-          with urllib.request.urlopen('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/fc57547a442508b2193601e9d0565153fb6b821b/.github/release-data/bj-learner-guidance-release.xz',timeout=20) as r: payload=r.read(100000)
-          if sha(payload)!='9cc6bacad17aa69c8214c0cba016ed3a431bc66993b73068cc70dac8d983bf80': raise RuntimeError('Guidance overlay changed')
-          for name,(a,b,edits) in json.loads(lzma.decompress(payload)).items():
-              p=pathlib.Path('_site',name); raw=p.read_bytes()
-              if sha(raw)!=a: raise RuntimeError('Unexpected guidance input '+name)
-              text=raw.decode()
-              for start,end,value in reversed(edits): text=text[:start]+value+text[end:]
-              raw=text.encode()
-              if sha(raw)!=b: raise RuntimeError('Unexpected guidance output '+name)
-              p.write_bytes(raw)
-          BJGUIDANCE
+          for url,digest in [('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/fc57547a442508b2193601e9d0565153fb6b821b/.github/release-data/bj-learner-guidance-release.xz','9cc6bacad17aa69c8214c0cba016ed3a431bc66993b73068cc70dac8d983bf80'),('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/03e2dc6a7485773924a6f4a2b220bbdb0e4cc8e4/.github/release-data/bj-learner-reference-release.xz','c276372fd4eac2a92690b21e021be91364a8b1155c3943b49dbaa374e193f073')]:
+              with urllib.request.urlopen(url,timeout=20) as r: payload=r.read(100000)
+              if sha(payload)!=digest: raise RuntimeError('Toolkit overlay changed')
+              for name,(a,b,edits) in json.loads(lzma.decompress(payload)).items():
+                  p=pathlib.Path('_site',name); raw=p.read_bytes()
+                  if sha(raw)!=a: raise RuntimeError('Unexpected toolkit input '+name)
+                  text=raw.decode()
+                  for start,end,value in reversed(edits):text=text[:start]+value+text[end:]
+                  raw=text.encode()
+                  if sha(raw)!=b:raise RuntimeError('Unexpected toolkit output '+name)
+                  p.write_bytes(raw)
+          BJTOOLS
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
