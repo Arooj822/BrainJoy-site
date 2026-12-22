@@ -529,6 +529,7 @@ jobs:
            with urllib.request.urlopen(urlroot+p,timeout=20) as r:k=r.read(100000)
            assert sha(k)==h
            apply(k)
+          p=root/'quiz-builder.html';p.write_text(p.read_text().replace(' Saved only in this browser.',''))
           BJTOOLS
       - name: Package Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
