@@ -529,6 +529,8 @@ jobs:
        raw=urllib.request.urlopen('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/e15772d6062bc343049018a75931c488dd08e507/favicon.ico',timeout=20).read(13000)
        assert sha(raw)=='70355299b6812471a8ce4d09097e22ec5ab8f0cec31076ed689f4a4b53b776ce', 'Unexpected favicon bytes'
        (root/'favicon.ico').write_bytes(raw)
+       k=urllib.request.urlopen(U+'efa0f2d8c05c59503d3dc0447b5a68851e328bad/.github/release-data/bj-student-layout.xz',timeout=20).read(700000)
+       assert sha(k)=='4e805a33b96af2da91a100b7f6876a1fbb22805c6b34e2a578ecd139d2860971';exec(lzma.decompress(k))
        BJTOOLS
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
