@@ -502,8 +502,9 @@ jobs:
           python3 - <<'BJTOOLS'
           import hashlib,json,lzma,pathlib,urllib.request
           sha=lambda x:hashlib.sha256(x).hexdigest()
-          for url,digest in [('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/fc57547a442508b2193601e9d0565153fb6b821b/.github/release-data/bj-learner-guidance-release.xz','9cc6bacad17aa69c8214c0cba016ed3a431bc66993b73068cc70dac8d983bf80'),('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/03e2dc6a7485773924a6f4a2b220bbdb0e4cc8e4/.github/release-data/bj-learner-reference-release.xz','c276372fd4eac2a92690b21e021be91364a8b1155c3943b49dbaa374e193f073'),('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/c35e5deaea4d10dfd90b1311b9834d7cec61e8a2/.github/release-data/bj-learner-skip-release.xz','72c0adb68449f672a2efc66b38b21761544dd8679a6e84100545a2ddbefc7b54')]:
-              with urllib.request.urlopen(url,timeout=20) as r: payload=r.read(100000)
+          base='https://raw.githubusercontent.com/Arooj822/BrainJoy-site/'
+          for url,digest in [('fc57547a442508b2193601e9d0565153fb6b821b/.github/release-data/bj-learner-guidance-release.xz','9cc6bacad17aa69c8214c0cba016ed3a431bc66993b73068cc70dac8d983bf80'),('03e2dc6a7485773924a6f4a2b220bbdb0e4cc8e4/.github/release-data/bj-learner-reference-release.xz','c276372fd4eac2a92690b21e021be91364a8b1155c3943b49dbaa374e193f073'),('c35e5deaea4d10dfd90b1311b9834d7cec61e8a2/.github/release-data/bj-learner-skip-release.xz','72c0adb68449f672a2efc66b38b21761544dd8679a6e84100545a2ddbefc7b54'),('a7e6ee3f39d91d92925903530432cbae2a289d8f/.github/release-data/bj-learner-work-release.xz','93b69cbb7f4614e5a94c51d8028d8d6d9d6c4924f9f5bd29bdd538a5028f015c')]:
+              with urllib.request.urlopen(base+url,timeout=20) as r: payload=r.read(100000)
               if sha(payload)!=digest: raise RuntimeError('Toolkit overlay changed')
               for name,(a,b,edits) in json.loads(lzma.decompress(payload)).items():
                   p=pathlib.Path('_site',name); raw=p.read_bytes()
