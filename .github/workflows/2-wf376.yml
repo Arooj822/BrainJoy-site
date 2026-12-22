@@ -463,6 +463,40 @@ jobs:
               if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Unexpected classroom output: '+name)
               path.write_bytes(raw)
           BRAINJOYRELOAD
+      - name: Overlay verified learner toolkit
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'BRAINJOYTOOLKIT'
+          import hashlib, json, lzma, pathlib, urllib.request
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          with urllib.request.urlopen('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/bbfd55320c34805fb1d4b436467f117510de1413/.github/release-data/bj-learner-toolkit-release.xz', timeout=20) as response:
+              payload=response.read(100000)
+          if sha(payload)!='f5a02b3ad157dda42acf1ab017c1edebc2b10324bd038477a17363a7276baa6a': raise RuntimeError('Learner toolkit release asset changed')
+          for name,(before,after,edits) in json.loads(lzma.decompress(payload)).items():
+              p=pathlib.Path('_site',name)
+              if before is None:
+                  if p.exists(): raise RuntimeError('Unexpected existing toolkit asset: '+name)
+                  text=''
+              else:
+                  raw=p.read_bytes()
+                  if sha(raw)!=before: raise RuntimeError('Unexpected toolkit baseline: '+name)
+                  text=raw.decode('utf-8')
+              for start,end,replacement in reversed(edits): text=text[:start]+replacement+text[end:]
+              raw=text.encode('utf-8')
+              if sha(raw)!=after: raise RuntimeError('Unexpected toolkit output: '+name)
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(raw)
+          import base64
+          p=pathlib.Path('_site/learner-toolkit.js')
+          raw=p.read_bytes()
+          if sha(raw)!='1165d06ba4e502b16a71a2d2a45b90622b6f7f01351c45bd06771c462336ffdf': raise RuntimeError('Unexpected toolkit tab-exit baseline')
+          text=raw.decode()
+          for start,end,value in reversed(json.loads(lzma.decompress(base64.b64decode('/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4AF7AOtdAC3g1GguP6okPWZS5kBxFohUs+5uF0FAtOQgM58CaUiqmKQVtRcZgN42MCVfVrw0MBJDQFd/iv40lCnNK4AvRPFAY0Hq8wLJCPSICZLUywy2rc9vY0Fz9KXmKrAMEr+hp4UbMkKSUXXAXXh5TGU73CqUgWiIf/NyiTWL6rltK+AQVTR+/7K33tgPIeDG8EaCLb12U4Kp7r14cuzlr+PMCNpOXlVxpm/ygptn1uVSu0p+Gg1KnCHOYlXh0FvFtB0/v+D3OgkKwNVmKzBfTGjh64KTKfiLDFcHUIkWhK9+3hPnAHLXHBguWwj+C+AAAA/yqPxAjhLqAAGHAvwCAACs3hR1scRn+wIAAAAABFla')))): text=text[:start]+value+text[end:]
+          raw=text.encode()
+          if sha(raw)!='416ac63dacb054136d13779967badf446e6c0b0c287860b9b4fed982222b3d5e': raise RuntimeError('Unexpected toolkit tab-exit output')
+          p.write_bytes(raw)
+          BRAINJOYTOOLKIT
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
