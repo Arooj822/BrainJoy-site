@@ -401,6 +401,29 @@ jobs:
               f.parent.mkdir(parents=True,exist_ok=True)
               f.write_bytes(raw)
           BRAINJOYPRACTICE
+      - name: Overlay verified classroom startup recovery
+        shell: bash
+        run: |
+          set -e
+          python3 - <<'BRAINJOYCLASSENTRY'
+          import base64, hashlib, json, lzma, pathlib
+          root=pathlib.Path('_site')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          for name,(before,after,edits) in json.loads(lzma.decompress(base64.b64decode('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'))).items():
+              f=root/name
+              if before is None:
+                  if f.exists(): raise RuntimeError('timer file already exists: '+name)
+                  text=''
+              else:
+                  raw=f.read_bytes()
+                  if sha(raw)!=before: raise RuntimeError('timer baseline differs: '+name)
+                  text=raw.decode('utf-8')
+              for start,end,replacement in reversed(edits): text=text[:start]+replacement+text[end:]
+              raw=text.encode('utf-8')
+              if sha(raw)!=after: raise RuntimeError('timer output differs: '+name)
+              f.parent.mkdir(parents=True,exist_ok=True)
+              f.write_bytes(raw)
+          BRAINJOYCLASSENTRY
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
