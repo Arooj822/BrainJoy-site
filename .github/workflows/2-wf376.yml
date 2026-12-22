@@ -523,6 +523,9 @@ jobs:
           with urllib.request.urlopen('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/9725928f9d37727ac463fd9a395598fb67947d8b/.github/release-data/bj-fair-password-release.xz',timeout=20) as r:k=r.read(100000)
           assert sha(k)=='b4a5a9b43bee63e9beb1ba41370f51d20ab406dbf928427d352287a2f4abcc67'
           apply(k)
+          with urllib.request.urlopen('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/a41181d579e7cda3fb23930d4bbaee96a465459d/.github/release-data/bj-fair-one-sitting-release.xz',timeout=20) as r:k=r.read(100000)
+          assert sha(k)=='95caee954e0c877211308947abf37e3193fecf92b34f49d66d529684955fc20a'
+          apply(k)
           BJTOOLS
       - name: Package verified Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
