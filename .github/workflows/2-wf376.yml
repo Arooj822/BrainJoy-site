@@ -507,7 +507,11 @@ jobs:
             def patch(s):
              for i,j,v in reversed(e):s=s[:i]+v+s[j:]
              return s
-            edit(p,a,b,patch)
+            if a is None:
+             q=root/p;assert not q.exists(),p
+             x=patch('').encode();assert sha(x)==b,p
+             q.write_bytes(x)
+            else:edit(p,a,b,patch)
           urlroot='https://raw.githubusercontent.com/Arooj822/BrainJoy-site/'
           for commit,kind,digest in [('fc57547a442508b2193601e9d0565153fb6b821b', 'guidance', '9cc6bacad17aa69c8214c0cba016ed3a431bc66993b73068cc70dac8d983bf80'), ('03e2dc6a7485773924a6f4a2b220bbdb0e4cc8e4', 'reference', 'c276372fd4eac2a92690b21e021be91364a8b1155c3943b49dbaa374e193f073'), ('c35e5deaea4d10dfd90b1311b9834d7cec61e8a2', 'skip', '72c0adb68449f672a2efc66b38b21761544dd8679a6e84100545a2ddbefc7b54'), ('a7e6ee3f39d91d92925903530432cbae2a289d8f', 'work', '93b69cbb7f4614e5a94c51d8028d8d6d9d6c4924f9f5bd29bdd538a5028f015c'), ('8d62542847f3adf132b5ce6095d4839004024dca', 'keypad', 'bef9778696f54cbf5cb98ae9bfad18150b3695571e5325a7095cfc00a1e1692e')]:
            u=f'{urlroot}{commit}/.github/release-data/bj-learner-{kind}-release.xz'
@@ -521,21 +525,10 @@ jobs:
            assert x.count(a)==1,p
            x=x.replace(a,b).encode();p.write_bytes(x);y+=x
           assert sha(y)=="9ec00db5b6eac3e41419680b7a2033476966f7e5f44ae4170b5d626a28c73c0f"
-          with urllib.request.urlopen(urlroot+'9725928f9d37727ac463fd9a395598fb67947d8b/.github/release-data/bj-fair-password-release.xz',timeout=20) as r:k=r.read(100000)
-          assert sha(k)=='b4a5a9b43bee63e9beb1ba41370f51d20ab406dbf928427d352287a2f4abcc67'
-          apply(k)
-          with urllib.request.urlopen(urlroot+'a41181d579e7cda3fb23930d4bbaee96a465459d/.github/release-data/bj-fair-one-sitting-release.xz',timeout=20) as r:k=r.read(100000)
-          assert sha(k)=='95caee954e0c877211308947abf37e3193fecf92b34f49d66d529684955fc20a'
-          apply(k)
-          with urllib.request.urlopen(urlroot+'d384531a8f296346841317b13faa5dd10902ecd2/.github/release-data/bj-fair-navigation-release.xz',timeout=20) as r:k=r.read(100000)
-          assert sha(k)=='8af5b79db9ed42171788c1b998ec805087c39a86ee3c70364859fdaa13a7c1c2'
-          apply(k)
-          with urllib.request.urlopen(urlroot+'ae4bfb1d4a8be63d3c2bdf51d97f966de1b0a4f4/.github/release-data/bj-inline-figures.xz',timeout=20) as r:k=r.read(100000)
-          assert sha(k)=='feed0c92f10d08c8df8f78bb7c8a2fa2b4799f7e8c98f9855b675814fba55add'
-          apply(k)
-          with urllib.request.urlopen(urlroot+'58c82ab50b1600ba6f0005374ec949776f6d4cec/.github/release-data/bj-world-curriculum.xz',timeout=20) as r:k=r.read(100000)
-          assert sha(k)=='c589b9c6b9fc8480393d0b35ffafb092652ed8ce6b087127b132b938c7def341'
-          apply(k)
+          for p,h in [('9725928f9d37727ac463fd9a395598fb67947d8b/.github/release-data/bj-fair-password-release.xz', 'b4a5a9b43bee63e9beb1ba41370f51d20ab406dbf928427d352287a2f4abcc67'), ('a41181d579e7cda3fb23930d4bbaee96a465459d/.github/release-data/bj-fair-one-sitting-release.xz', '95caee954e0c877211308947abf37e3193fecf92b34f49d66d529684955fc20a'), ('d384531a8f296346841317b13faa5dd10902ecd2/.github/release-data/bj-fair-navigation-release.xz', '8af5b79db9ed42171788c1b998ec805087c39a86ee3c70364859fdaa13a7c1c2'), ('ae4bfb1d4a8be63d3c2bdf51d97f966de1b0a4f4/.github/release-data/bj-inline-figures.xz', 'feed0c92f10d08c8df8f78bb7c8a2fa2b4799f7e8c98f9855b675814fba55add'), ('58c82ab50b1600ba6f0005374ec949776f6d4cec/.github/release-data/bj-world-curriculum.xz', 'c589b9c6b9fc8480393d0b35ffafb092652ed8ce6b087127b132b938c7def341'), ('9ae17e66bbb627f492db18834e41ad67b6b93537/.github/release-data/bj-account-library.xz', '15e0b5f806801bf92d93b402f2c0d0028b536e1974ea9316d9d44f00ed21ad35')]:
+           with urllib.request.urlopen(urlroot+p,timeout=20) as r:k=r.read(100000)
+           assert sha(k)==h
+           apply(k)
           BJTOOLS
       - name: Package Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
