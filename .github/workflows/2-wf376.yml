@@ -526,6 +526,9 @@ jobs:
         k=urllib.request.urlopen(U+p[:40]+'/.github/release-data/bj-'+p[40:],timeout=20).read(100000)
         assert sha(k)==h;apply(k)
        p=root/'quiz-builder.html';p.write_text(p.read_text().replace(' Saved only in this browser.',''))
+       raw=urllib.request.urlopen('https://raw.githubusercontent.com/Arooj822/BrainJoy-site/e15772d6062bc343049018a75931c488dd08e507/favicon.ico',timeout=20).read(13000)
+       assert sha(raw)=='70355299b6812471a8ce4d09097e22ec5ab8f0cec31076ed689f4a4b53b776ce', 'Unexpected favicon bytes'
+       (root/'favicon.ico').write_bytes(raw)
        BJTOOLS
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
