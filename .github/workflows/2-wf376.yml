@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Rebuild the hash-verified bw release, then overlay the bx files
+      - name: Rebuild the hash-bw release
         shell: bash
         env:
           REPO: ${{ github.repository }}
@@ -73,7 +73,7 @@ jobs:
            if hashlib.sha256(b).hexdigest()!=new: raise RuntimeError('Class input output differs: '+f)
            target.write_bytes(b)
           DETAILS
-      - name: Overlay the verified roster and private QR assets
+      - name: the roster and private QR a
         shell: bash
         run: |
           set -e
@@ -95,7 +95,7 @@ jobs:
            target.parent.mkdir(parents=True,exist_ok=True)
            target.write_bytes(b)
           DETAILS
-      - name: Overlay verified opening directions only
+      - name: opening directions only
         shell: bash
         run: |
           set -e
@@ -112,7 +112,7 @@ jobs:
            if hashlib.sha256(b).hexdigest()!=after: raise RuntimeError('Opening directions output differs: '+name)
            f.write_bytes(b)
           DIRECTIONS
-      - name: Extend opening directions to older student dashboard
+      - name: Extend opening directions t
         shell: bash
         run: |
           set -e
@@ -125,7 +125,7 @@ jobs:
           if hashlib.sha256(b).hexdigest()!='a5f8c4d093ac2902ef5fe7a7bf2409946fdae9d872ce13dee8a01bf7cc3e8e0f': raise RuntimeError('Student dashboard output mismatch')
           p.write_bytes(b)
           DASHBOARD
-      - name: Overlay verified score visibility and shuffling
+      - name: score visibility and shuffl
         shell: bash
         run: |
           set -e
@@ -146,7 +146,7 @@ jobs:
            if hashlib.sha256(b).hexdigest()!=after: raise RuntimeError('Delivery output differs: '+name)
            f.write_bytes(b)
           DELIVERY
-      - name: Overlay verified BrainJoy classroom question inputs
+      - name: BrainJoy classroom question
         shell: bash
         run: |
           set -e
@@ -168,7 +168,7 @@ jobs:
            f.parent.mkdir(parents=True,exist_ok=True)
            f.write_bytes(b)
           QUESTIONS
-      - name: Overlay verified BrainJoy assignment submission status
+      - name: BrainJoy assignment submiss
         shell: bash
         run: |
           set -e
@@ -185,7 +185,7 @@ jobs:
            if hashlib.sha256(b).hexdigest()!=after: raise RuntimeError('Submission status output differs: '+name)
            f.write_bytes(b)
           STATUS
-      - name: Reviewed BrainJoy teacher labels (dok-wave-2)
+      - name: BrainJoy teacher labels (do
         shell: bash
         run: |
           python3 - <<'REVIEWLABELS'
@@ -201,7 +201,7 @@ jobs:
            if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Teacher review output differs: '+name)
            f.write_bytes(raw)
           REVIEWLABELS
-      - name: Reviewed BrainJoy teacher labels (curriculum-on-dok-wave-2)
+      - name: BrainJoy teacher labels (cu
         shell: bash
         run: |
           python3 - <<'REVIEWLABELS'
@@ -217,7 +217,7 @@ jobs:
            if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Teacher review output differs: '+name)
            f.write_bytes(raw)
           REVIEWLABELS
-      - name: Reviewed BrainJoy teacher labels (editable-review)
+      - name: BrainJoy teacher labels (ed
         shell: bash
         run: |
           python3 - <<'REVIEWLABELS'
@@ -233,7 +233,7 @@ jobs:
            if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Teacher review output differs: '+name)
            f.write_bytes(raw)
           REVIEWLABELS
-      - name: Overlay verified read-only Assignment Insights
+      - name: read-only Assignment Insigh
         shell: bash
         run: |
           set -e
@@ -255,7 +255,7 @@ jobs:
            if digest(raw)!=after: raise RuntimeError('Assignment Insights output differs: '+name)
            f.write_bytes(raw)
           INSIGHTS
-      - name: Overlay verified Assignment Insights navigation
+      - name: Assignment Insights navigat
         shell: bash
         run: |
           set -e
@@ -273,7 +273,7 @@ jobs:
            if sha(raw)!=after: raise RuntimeError('Assignment Insights shortcut output differs: '+name)
            f.write_bytes(raw)
           INSIGHTSNAV
-      - name: Overlay verified teacher-only Quiz category
+      - name: Quiz category
         shell: bash
         run: |
           set -e
@@ -291,7 +291,7 @@ jobs:
            if sha(raw)!=after: raise RuntimeError('Quiz category output differs: '+name)
            f.write_bytes(raw)
           INSIGHTSNAV
-      - name: Overlay verified teacher-only quiz-credit
+      - name: quiz-credit
         shell: bash
         run: |
           set -e
@@ -309,7 +309,7 @@ jobs:
            if sha(raw)!=after: raise RuntimeError('quiz-credit output differs: '+name)
            f.write_bytes(raw)
           INSIGHTSNAV
-      - name: Overlay verified teacher-only reporting
+      - name: reporting
         shell: bash
         run: |
           set -e
@@ -327,7 +327,7 @@ jobs:
            if sha(raw)!=after: raise RuntimeError('reporting output differs: '+name)
            f.write_bytes(raw)
           INSIGHTSNAV
-      - name: Overlay verified time budget controls
+      - name: time budget controls
         shell: bash
         run: |
           set -e
@@ -350,7 +350,7 @@ jobs:
            f.parent.mkdir(parents=True,exist_ok=True)
            f.write_bytes(raw)
           BRAINJOYTIME
-      - name: Overlay verified learner attempt controls
+      - name: learner attempt controls
         shell: bash
         run: |
           set -e
@@ -373,7 +373,7 @@ jobs:
            f.parent.mkdir(parents=True,exist_ok=True)
            f.write_bytes(raw)
           BRAINJOYATTEMPTS
-      - name: Overlay verified practice check controls
+      - name: practice check controls
         shell: bash
         run: |
           set -e
@@ -396,7 +396,7 @@ jobs:
            f.parent.mkdir(parents=True,exist_ok=True)
            f.write_bytes(raw)
           BRAINJOYPRACTICE
-      - name: Overlay verified classroom startup recovery
+      - name: classroom startup recovery
         shell: bash
         run: |
           set -e
@@ -419,7 +419,7 @@ jobs:
            f.parent.mkdir(parents=True,exist_ok=True)
            f.write_bytes(raw)
           BRAINJOYCLASSENTRY
-      - name: Overlay verified paper response and student layout controls
+      - name: paper response and student 
         shell: bash
         run: |
           set -e
@@ -442,7 +442,7 @@ jobs:
            f.parent.mkdir(parents=True,exist_ok=True)
            f.write_bytes(raw)
           BRAINJOYPRESENTATION
-      - name: Overlay verified classroom loading screen
+      - name: classroom loading screen
         shell: bash
         run: |
           set -e
@@ -458,7 +458,7 @@ jobs:
            if hashlib.sha256(raw).hexdigest()!=after: raise RuntimeError('Unexpected classroom output: '+name)
            path.write_bytes(raw)
           BRAINJOYRELOAD
-      - name: Overlay verified learner toolkit
+      - name: learner toolkit
         shell: bash
         run: |
           set -e
@@ -492,7 +492,7 @@ jobs:
           if sha(raw)!='416ac63dacb054136d13779967badf446e6c0b0c287860b9b4fed982222b3d5e': raise RuntimeError('Unexpected toolkit tab-exit output')
           p.write_bytes(raw)
           BRAINJOYTOOLKIT
-      - name: Overlay verified quiz toolkit additions
+      - name: quiz toolkit additions
         run: |
           python3 - <<'BJTOOLS'
           import hashlib,json,lzma,pathlib,urllib.request
@@ -530,8 +530,14 @@ jobs:
           with urllib.request.urlopen(urlroot+'d384531a8f296346841317b13faa5dd10902ecd2/.github/release-data/bj-fair-navigation-release.xz',timeout=20) as r:k=r.read(100000)
           assert sha(k)=='8af5b79db9ed42171788c1b998ec805087c39a86ee3c70364859fdaa13a7c1c2'
           apply(k)
+          with urllib.request.urlopen(urlroot+'ae4bfb1d4a8be63d3c2bdf51d97f966de1b0a4f4/.github/release-data/bj-inline-figures.xz',timeout=20) as r:k=r.read(100000)
+          assert sha(k)=='feed0c92f10d08c8df8f78bb7c8a2fa2b4799f7e8c98f9855b675814fba55add'
+          apply(k)
+          with urllib.request.urlopen(urlroot+'58c82ab50b1600ba6f0005374ec949776f6d4cec/.github/release-data/bj-world-curriculum.xz',timeout=20) as r:k=r.read(100000)
+          assert sha(k)=='c589b9c6b9fc8480393d0b35ffafb092652ed8ce6b087127b132b938c7def341'
+          apply(k)
           BJTOOLS
-      - name: Package verified Pages artifact
+      - name: Package Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: _site
@@ -547,6 +553,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish client-local tools release
+      - name: Publish client-local tools 
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
