@@ -531,7 +531,7 @@ jobs:
        r=op(U+'e15772d6062bc343049018a75931c488dd08e507/favicon.ico',timeout=20).read(13000)
        assert sha(r)=='70355299b6812471a8ce4d09097e22ec5ab8f0cec31076ed689f4a4b53b776ce','Favicon mismatch'
        (root/'favicon.ico').write_bytes(r)
-       for p,h,l in [('efa0f2d8c05c59503d3dc0447b5a68851e328badstudent-layout.xz','4e805a33b96af2da91a100b7f6876a1fbb22805c6b34e2a578ecd139d2860971',1),('7ba249cb13d0dae8f3879a42c7e3ac760fb05b4dcset.xz','b85fccde923f78dc10df5badad05c032ca84c421248749d379a0a1a635b43296',1)]:
+       for p,h,l in [('efa0f2d8c05c59503d3dc0447b5a68851e328badstudent-layout.xz','4e805a33b96af2da91a100b7f6876a1fbb22805c6b34e2a578ecd139d2860971',1),('ffe5bc3acadd525861de640eef7e0af399c079e2dok4.xz','dc2c10899f05fff29a061914d2c60a55969c9056284be3fc9d6f000de3b7b3bd',1)]:
         k=get(p,700000)
         assert sha(k)==h
         if l:exec(lzma.decompress(k))
