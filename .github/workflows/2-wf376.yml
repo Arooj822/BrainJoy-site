@@ -538,6 +538,7 @@ jobs:
         else:ap(k)
        ap(op(U+'91e20c29969ead98275d1fcac9acefeb2978ae9f/.github/release-data/teen-arcade-release.xz',timeout=20).read(300000))
        ap(op(U+'4ea7990fd8c605a28bb0efab55f2823ecc1350f8/.github/release-data/teacher-fit.xz',timeout=20).read(1000))
+       ap(op(U+'dee12c9c8a2f5e7968e283e2089fdf8f3fdbfe77/.github/release-data/teacher-nav.xz',timeout=20).read(1000))
        BJTOOLS
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
