@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Student portal | BrainJoy</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FFF8E7;color:#17142B;line-height:1.5}header{background:#fff;border-bottom:1px solid #F0E3CF;padding:12px 20px;font-weight:700;color:#3D0BA6}main{max-width:620px;margin:0 auto;padding:24px 16px 60px}h1{font-size:28px;margin:0 0 8px;color:#3D0BA6}h2{font-size:20px;margin:0 0 8px}.stg{background:#FFF1B8;border:1px solid #E5C95A;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px}.card{background:#fff;border:1px solid #E4D9FF;border-radius:16px;padding:16px;margin:12px 0}label{display:block;font-weight:600;margin:10px 0 4px}input,select{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #cfc5ee;border-radius:10px;background:#fff}button{font:inherit;font-weight:700;background:#3D0BA6;color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin:8px 8px 0 0}button.alt{background:#fff;color:#3D0BA6;border:2px solid #3D0BA6}.note{color:#4a4670;font-size:14px}.err{color:#a1122b;font-weight:600}.ok{color:#0b6b3a;font-weight:600}[hidden]{display:none!important}label.opt{font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0;padding:8px;border:1px solid #E4D9FF;border-radius:10px}label.opt input{width:auto}a{color:#3D0BA6}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3D0BA6;outline-offset:2px}</style><link rel="stylesheet" href="student-layout.css?v=1"><script defer src="student-layout.js?v=2"></script><script defer src="paper-responses.js?v=2"></script><link rel="stylesheet" href="learner-toolkit.css?v=calcModes1"><script src="learner-toolkit.js?v=calcModes1"></script><link rel="stylesheet" href="student-design/access.css?v=1"><script defer src="student-design/access.js?v=1"></script>
+<style id="bj-after-join-shape">
+/* BrainJoy after-join shape — CSS only. No markup or script changes.
+   Palette matched to the student entry screen: teal / pink / yellow. */
+:root{
+  --bj-teal:#0799a8; --bj-teal-dark:#056b78; --bj-teal-soft:#e0f6f7;
+  --bj-pink:#e91e63; --bj-pink-dark:#c2185b; --bj-pink-soft:#ffe7f1;
+  --bj-yellow:#ffc21c; --bj-yellow-soft:#fff3cf;
+  --bj-ink:#17142b; --bj-purple:#3d0ba6; --bj-cream:#fff8e7;
+}
+body{
+  background:
+    radial-gradient(560px 380px at -8% -6%, rgba(7,153,168,.28), transparent 62%),
+    radial-gradient(520px 360px at 108% 4%, rgba(233,30,99,.20), transparent 62%),
+    radial-gradient(620px 420px at 50% 112%, rgba(255,194,28,.30), transparent 64%),
+    var(--bj-cream);
+  min-height:100vh;
+}
+body::before{
+  content:"★  ✦  ★"; position:fixed; top:74px; right:18px; z-index:0;
+  color:rgba(255,194,28,.85); font-size:22px; letter-spacing:14px;
+  pointer-events:none; text-shadow:0 2px 0 rgba(233,30,99,.25);
+}
+header{
+  position:relative; z-index:1; color:#fff !important; letter-spacing:.02em;
+  background:linear-gradient(92deg,var(--bj-teal-dark),var(--bj-teal) 55%,#12b5a5) !important;
+  border-bottom:5px solid var(--bj-yellow) !important;
+  box-shadow:0 6px 20px rgba(5,107,120,.22);
+}
+main{position:relative; z-index:1}
+main:has(#quizBox:not([hidden])){max-width:880px !important}
+
+/* Heading + "You joined …" banner */
+main:has(#quizBox:not([hidden]))>h1{
+  font-size:clamp(32px,5vw,46px); line-height:1.08; letter-spacing:-.02em;
+  color:var(--bj-ink) !important; margin:18px 0 14px;
+}
+main:has(#quizBox:not([hidden]))>h1::after{
+  content:""; display:block; width:132px; height:10px; margin-top:12px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--bj-pink) 0 38%,var(--bj-yellow) 38% 68%,var(--bj-teal) 68%);
+}
+#status:not(:empty){
+  display:flex; align-items:center; gap:12px; max-width:880px;
+  box-sizing:border-box; padding:14px 18px; margin:0 0 18px;
+  border-radius:20px; font-size:17px; font-weight:800; color:#fff;
+  background:linear-gradient(92deg,var(--bj-teal-dark),var(--bj-teal));
+  box-shadow:0 10px 24px rgba(7,153,168,.28);
+}
+#status:not(:empty)::before{
+  content:"★"; flex:0 0 auto; width:36px; height:36px; display:grid; place-items:center;
+  border-radius:50%; background:var(--bj-yellow); color:#7a4d00; font-size:20px;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.14);
+}
+#status.err:not(:empty){background:linear-gradient(92deg,#a1122b,var(--bj-pink-dark));color:#fff}
+#status.err:not(:empty)::before{content:"!";background:#fff;color:#a1122b}
+
+/* Quiz list / quiz-taking card */
+#quizBox .card{
+  position:relative; overflow:hidden;
+  background:#fff !important; border:3px solid #fff !important;
+  border-radius:30px !important; padding:clamp(20px,4vw,34px) !important;
+  margin:14px 0 22px !important;
+  box-shadow:0 18px 42px rgba(23,20,43,.14),0 4px 0 rgba(7,153,168,.18) !important;
+}
+#quizBox .card::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:12px;
+  background:linear-gradient(90deg,var(--bj-teal) 0 34%,var(--bj-yellow) 34% 62%,var(--bj-pink) 62%);
+}
+#quizBox .card::after{
+  content:"✦"; position:absolute; top:24px; right:26px; pointer-events:none;
+  color:var(--bj-yellow); font-size:30px; text-shadow:22px 18px 0 rgba(233,30,99,.35);
+}
+#quizBox h2{
+  display:flex; align-items:center; gap:13px;
+  font-size:clamp(24px,3.6vw,32px); line-height:1.15; color:var(--bj-ink);
+  margin:4px 44px 20px 0;
+}
+#quizBox h2::before{
+  content:"🧠"; flex:0 0 auto; width:54px; height:54px; display:grid; place-items:center;
+  font-size:30px; border-radius:18px 18px 18px 6px;
+  background:linear-gradient(145deg,var(--bj-yellow-soft),#ffd9e8);
+  border:2px solid var(--bj-yellow);
+  box-shadow:0 6px 0 rgba(255,194,28,.45);
+  transform:rotate(-4deg);
+}
+
+/* Each quiz row: title left, action right, alternating BrainJoy tints */
+#quizBox .card>p{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+  margin:12px 0; padding:16px 18px; border-radius:20px;
+  border:2px solid rgba(7,153,168,.28); background:var(--bj-teal-soft);
+  font-size:17px; font-weight:700; color:var(--bj-ink);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+#quizBox .card>p:nth-of-type(3n+2){background:var(--bj-pink-soft);border-color:rgba(233,30,99,.30)}
+#quizBox .card>p:nth-of-type(3n){background:var(--bj-yellow-soft);border-color:rgba(255,194,28,.65)}
+#quizBox .card>p:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,20,43,.12)}
+#quizBox .card>p .note{
+  margin-left:auto; padding:5px 12px; border-radius:999px;
+  background:#fff; color:#6b6785; font-size:13px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.05em;
+}
+#quizBox .card>p .ok{
+  margin-left:auto; padding:6px 13px; border-radius:999px;
+  background:#dff7e8; color:#0b6b3a; font-size:14px;
+}
+
+/* Actions */
+#quizBox .card>p button,
+#quizBox form button[type="submit"]{
+  margin:0 0 0 auto; min-height:50px; padding:12px 26px;
+  border-radius:999px; color:#fff; font-size:16px; letter-spacing:.01em;
+  background:linear-gradient(180deg,#f43f7f,var(--bj-pink-dark)) !important;
+  box-shadow:0 6px 0 #8e0f42,0 12px 22px rgba(194,24,91,.28);
+  transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;
+}
+#quizBox .card>p button[data-result]{
+  background:linear-gradient(180deg,#0bb3c4,var(--bj-teal-dark)) !important;
+  box-shadow:0 6px 0 #044c55,0 12px 22px rgba(7,153,168,.28);
+}
+#quizBox .card>p button:hover,
+#quizBox form button[type="submit"]:hover{transform:translateY(-2px);filter:brightness(1.05)}
+#quizBox .card>p button:active,
+#quizBox form button[type="submit"]:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#quizBox .card>p button+button{margin-left:0}
+#quizBox form button[type="submit"]{margin-top:20px;min-width:min(280px,100%)}
+#quizBox button.alt{box-shadow:0 5px 0 rgba(61,11,166,.25)}
+
+/* Questions inside an opened quiz */
+#quizBox fieldset{
+  margin:16px 0 !important; padding:18px !important;
+  border:2px solid rgba(7,153,168,.22) !important; border-radius:20px;
+  background:linear-gradient(180deg,#fff,#f4fbfb);
+}
+#quizBox legend{font-size:17px;color:var(--bj-ink);padding:0 6px}
+#quizBox label.opt{
+  padding:13px 15px; border:2px solid #e4d9ff; border-radius:15px; background:#fff;
+  cursor:pointer; transition:border-color .14s ease,background .14s ease,transform .14s ease;
+}
+#quizBox label.opt:hover{border-color:var(--bj-teal);transform:translateX(3px)}
+#quizBox label.opt:has(input:checked){
+  border-color:var(--bj-pink); background:var(--bj-pink-soft);
+  box-shadow:0 4px 0 rgba(233,30,99,.28); font-weight:700;
+}
+#quizBox input[type="radio"],#quizBox input[type="checkbox"]{
+  width:21px;height:21px;accent-color:var(--bj-pink);flex:0 0 auto;
+}
+#quizBox input:not([type="radio"]):not([type="checkbox"]),
+#quizBox select,#quizBox textarea{
+  border:2px solid #cfc5ee;border-radius:14px;padding:12px 14px;background:#fff;
+}
+#quizBox input:focus,#quizBox select:focus,#quizBox textarea:focus{
+  border-color:var(--bj-teal);outline:3px solid rgba(7,153,168,.25);outline-offset:1px;
+}
+
+/* Back link under the card */
+main:has(#quizBox:not([hidden]))>p.note a{
+  display:inline-block; padding:9px 16px; border-radius:999px; background:#fff;
+  border:2px solid rgba(7,153,168,.35); color:var(--bj-teal-dark);
+  font-weight:800; text-decoration:none; box-shadow:0 4px 0 rgba(7,153,168,.22);
+}
+main:has(#quizBox:not([hidden]))>p.note a:hover{border-color:var(--bj-pink);color:var(--bj-pink-dark)}
+
+button:focus-visible,a:focus-visible{outline:3px solid var(--bj-yellow) !important;outline-offset:3px}
+
+@media (max-width:560px){
+  body::before{display:none}
+  #quizBox .card>p{padding:15px}
+  #quizBox .card>p button{width:100%;margin-left:0}
+  #quizBox .card>p .note,#quizBox .card>p .ok{margin-left:0}
+  #quizBox h2::before{width:46px;height:46px;font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  #quizBox .card>p,#quizBox .card>p button,#quizBox form button[type="submit"],#quizBox label.opt{transition:none}
+  #quizBox .card>p:hover,#quizBox label.opt:hover{transform:none}
+}
+@media print{body::before,#quizBox .card::after{display:none}body{background:#fff}}
+</style>
+</head><body>
+<header>BrainJoy &middot; Student portal</header><main>
+<h1>Student portal</h1>
+
+<p class="note" id="status" role="status" aria-live="polite"></p>
+<div class="bj-access"><section aria-label="BrainJoy" class="art"><img alt="BrainJoy mascot with a book, and the words Let's Learn, Have Fun!" aria-hidden="true" class="desktop-art" src="student-design/left-panel.webp"/><img alt="The smiling BrainJoy mascot wearing a graduation cap and holding a book" class="hero-img" src="student-design/hero.webp"/><div><strong>Let's Learn,<br/><b>Have Fun!</b></strong><small>BRAINJOY · LEARN · PLAY · GROW</small></div></section><section class="access"><div class="topline"><span>New here?</span><span class="signup-badge">Public sign-up · 18+</span></div><div class="head"><span class="note">STUDENT ACCESS</span><h1>Welcome back,<br/><b>Superstar!</b></h1><p>Join your class or sign in to start learning.</p></div><nav class="options" aria-label="Student access options"><a class="choice join" href="class-join.html?v=studentHub4" aria-current="page"><span class="icon" aria-hidden="true">✦</span><span class="label"><b>Join with Class Code</b><small>Use the code from your teacher</small></span><span class="arrow" aria-hidden="true">›</span></a><a class="choice signup" href="signup.html?role=student&amp;v=studentHub4"><span aria-hidden="true" class="icon">＋</span><span class="label"><b>Sign Up as Student</b><small>Create a free account if you are 18 or older</small></span><span aria-hidden="true" class="arrow">›</span></a><a class="choice login" href="student-dashboard.html?v=studentHub4"><span class="icon" aria-hidden="true">●</span><span class="label"><b>Log In as Student</b><small>Use your existing student account</small></span><span class="arrow" aria-hidden="true">›</span></a></nav><div class="separator">or enter details <span aria-hidden="true">★</span></div><section id="joinBox" class="card panel"><h2 class="visually-small">Join your class</h2><div class="entry"><div><label for="nick">Your nickname (not your real name)</label><input autocomplete="off" class="field" id="nick" maxlength="24" placeholder="e.g. Rocket Owl"/></div><div><label for="code">Class code from your teacher <span class="example">Example: ABC123</span></label><input autocapitalize="off" autocomplete="off" class="field code" id="code" placeholder="e.g. ABC123" spellcheck="false"/></div></div><button id="go" class="mock" type="button">Let's Go! <span aria-hidden="true">→</span></button><p class="nested-help">No email or account needed. Your teacher sees your nickname.</p></section><p class="foot"><a href="portals.html">All portals</a> · Need help? Ask your teacher.</p></section></div>
+<section id="quizBox" hidden></section>
+<p class="note"><a href="portals.html">&larr; All portals</a></p>
+<link rel="stylesheet" href="class-item-input.css?v=1"><script src="class-item-input.js?v=3"></script><script src="class-common.js"></script><script src="assignment-result.js?v=3"></script><link rel="stylesheet" href="time-budget.css?v=1"><link rel="stylesheet" href="practice-checks.css?v=1"><script src="time-budget.js?v=5"></script><script src="practice-checks.js?v=1"></script>
+<script>
+var BAD=["fuck","shit","bitch","asshole","bastard","cunt","whore","slut","nigger","nigga","faggot","retard","rape","rapist","porn","penis","vagina","boobs","pussy","cock","anal","nazi","piss","twat","wank","dick","sexy"];
+function normNick(s){return s.toLowerCase().replace(/[\s._-]+/g,"").replace(/[013457@$!]/g,function(c){return{"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s","!":"i"}[c]})}
+function badNick(n){var t=normNick(n);for(var i=0;i<BAD.length;i++){if(t.indexOf(BAD[i])>-1)return true}return false}
+var LAST=0,timedOpen=0;function fillClassLink(){var fromLink=new URLSearchParams(location.hash.slice(1)).get("code"),legacy=new URLSearchParams(location.search).get("code"),valid=/^[A-Za-z0-9]{6,64}$/;var code=valid.test(fromLink||"")?fromLink:legacy;if(valid.test(code||"")){$("code").value=code;if(history.replaceState)history.replaceState(null,"",location.pathname)}}fillClassLink();window.addEventListener("hashchange",function(){if(!$("joinBox").hidden)fillClassLink()});
+$("go").onclick=async function(){var code=$("code").value.trim(),nick=$("nick").value.trim();if(!code||!nick){say("Enter the class code and a nickname.",1);return}if(nick.replace(/[^A-Za-z0-9 ._-]/g,"").trim().length<2||/[@]|\d{6,}/.test(nick)){say("Use a nickname of 2 or more letters or numbers. Do not use your real name, an email or a phone number.",1);return}if(badNick(nick)){say("That nickname is not allowed. Pick a different one.",1);return}
+if(Date.now()-LAST<3000){say("Please wait a moment.",1);return}LAST=Date.now();
+try{if(!TOK){var j=await http("/auth/v1/signup",{});TOK=j.access_token}
+var c=await rpc("bj_kid_join_class",{p_code:code,p_nick:nick});$("joinBox").hidden=true;say("You joined "+c.title+".");list()}catch(e){say(e.message,1)}};
+async function list(){var d=await rpc("bj_credit_dashboard"),done={};d.results.forEach(function(r){done[r.assignment_id]=r});var h='<div class="card"><h2>Your quizzes</h2>';
+d.assignments.forEach(function(a){var r=done[a.id];h+='<p>'+esc(a.title)+' '+(r?'<b class="ok">'+(r.result_pending?'Submitted · score not released':'Done: '+r.score+' / '+r.total)+'</b> <button type="button" data-result="'+esc(a.id)+'">View submission</button>':a.closed&&!a.paper_response?'<span class="note">(closed)</span>':'<button type="button" data-id="'+a.id+'">Start</button>') +(r&&a.retakes_enabled&&!a.closed?' <button type="button" data-id="'+esc(a.id)+'">Attempts and retakes</button>':'')+'</p>'});
+if(!d.assignments.length)h+='<p class="note">No quizzes yet. Your teacher will add one.</p>';$("quizBox").innerHTML=h+'</div>';$("quizBox").hidden=false}
+$("quizBox").addEventListener("click",async function(ev){var end=ev.target.closest("button[data-result]");if(end){try{var info=await rpc("bj_credit_my_result",{p_id:end.dataset.result});var out=document.createElement("div");out.className="card";BrainJoyAssignmentResult.render(out,info);var close=document.createElement("button");close.textContent="Back to quizzes";close.onclick=list;out.append(close);$("quizBox").replaceChildren(out);}catch(x){say(x.message,1);}return;}var b=ev.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id,title=b.parentElement.textContent.replace(/\s+(?:(?:Done:\s*[^ ]+\s*\/\s*[^ ]+|Submitted · score not released)\s+View submission\s+)?(?:Start|Attempts and retakes)\s*$/,'');await openQuiz(id,title);});
+async function openQuiz(id,quizTitle){const request=++timedOpen,valid=()=>request===timedOpen;try{
+ const timer=await rpc('bj_assignment_session',{p_id:id});if(!valid())return;
+ if(timer.state==='password-required'){BrainJoyLearnerToolkit.quizPassword({host:$('quizBox'),id,rpc,valid,next:()=>openQuiz(id,quizTitle),back:()=>{++timedOpen;void list();}});return;}
+ if(timer.timed||timer.attempts||timer.one_sitting){const card=document.createElement('div');card.className='card';const title=document.createElement('h2');title.textContent=quizTitle;card.append(title);$('quizBox').replaceChildren(card);
+ BrainJoyTimeBudget[timer.one_sitting?'sitting':'mount']({host:card,id,probe:timer,rpc,valid:()=>request===timedOpen,back:()=>list(),build:async(playRpc=rpc,playValid=valid)=>{const a=await playRpc('bj_credit_get_assignment',{p_id:id});if(request!==timedOpen)return null;const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};const f=node('form');f.id='qf';if(a.opening_directions){const p=node('p',a.opening_directions);p.style.whiteSpace='pre-wrap';f.append(node('h3','Opening directions'),p);}
+for(const [i,q] of a.questions.entries()){const group=node('fieldset');group.style.cssText='border:0;padding:0;min-width:0';const legend=node('legend',(i+1)+'. '+q.text);legend.style.cssText='font-weight:600;margin-top:12px';group.append(legend);const graph=BrainJoyClassInput.graph(q);if(graph)group.append(graph);
+ if(!BrainJoyClassInput.input(group,q,'q'+i)){const options=q.type==='tf'?['True','False']:q.options;if(!Array.isArray(options))throw Error('This question cannot be displayed in this classroom player.');options.forEach((o,k)=>{const label=node('label','','opt'),input=node('input');input.type='radio';input.name='q'+i;input.value=q.type==='tf'?String(k===0):k;label.append(input,document.createTextNode(' '+o));group.append(label);});}f.append(group);}
+ const submit=node('button','Submit answers');submit.type='submit';f.append(submit);card.append(f);window.BrainJoyLearnerToolkit.attachSkipAlert({form:f,questions:a.questions,prefix:'q',enabled:a.learner_skip_alert});window.BrainJoyStudentLayout.apply({form:f,mode:a.screen_layout,questions:a.questions,prefix:'q'});window.BrainJoyPracticeChecks?.attach({form:f,questions:a.questions,prefix:'q',id,rpc:playRpc,valid:playValid});window.BrainJoyLearnerToolkit.attach({form:f,policy:a.learner_toolkit});window.BrainJoyLearnerToolkit.attachGuidance({host:f,policy:a.learner_guidance,id,rpc:playRpc,valid:playValid});window.BrainJoyLearnerToolkit.attachReference({host:f,policy:a.learner_reference,id,rpc:playRpc,valid:playValid});window.BrainJoyLearnerToolkit.attachWork({form:f,enabled:a.learner_student_work,timed:timer.timed});window.BrainJoyLearnerToolkit.attachKeypads({host:f,questions:a.questions,policy:a.learner_keypads,prefix:'q'});return {form:f,fields:f,questions:a.questions,prefix:'q'};}});return;}
+ var a=await rpc('bj_credit_get_assignment',{p_id:id});if(request!==timedOpen)return;
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};const card=node('div','','card'),f=node('form');f.id='qf';card.append(node('h2',a.title));if(a.opening_directions){const box=node('section');const copy=node('p',a.opening_directions);copy.style.whiteSpace='pre-wrap';box.append(node('h3','Opening directions'),copy);card.append(box);}card.append(f);
+if(a.paper_response){window.BrainJoyPaperResponses.render(f,a);const back=node('button','Back to quizzes');back.type='button';back.onclick=list;f.append(back);$('quizBox').replaceChildren(card);return;}
+for(const [i,q] of a.questions.entries()){const group=node('fieldset');group.style.cssText='border:0;padding:0;min-width:0';const legend=node('legend',(i+1)+'. '+q.text);legend.style.cssText='font-weight:600;margin-top:12px';group.append(legend);const graph=BrainJoyClassInput.graph(q);if(graph)group.append(graph);
+ if(!BrainJoyClassInput.input(group,q,'q'+i)){const options=q.type==='tf'?['True','False']:q.options;if(!Array.isArray(options))throw Error('This question cannot be displayed in this classroom player.');options.forEach((o,k)=>{const label=node('label','','opt'),input=node('input');input.type='radio';input.name='q'+i;input.value=q.type==='tf'?String(k===0):k;label.append(input,document.createTextNode(' '+o));group.append(label);});}f.append(group);}
+const submit=node('button','Submit answers');submit.type='submit';f.append(submit);$('quizBox').replaceChildren(card);window.BrainJoyLearnerToolkit.attachSkipAlert({form:f,questions:a.questions,prefix:'q',enabled:a.learner_skip_alert});window.BrainJoyStudentLayout.apply({form:f,mode:a.screen_layout,questions:a.questions,prefix:'q'});window.BrainJoyPracticeChecks?.attach({form:f,questions:a.questions,prefix:'q',id,rpc,valid:()=>request===timedOpen});window.BrainJoyLearnerToolkit.attach({form:f,policy:a.learner_toolkit});window.BrainJoyLearnerToolkit.attachGuidance({host:f,policy:a.learner_guidance,id,rpc,valid:()=>request===timedOpen});window.BrainJoyLearnerToolkit.attachReference({host:f,policy:a.learner_reference,id,rpc,valid:()=>request===timedOpen});window.BrainJoyLearnerToolkit.attachWork({form:f,enabled:a.learner_student_work});window.BrainJoyLearnerToolkit.attachKeypads({host:f,questions:a.questions,policy:a.learner_keypads,prefix:'q'});
+f.onsubmit=async function(e){e.preventDefault();let ans;try{const d=new FormData(f);ans=a.questions.map((q,i)=>BrainJoyClassInput.read(q,d,'q'+i));}catch(x){say(x.message,1);return;}
+try{const photo=BrainJoyLearnerToolkit.selectedWork(f);var r=await rpc(photo?"bj_submit_with_student_work":"bj_credit_submit",{p_id:a.id,p_answers:ans,...(photo?{p_photo:photo}:{})});say(r.result_pending?"Submitted. Your teacher has not released a score.":"Score: "+r.score+" / "+r.total+".");list()}catch(x){say(x.message,1)}}}catch(e){if(valid())say(e.message,1);}}
+</script></body></html>
