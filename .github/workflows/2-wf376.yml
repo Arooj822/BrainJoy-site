@@ -574,6 +574,27 @@ jobs:
            p.write_bytes(text.encode('utf-8'))
            print('Quiz list recovery applied: ' + hashlib.sha256(p.read_bytes()).hexdigest())
        BJQL
+    - name: class overview close control
+      run: |
+       python3 - <<'BJCLOSE'
+       import hashlib, pathlib
+       def edit(path, old, new, anchor, insert):
+           p = pathlib.Path(path); raw = p.read_bytes()
+           if hashlib.sha256(raw).hexdigest() != old:
+               raise RuntimeError('Close control baseline differs: ' + path)
+           text = raw.decode('utf-8')
+           if text.count(anchor) != 1:
+               raise RuntimeError('Close control anchor changed: ' + path)
+           text = text.replace(anchor, insert)
+           out = text.encode('utf-8')
+           if hashlib.sha256(out).hexdigest() != new:
+               raise RuntimeError('Close control output differs: ' + path)
+           p.write_bytes(out)
+       edit('_site/platform/app/classroom.html', '07c20d899f64bfcd3562afd6020af86d1336bcbdd7a42e85459883ef2b9699a0', 'cb7f6285ff140dd12d1c3b514504712544d2aba2b6862c0b3341be86d4ddcab3', '<button class="back" id="back" type="button">← All classes</button>',
+            '<button class="back" id="closeOverview" type="button">Close</button><button class="back" id="back" type="button">← All classes</button>')
+       edit('_site/platform/app/classroom.js', '7d74d6da91603e530e64352308dba55081be2be91f7c563f43d5035a94e79df0', 'd33ffff34a872e2d2ef2c3e0813165f199d4d9f7a0111683b2d90146d9686c53', "function exitOverview(){overviewClassId=null;quizWizard?.close(true);$('classOverviewHost').shadowRoot?.querySelector('.aq-toast')?.remove();overview?.hide();document.body.classList.remove('overview-active');}", "function exitOverview(){overviewClassId=null;quizWizard?.close(true);$('classOverviewHost').shadowRoot?.querySelector('.aq-toast')?.remove();overview?.hide();document.body.classList.remove('overview-active');}\ndocument.getElementById('classOverviewHost').addEventListener('click',e=>{if(e.composedPath().some(n=>n&&n.id==='closeOverview'))exitOverview();});")
+       print('Class overview close control applied')
+       BJCLOSE
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
