@@ -540,6 +540,40 @@ jobs:
        ap(op(U+'4ea7990fd8c605a28bb0efab55f2823ecc1350f8/.github/release-data/teacher-fit.xz',timeout=20).read(1000))
        ap(op(U+'dee12c9c8a2f5e7968e283e2089fdf8f3fdbfe77/.github/release-data/teacher-nav.xz',timeout=20).read(1000))
        BJTOOLS
+    - name: quiz list recovery
+      run: |
+       python3 - <<'BJQL'
+       import hashlib, pathlib
+       p = pathlib.Path('_site/class-join.html')
+       text = p.read_text(encoding='utf-8')
+       start = 'async function list(){var d=await rpc("bj_credit_dashboard"),done={};'
+       end = """$("quizBox").innerHTML=h+'</div>';$("quizBox").hidden=false}"""
+       setup = """var quizListRequest=0;
+       async function list(restoreFocus){
+        const box=$("quizBox"),request=++quizListRequest,focusList=restoreFocus===true;
+        box.hidden=false;
+        box.innerHTML='<div class="card"><h2 tabindex="-1">Your quizzes</h2><p role="status">Loading your quizzes\u2026</p></div>';
+        if(focusList)box.querySelector('h2').focus({preventScroll:true});
+        try{
+        const d=await rpc("bj_credit_dashboard");if(request!==quizListRequest)return;
+        var done={};"""
+       closing = """box.innerHTML=h+'</div>';
+        if(focusList){const title=box.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});}
+        }catch(e){if(request!==quizListRequest)return;
+        box.innerHTML='<div class="card"><h2>Your quizzes</h2><p role="alert">We couldn\u2019t load your quizzes. Try again.</p><p><button type="button">Retry loading quizzes</button></p></div>';
+        const retry=box.querySelector('button');retry.onclick=()=>list(true);
+        if(focusList)retry.focus({preventScroll:true});
+        }
+       }"""
+       if 'Retry loading quizzes' in text:
+           print('Quiz list recovery already present')
+       elif text.count(start) != 1 or text.count(end) != 1:
+           print('Quiz list recovery skipped: class-join.html no longer matches the reviewed anchors')
+       else:
+           text = text.replace(start, setup).replace(end, closing)
+           p.write_bytes(text.encode('utf-8'))
+           print('Quiz list recovery applied: ' + hashlib.sha256(p.read_bytes()).hexdigest())
+       BJQL
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
