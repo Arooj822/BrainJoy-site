@@ -595,6 +595,25 @@ jobs:
        edit('_site/platform/app/classroom.js', '7d74d6da91603e530e64352308dba55081be2be91f7c563f43d5035a94e79df0', 'd33ffff34a872e2d2ef2c3e0813165f199d4d9f7a0111683b2d90146d9686c53', "function exitOverview(){overviewClassId=null;quizWizard?.close(true);$('classOverviewHost').shadowRoot?.querySelector('.aq-toast')?.remove();overview?.hide();document.body.classList.remove('overview-active');}", "function exitOverview(){overviewClassId=null;quizWizard?.close(true);$('classOverviewHost').shadowRoot?.querySelector('.aq-toast')?.remove();overview?.hide();document.body.classList.remove('overview-active');}\ndocument.getElementById('classOverviewHost').addEventListener('click',e=>{if(e.composedPath().some(n=>n&&n.id==='closeOverview'))exitOverview();});")
        print('Class overview close control applied')
        BJCLOSE
+    - name: live game demo link
+      run: |
+       python3 - <<'BJLIVE'
+       import hashlib, pathlib
+       p = pathlib.Path('_site/platform/app/classroom.js')
+       raw = p.read_bytes()
+       if hashlib.sha256(raw).hexdigest() != 'd33ffff34a872e2d2ef2c3e0813165f199d4d9f7a0111683b2d90146d9686c53':
+           raise RuntimeError('Live game link baseline differs: classroom.js')
+       text = raw.decode('utf-8')
+       anchor = "const link=text('a','Set up a private live game');link.href='../../live-game.html?mode=host&assignment='+encodeURIComponent(a.id)+'#host';"
+       if text.count(anchor) != 1:
+           raise RuntimeError('Live game link anchor changed: classroom.js')
+       text = text.replace(anchor, "const link=text('a','Try a live game demo');link.href='../../bjlive-demo.html';")
+       out = text.encode('utf-8')
+       if hashlib.sha256(out).hexdigest() != 'c62ff8a7682a61d56770b0da27a607ab02c483cd025d19edfe50eda2dc57b1a0':
+           raise RuntimeError('Live game link output differs: classroom.js')
+       p.write_bytes(out)
+       print('Live game demo link applied')
+       BJLIVE
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
