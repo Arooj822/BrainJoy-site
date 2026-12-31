@@ -840,6 +840,38 @@ jobs:
        p.write_bytes(out)
        print('Preview in own window applied')
        BJPREV
+    - name: preview button first and fresh script
+      run: |
+       python3 - <<'BJBUMP'
+       import hashlib, pathlib
+       def check(path, old):
+           p = pathlib.Path(path); raw = p.read_bytes()
+           if hashlib.sha256(raw).hexdigest() != old:
+               raise RuntimeError('Preview bump baseline differs: ' + path)
+           return p, raw.decode('utf-8')
+       def save(p, text, new, path):
+           out = text.encode('utf-8')
+           if hashlib.sha256(out).hexdigest() != new:
+               raise RuntimeError('Preview bump output differs: ' + path)
+           p.write_bytes(out)
+       path = '_site/platform/app/classroom.html'
+       p, text = check(path, 'f58fbeec55b5a73ce27900e50354ed93a8ed7da6c9c9062a5446f9fe6428db4d')
+       a1 = 'class-overview/assign-quiz.js?v=dokBatch8'
+       if text.count(a1) != 1:
+           raise RuntimeError('Preview bump anchor changed: ' + path)
+       save(p, text.replace(a1, 'class-overview/assign-quiz.js?v=previewWindow1'), '1e42747aec87212191f1fd6a6db1214185697b121f4b59e6f62e5b8c2011313a', path)
+       path = '_site/platform/app/class-overview/assign-quiz.js'
+       p, text = check(path, 'bd7565aa999f629ed22d9147f7ba426acd9a78ce37f02c3db6d977340c5e617a')
+       a2 = "questions.append(li);});const opened=openPreviewWindow(chosen.title,questions);body.append(make('p',opened?'The full preview opened in a separate window. If you do not see it, use the button below.':'Open the full preview to read every question at full width.','aq-muted'));body.append(button('Open the full preview',()=>openPreviewWindow(chosen.title,questions),'aq-sub'));}"
+       if text.count(a2) != 1:
+           raise RuntimeError('Preview bump anchor changed: ' + path)
+       new = ("questions.append(li);});const opened=openPreviewWindow(chosen.title,questions);"
+              "body.append(button('Open the full preview in a new window',()=>openPreviewWindow(chosen.title,questions),'aq-sub aq-preview-open'));"
+              "body.append(make('p',opened?'The full preview opened in a separate window. If you do not see it, use the button above.':'Use the button above to read every question at full width in its own window.','aq-muted'));"
+              "body.append(questions);}")
+       save(p, text.replace(a2, new), '6a7ad431234805dfbd5217d31e69517cb0eb87909b11165eaa3a88961773f825', path)
+       print('Preview button first and fresh script applied')
+       BJBUMP
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
