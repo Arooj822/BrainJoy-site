@@ -779,6 +779,45 @@ jobs:
        save(p, text, '639ff24d36a07282b035c3be02586e421b49ceba97560e5e32ff814624897f81', path)
        print('One classroom page applied')
        BJONE
+    - name: panel back as entry
+      run: |
+       python3 - <<'BJENTRY'
+       import hashlib, pathlib
+       def check(path, old):
+           p = pathlib.Path(path); raw = p.read_bytes()
+           if hashlib.sha256(raw).hexdigest() != old:
+               raise RuntimeError('Panel entry baseline differs: ' + path)
+           return p, raw.decode('utf-8')
+       def save(p, text, new, path):
+           out = text.encode('utf-8')
+           if hashlib.sha256(out).hexdigest() != new:
+               raise RuntimeError('Panel entry output differs: ' + path)
+           p.write_bytes(out)
+       path = '_site/platform/app/classroom.html'
+       p, text = check(path, '3ebcb164867a2d4acff26a2c83b11aa41b60827951c1d55dfbfdb48ad58638e2')
+       a1 = '<div class="card"><h2>Your classes</h2><div id="teacherClasses"></div></div>'
+       a2 = 'body.teacher-home .workspace-toolbar,body.teacher-home #views{display:none}'
+       if text.count(a1) != 1 or text.count(a2) != 1:
+           raise RuntimeError('Panel entry anchor changed: ' + path)
+       text = text.replace(a1, '<div class="card" id="teacherClassesCard"><h2>Your classes</h2><div id="teacherClasses"></div></div>')
+       text = text.replace(a2, 'body.teacher-home .workspace-toolbar,body.teacher-home #views,body.teacher-home #teacherClassesCard{display:none}')
+       save(p, text, 'f58fbeec55b5a73ce27900e50354ed93a8ed7da6c9c9062a5446f9fe6428db4d', path)
+       path = '_site/platform/app/classroom.js'
+       p, text = check(path, '091e227b57548da43c6dbca685d61a62eedda66794a93d38362399b576727478')
+       a3 = 'else returnToPage();}'
+       a4 = 'returnToPage();return;}'
+       a5 = 'else{returnToPage();if(origin?.id)'
+       a6 = "else if(activeView==='teacher'&&requestedView==='teacher'&&!assignmentsEntry&&routeParams.get('screen')!=='tools')window.scrollTo(0,0);"
+       for a in (a3, a4, a5, a6):
+           if text.count(a) != 1:
+               raise RuntimeError('Panel entry anchor changed: ' + path)
+       text = text.replace(a3, 'else enterClassLanding();}')
+       text = text.replace(a4, 'enterClassLanding();return;}')
+       text = text.replace(a5, 'else{enterClassLanding();if(origin?.id)')
+       text = text.replace(a6, "else if(activeView==='teacher'&&requestedView==='teacher'&&!assignmentsEntry&&routeParams.get('screen')!=='tools')enterClassLanding();")
+       save(p, text, '734837efa2882506f48726a0b12b210360ceae56a98d105fecf908470647d14b', path)
+       print('Panel entry restored')
+       BJENTRY
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
