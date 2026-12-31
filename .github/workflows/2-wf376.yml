@@ -729,6 +729,56 @@ jobs:
        save(p, text, '918b5e638687765b9036719e7479bbc36242493bf5861642f052fc4b5449ae4c', path)
        print('Teacher home title applied')
        BJTITLE
+    - name: one classroom page
+      run: |
+       python3 - <<'BJONE'
+       import hashlib, pathlib
+       def check(path, old):
+           p = pathlib.Path(path); raw = p.read_bytes()
+           if hashlib.sha256(raw).hexdigest() != old:
+               raise RuntimeError('One classroom page baseline differs: ' + path)
+           return p, raw.decode('utf-8')
+       def save(p, text, new, path):
+           out = text.encode('utf-8')
+           if hashlib.sha256(out).hexdigest() != new:
+               raise RuntimeError('One classroom page output differs: ' + path)
+           p.write_bytes(out)
+       path = '_site/platform/app/classroom.html'
+       p, text = check(path, '2f1d6fa3a9bc854d2118adcc658beb98f70d55f0d43bb9652a11f7b6ab58b662')
+       a1 = '<button class="back" id="closeOverview" type="button">Back</button>'
+       if text.count(a1) != 1:
+           raise RuntimeError('One classroom page anchor changed: ' + path)
+       text = text.replace(a1, '<button class="back" id="closeOverview" type="button">← Teacher Portal</button>')
+       save(p, text, '3ebcb164867a2d4acff26a2c83b11aa41b60827951c1d55dfbfdb48ad58638e2', path)
+       path = '_site/platform/app/classroom.js'
+       p, text = check(path, '918b5e638687765b9036719e7479bbc36242493bf5861642f052fc4b5449ae4c')
+       a2 = "if(e.composedPath().some(n=>n&&n.id==='closeOverview')){exitOverview();try{history.replaceState(null,'',location.pathname+'?view=teacher');}catch(_){}}"
+       a3 = "function ensureOverview(){"
+       a4 = "else enterClassLanding();}"
+       a5 = "enterClassLanding();return;}"
+       a6 = "else{enterClassLanding();if(origin?.id)"
+       a7 = "else if(activeView==='teacher'&&requestedView==='teacher'&&!assignmentsEntry&&routeParams.get('screen')!=='tools')enterClassLanding();"
+       a8 = "if(config.enabled&&config.classOverviewEnabled)r.append(button('Open Class Overview',()=>viewOverview(c)));else if(config.enabled&&config.rosterEnabled)r.append(button('View membership and submissions',()=>openRoster(c.id)));"
+       for a in (a2, a3, a4, a5, a6, a7, a8):
+           if text.count(a) != 1:
+               raise RuntimeError('One classroom page anchor changed: ' + path)
+       text = text.replace(a2, "if(e.composedPath().some(n=>n&&n.id==='closeOverview')){location.href='../../teacher-portal-home.html';}")
+       text = text.replace(a3, "function returnToPage(){exitOverview();window.scrollTo(0,0);}\nfunction ensureOverview(){")
+       text = text.replace(a4, "else returnToPage();}")
+       text = text.replace(a5, "returnToPage();return;}")
+       text = text.replace(a6, "else{returnToPage();if(origin?.id)")
+       text = text.replace(a7, "else if(activeView==='teacher'&&requestedView==='teacher'&&!assignmentsEntry&&routeParams.get('screen')!=='tools')window.scrollTo(0,0);")
+       text = text.replace(a8, "r.append(button('Copy code',async()=>{try{await navigator.clipboard.writeText(c.join_code||'');say('Class code copied.');}catch(_){say('Copy failed. The class code is '+(c.join_code||'not available')+'.');}}));r.append(button('Copy join link',async()=>{const u=location.origin+'/class-join.html?code='+encodeURIComponent(c.join_code||'');try{await navigator.clipboard.writeText(u);say('Class join link copied.');}catch(_){say('Copy failed. The join link is '+u);}}));if(config.enabled&&config.classOverviewEnabled){r.append(button('Open class',()=>viewOverview(c)));r.append(button('Invite students',()=>viewOverview(c,'students')));}else if(config.enabled&&config.rosterEnabled)r.append(button('View membership and submissions',()=>openRoster(c.id)));r.append(button('Assign a quiz',()=>{$('publishClass').value=c.id;say('Class selected for the next quiz you assign.');$('publishClass').scrollIntoView({block:'center'});}));")
+       save(p, text, '091e227b57548da43c6dbca685d61a62eedda66794a93d38362399b576727478', path)
+       path = '_site/platform/app/class-overview/overview.js'
+       p, text = check(path, '0594598974632004ed9ff63c1a534bc3cdd2f9c605b0dfca0a85dab570e71cf8')
+       a9 = "'← All classes':'← Assignments'"
+       if text.count(a9) != 1:
+           raise RuntimeError('One classroom page anchor changed: ' + path)
+       text = text.replace(a9, "'← Your classes':'← Assignments'")
+       save(p, text, '639ff24d36a07282b035c3be02586e421b49ceba97560e5e32ff814624897f81', path)
+       print('One classroom page applied')
+       BJONE
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
