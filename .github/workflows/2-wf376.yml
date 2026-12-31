@@ -818,6 +818,28 @@ jobs:
        save(p, text, '734837efa2882506f48726a0b12b210360ceae56a98d105fecf908470647d14b', path)
        print('Panel entry restored')
        BJENTRY
+    - name: preview in own window
+      run: |
+       python3 - <<'BJPREV'
+       import hashlib, pathlib
+       HELPER = r'''function openPreviewWindow(title,list){try{const w=window.open('','_blank');if(!w)return false;const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const css=[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href).filter(h=>/assign-quiz\.css|overview\.css/.test(h));w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+esc(document.baseURI)+'"><title>'+esc(title)+' \u00b7 preview</title>'+css.map(h=>'<link rel="stylesheet" href="'+esc(h)+'">').join('')+'<style>body{margin:0;padding:24px;background:#fff9ed;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:#1f1b2e}.bj-preview-wrap{max-width:880px;margin:0 auto;background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:24px;margin:0 0 4px}p.bj-sub{color:#5a5570;margin:0 0 20px}ol{padding-left:22px}ol>li{margin:0 0 20px}strong{display:block;margin-bottom:6px}ul{margin:6px 0 0;padding-left:20px}ul li{margin:2px 0}.aq-correct{color:#0a7f45;font-weight:600}img{max-width:100%;height:auto}</style></head><body><div class="bj-preview-wrap"><h1>'+esc(title)+'</h1><p class="bj-sub">Teacher-only preview \u00b7 every question</p>'+list.outerHTML+'</div></body></html>');w.document.close();return true;}catch(_){return false;}}'''
+       p = pathlib.Path('_site/platform/app/class-overview/assign-quiz.js')
+       raw = p.read_bytes()
+       if hashlib.sha256(raw).hexdigest() != '7a0ae567b6a87b9873c7bfcaa03caebf1ab0c3419e148d06db424de7319d3027':
+           raise RuntimeError('Preview window baseline differs: assign-quiz.js')
+       text = raw.decode('utf-8')
+       anchor = "const heading=make('h2','Assign a Quiz');"
+       tail = "questions.append(li);});body.append(questions);}"
+       if text.count(anchor) != 1 or text.count(tail) != 1:
+           raise RuntimeError('Preview window anchor changed: assign-quiz.js')
+       text = text.replace(anchor, HELPER + anchor)
+       text = text.replace(tail, "questions.append(li);});const opened=openPreviewWindow(chosen.title,questions);body.append(make('p',opened?'The full preview opened in a separate window. If you do not see it, use the button below.':'Open the full preview to read every question at full width.','aq-muted'));body.append(button('Open the full preview',()=>openPreviewWindow(chosen.title,questions),'aq-sub'));}")
+       out = text.encode('utf-8')
+       if hashlib.sha256(out).hexdigest() != 'bd7565aa999f629ed22d9147f7ba426acd9a78ce37f02c3db6d977340c5e617a':
+           raise RuntimeError('Preview window output differs: assign-quiz.js')
+       p.write_bytes(out)
+       print('Preview in own window applied')
+       BJPREV
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
