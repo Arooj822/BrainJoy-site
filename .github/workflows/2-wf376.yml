@@ -665,6 +665,38 @@ jobs:
        p.write_bytes(out)
        print('Class code placeholder applied')
        BJCODE
+    - name: teacher home clean
+      run: |
+       python3 - <<'BJCLEAN'
+       import hashlib, pathlib
+       def check(path, old):
+           p = pathlib.Path(path); raw = p.read_bytes()
+           if hashlib.sha256(raw).hexdigest() != old:
+               raise RuntimeError('Teacher home baseline differs: ' + path)
+           return p, raw.decode('utf-8')
+       def save(p, text, new, path):
+           out = text.encode('utf-8')
+           if hashlib.sha256(out).hexdigest() != new:
+               raise RuntimeError('Teacher home output differs: ' + path)
+           p.write_bytes(out)
+       path = '_site/platform/app/classroom.html'
+       p, text = check(path, 'de5d67dd53e0b421a53aa5a3fed927b6dde3c7eaae6b477141d68c958992df79')
+       a1 = '<style>body.signed-in .intro{display:none}</style>'
+       if text.count(a1) != 1:
+           raise RuntimeError('Teacher home anchor changed: ' + path)
+       text = text.replace(a1, '<style>body.signed-in .intro{display:none}body.teacher-home .workspace-toolbar,body.teacher-home #views{display:none}</style>')
+       save(p, text, '79b68da1b208b361bb4c42e6da60baf962dc23eedd921e18264ede682abb6244', path)
+       path = '_site/platform/app/classroom.js'
+       p, text = check(path, 'dc4f299dc2c79751227b2576406ccc97cac25324353090cfb77f703e29aea4d5')
+       a2 = "say(assignmentsEntry?'':'Account ready. Only information available to this account is shown.');"
+       a3 = "$('workspace').hidden=false;$('auth').hidden=true;$('signout').hidden=false;document.body.classList.add('signed-in');"
+       if text.count(a2) != 1 or text.count(a3) != 1:
+           raise RuntimeError('Teacher home anchor changed: ' + path)
+       text = text.replace(a2, "say(assignmentsEntry||requestedView==='teacher'?'':'Account ready. Only information available to this account is shown.');")
+       text = text.replace(a3, a3 + "document.body.classList.toggle('teacher-home',requestedView==='teacher'&&!assignmentsEntry);")
+       save(p, text, '882dd8a614aa5b2e2ede78212caf02b86951906b49fc0e0b07bdaf2163bdb617', path)
+       print('Teacher home clean applied')
+       BJCLEAN
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
