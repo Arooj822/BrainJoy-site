@@ -614,6 +614,38 @@ jobs:
        p.write_bytes(out)
        print('Live game demo link applied')
        BJLIVE
+    - name: classroom home clarity
+      run: |
+       python3 - <<'BJCLARITY'
+       import hashlib, pathlib
+       def check(path, old):
+           p = pathlib.Path(path); raw = p.read_bytes()
+           if hashlib.sha256(raw).hexdigest() != old:
+               raise RuntimeError('Clarity baseline differs: ' + path)
+           return p, raw.decode('utf-8')
+       def save(p, text, new, path):
+           out = text.encode('utf-8')
+           if hashlib.sha256(out).hexdigest() != new:
+               raise RuntimeError('Clarity output differs: ' + path)
+           p.write_bytes(out)
+       path = '_site/platform/app/classroom.html'
+       p, text = check(path, 'cb7f6285ff140dd12d1c3b514504712544d2aba2b6862c0b3341be86d4ddcab3')
+       a1 = 'id="closeOverview" type="button">Close</button>'
+       a2 = '</head>'
+       if text.count(a1) != 1 or text.count(a2) != 1:
+           raise RuntimeError('Clarity anchor changed: ' + path)
+       text = text.replace(a1, 'id="closeOverview" type="button">Back</button>')
+       text = text.replace(a2, '<style>body.signed-in .intro{display:none}</style></head>', 1)
+       save(p, text, 'de5d67dd53e0b421a53aa5a3fed927b6dde3c7eaae6b477141d68c958992df79', path)
+       path = '_site/platform/app/classroom.js'
+       p, text = check(path, 'c62ff8a7682a61d56770b0da27a607ab02c483cd025d19edfe50eda2dc57b1a0')
+       a3 = "$('workspace').hidden=false;$('auth').hidden=true;$('signout').hidden=false;"
+       if text.count(a3) != 1:
+           raise RuntimeError('Clarity anchor changed: ' + path)
+       text = text.replace(a3, a3 + "document.body.classList.add('signed-in');")
+       save(p, text, '4814ec0e43046b7e57869dfaf8aed5390e05dbcfb2553d399b565b86efa4af1a', path)
+       print('Classroom home clarity applied')
+       BJCLARITY
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
