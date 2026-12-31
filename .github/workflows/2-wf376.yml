@@ -646,6 +646,25 @@ jobs:
        save(p, text, '4814ec0e43046b7e57869dfaf8aed5390e05dbcfb2553d399b565b86efa4af1a', path)
        print('Classroom home clarity applied')
        BJCLARITY
+    - name: class code placeholder
+      run: |
+       python3 - <<'BJCODE'
+       import hashlib, pathlib
+       p = pathlib.Path('_site/platform/app/classroom.js')
+       raw = p.read_bytes()
+       if hashlib.sha256(raw).hexdigest() != '4814ec0e43046b7e57869dfaf8aed5390e05dbcfb2553d399b565b86efa4af1a':
+           raise RuntimeError('Class code baseline differs: classroom.js')
+       text = raw.decode('utf-8')
+       anchor = "'Private class code: '+c.join_code"
+       if text.count(anchor) != 1:
+           raise RuntimeError('Class code anchor changed: classroom.js')
+       text = text.replace(anchor, "'Private class code: '+(c.join_code||'no code yet')")
+       out = text.encode('utf-8')
+       if hashlib.sha256(out).hexdigest() != 'dc4f299dc2c79751227b2576406ccc97cac25324353090cfb77f703e29aea4d5':
+           raise RuntimeError('Class code output differs: classroom.js')
+       p.write_bytes(out)
+       print('Class code placeholder applied')
+       BJCODE
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
