@@ -898,6 +898,28 @@ jobs:
        p.write_bytes(out)
        print('Preview window on quiz card applied')
        BJCARD
+    - name: test details in own window
+      run: |
+       python3 - <<'BJTD'
+       import base64, hashlib, pathlib
+       SNIPPET = base64.b64decode('Y29uc3QgX190ZFdpbj0oZnVuY3Rpb24oKXt0cnl7Y29uc3Qgdz13aW5kb3cub3BlbignJywnX2JsYW5rJyk7aWYoIXcpcmV0dXJuIG51bGw7Y29uc3QgZXNjPXM9PlN0cmluZyhzPT1udWxsPycnOnMpLnJlcGxhY2UoL1smPD5cIl0vZyxjPT4oeycmJzonJmFtcDsnLCc8JzonJmx0OycsJz4nOicmZ3Q7JywnXCInOicmcXVvdDsnfVtjXSkpO2NvbnN0IGNzcz1bLi4ubmV3IFNldChbLi4uWydjbGFzcy1vdmVydmlldy9hc3NpZ24tcXVpei5jc3MnLCdjbGFzcy1vdmVydmlldy9vdmVydmlldy5jc3MnLCdjbGFzcy1pdGVtLWlucHV0LmNzcycsJ2NsYXNzLW92ZXJ2aWV3L3Rlc3Qtc2V0dGluZ3MuY3NzJywnY2xhc3Mtb3ZlcnZpZXcvYWRkb25zLmNzcycsJ3N0dWRlbnQtbGF5b3V0LmNzcycsJ2xlYXJuZXItdG9vbGtpdC5jc3MnXS5tYXAocD0+e3RyeXtyZXR1cm4gbmV3IFVSTChwLGRvY3VtZW50LmJhc2VVUkkpLmhyZWY7fWNhdGNoKF8pe3JldHVybiAnJzt9fSkuZmlsdGVyKEJvb2xlYW4pLC4uLlsuLi5kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdsaW5rW3JlbD1zdHlsZXNoZWV0XScpXS5tYXAobD0+bC5ocmVmKV0pXS5maWx0ZXIoaD0+L1wuY3NzL2kudGVzdChoKSk7dy5kb2N1bWVudC53cml0ZSgnPCFkb2N0eXBlIGh0bWw+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD1cInV0Zi04XCI+PG1ldGEgbmFtZT1cInZpZXdwb3J0XCIgY29udGVudD1cIndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTFcIj48YmFzZSBocmVmPVwiJytlc2MoZG9jdW1lbnQuYmFzZVVSSSkrJ1wiPjx0aXRsZT4nK2VzYyhxLnRpdGxlfHwnUXVpeicpKycgXHUwMGI3IHRlc3QgZGV0YWlsczwvdGl0bGU+Jytjc3MubWFwKGg9Pic8bGluayByZWw9XCJzdHlsZXNoZWV0XCIgaHJlZj1cIicrZXNjKGgpKydcIj4nKS5qb2luKCcnKSsnPHN0eWxlPmJvZHl7bWFyZ2luOjA7YmFja2dyb3VuZDojZmZmOWVkfWRpYWxvZy50ZHtwb3NpdGlvbjpzdGF0aWM7d2lkdGg6YXV0bzttYXgtd2lkdGg6bm9uZTttYXgtaGVpZ2h0Om5vbmU7bWFyZ2luOjAgYXV0bztib3JkZXI6MDtib3JkZXItcmFkaXVzOjA7Ym94LXNoYWRvdzpub25lO3BhZGRpbmc6MjRweCAyOHB4fWRpYWxvZy50ZDo6YmFja2Ryb3B7ZGlzcGxheTpub25lfTwvc3R5bGU+PC9oZWFkPjxib2R5PjwvYm9keT48L2h0bWw+Jyk7dy5kb2N1bWVudC5jbG9zZSgpO3cuZG9jdW1lbnQuYm9keS5hcHBlbmQoYm94KTtQcm9taXNlLmFsbChjc3MubWFwKGg9PmZldGNoKGgpLnRoZW4ocj0+ci5vaz9yLnRleHQoKTonJykuY2F0Y2goKCk9PicnKSkpLnRoZW4odGV4dHM9Pnt0cnl7Y29uc3Qgc2hlZXQ9dy5kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzdHlsZScpO3NoZWV0LnRleHRDb250ZW50PXRleHRzLmpvaW4oJ1xuJyk7dy5kb2N1bWVudC5oZWFkLmFwcGVuZChzaGVldCk7fWNhdGNoKF8pe319KTtyZXR1cm4gdzt9Y2F0Y2goXyl7cmV0dXJuIG51bGw7fX0pKCk7aWYoIV9fdGRXaW4pb3BlblByZXZpZXdXaW5kb3cocS50aXRsZSxwcmV2aWV3TGlzdChxKSk7').decode('utf-8')
+       p = pathlib.Path('_site/platform/app/class-overview/assign-quiz.js')
+       raw = p.read_bytes()
+       if hashlib.sha256(raw).hexdigest() != '95a0df1839d0d856c27dd939ba4a0a4f46c66429613c73ded8f67c3a4ef8b01c':
+           raise RuntimeError('Test details baseline differs: assign-quiz.js')
+       text = raw.decode('utf-8')
+       old = "const __previewOpened=openPreviewWindow(q.title,previewList(q));"
+       anchor = 'root.append(box);'
+       if text.count(old) != 1 or text.count(anchor) != 1:
+           raise RuntimeError('Test details anchor changed: assign-quiz.js')
+       text = text.replace(old, '')
+       text = text.replace(anchor, anchor + SNIPPET)
+       out = text.encode('utf-8')
+       if hashlib.sha256(out).hexdigest() != '9581c77eb296d98334fa34dba91a8b9be19c6d5b1eabb8c4f94a693d1fbf72ac':
+           raise RuntimeError('Test details output differs: assign-quiz.js')
+       p.write_bytes(out)
+       print('Test details in own window applied')
+       BJTD
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
