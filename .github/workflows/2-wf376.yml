@@ -872,6 +872,32 @@ jobs:
        save(p, text.replace(a2, new), '6a7ad431234805dfbd5217d31e69517cb0eb87909b11165eaa3a88961773f825', path)
        print('Preview button first and fresh script applied')
        BJBUMP
+    - name: preview window on quiz card
+      run: |
+       python3 - <<'BJCARD'
+       import hashlib, pathlib
+       p = pathlib.Path('_site/platform/app/class-overview/assign-quiz.js')
+       raw = p.read_bytes()
+       if hashlib.sha256(raw).hexdigest() != '6a7ad431234805dfbd5217d31e69517cb0eb87909b11165eaa3a88961773f825':
+           raise RuntimeError('Preview card baseline differs: assign-quiz.js')
+       text = raw.decode('utf-8')
+       LIST = ("function previewList(quiz){const ol=make('ol','','aq-questions');(quiz&&Array.isArray(quiz.questions)?quiz.questions:[]).forEach((q,i)=>{const li=make('li');li.append(make('strong',String(q&&q.text||('Question '+(i+1)))));"
+               "const image=window.BrainJoyClassInput&&window.BrainJoyClassInput.graph?window.BrainJoyClassInput.graph(q):null;if(image)li.append(image);"
+               "if(['num','short'].includes(q&&q.type)&&window.bjQuizStore)li.append(make('p','Correct answer: '+window.bjQuizStore.describeAnswer(q),'aq-correct'));"
+               "const opts=q&&q.type==='tf'?['True','False']:(q&&Array.isArray(q.options)?q.options:[]);"
+               "if(opts.length){const ul=make('ul');opts.forEach((x,j)=>{const correct=q.type==='tf'?(typeof q.correct==='boolean'&&q.correct===(j===0)):(Number.isInteger(q.correct)&&q.correct===j);ul.append(make('li',String(x)+(correct?' \u00b7 Correct answer':''),correct?'aq-correct':''));});li.append(ul);}ol.append(li);});return ol;}\n")
+       a1 = "const heading=make('h2','Assign a Quiz');"
+       a2 = "details=st;document.documentElement.style.overflow='hidden';"
+       if text.count(a1) != 1 or text.count(a2) != 1:
+           raise RuntimeError('Preview card anchor changed: assign-quiz.js')
+       text = text.replace(a1, LIST + a1)
+       text = text.replace(a2, a2 + "const __previewOpened=openPreviewWindow(q.title,previewList(q));")
+       out = text.encode('utf-8')
+       if hashlib.sha256(out).hexdigest() != '95a0df1839d0d856c27dd939ba4a0a4f46c66429613c73ded8f67c3a4ef8b01c':
+           raise RuntimeError('Preview card output differs: assign-quiz.js')
+       p.write_bytes(out)
+       print('Preview window on quiz card applied')
+       BJCARD
     - name: Package Pages artifact
       uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
       with:
